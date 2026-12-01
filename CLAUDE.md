@@ -13,25 +13,42 @@ Main reference: `../docs/ISRA Developer Handover Brief.pdf` (Section 3 for this 
 
 ## Commands
 
-- `npm run dev` start with file watching on port 4000
+- `npm run dev` start with file watching on port 4000 (needs `.env` with `MONGODB_URI` and `JWT_SECRET`)
+- `npm run dev:memory` local end to end testing with no credentials: in-memory MongoDB kept under `.data/`, seeds the dev admin `admin@isra.local` / `isra-local-admin` and the sample content, port 4000. Local only.
 - `npm start` production start (Render)
+- `npm test` node:test + supertest against an in-memory MongoDB (no credentials, no network calls to S3, Stripe, Gmail or Google)
 - `npm run lint` ESLint
 - `npm run format` / `npm run format:check` Prettier
-- `npm run seed:admin` seed the first admin user (added on day 2)
+- `npm run seed:admin` create or reset the first admin; reads `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` from the shell at run time only (never put them in `.env`)
+- `npm run seed:content` upsert content from `scripts/seed/*.json` (safe to run twice)
+
+API reference: `docs/API.md`. Keep it in step with every endpoint change.
 
 ## Structure
 
 ```
 src/
   server.js          loads env, connects to Mongo, listens
-  app.js             express app: middleware, routes, error handler
-  config/            db.js, constants.js, later s3.js, email.js, stripe.js
-  middleware/        errorHandler.js, later auth.js (requireAdmin, requireEditor), validate.js
-  models/            one file per model (Page, PageRevision, Event, ...)
-  routes/            one router per model, plus auth, uploads, donations, webhooks, search, sitemap
-  services/          revalidate.js, slugify.js, sitemap.js, mailer.js
-scripts/             seedAdmin.js, seedContent.js
+  app.js             express app: middleware, Stripe webhook (before express.json), routes, error handler
+  config/            db.js, constants.js (all non secret settings), s3.js, email.js, stripe.js
+  middleware/        errorHandler.js, auth.js (requireAuth, requireAdmin, requireEditor), validate.js (zod), rateLimit.js
+  models/            one file per model (Page, PageRevision, Event, ...), seo.js shared sub-schema
+  routes/            one router per model, plus auth, users, media, donations, webhooks, search, sitemap; crud.js is the shared admin CRUD factory
+  services/          pages.js (paths, publish, revisions), redirects.js, slugify.js, puckText.js, revalidate.js, sitemap.js, mailer.js, recaptcha.js, donations.js
+  utils/             httpError.js (createError), serialize.js, paginate.js, csv.js
+scripts/             seedAdmin.js, seedContent.js, devMemory.js, seed/*.json
+test/                *.test.js plus helpers.js
+docs/API.md          every endpoint with request and response shapes
 ```
+
+## Code conventions
+
+- Throw `createError(status, message)` from `utils/httpError.js`. Express 5 forwards rejected promises, so handlers are plain `async` functions with no wrapper.
+- Every response document goes through `serialize()` (`id` instead of `_id`, no `__v`, no `passwordHash`).
+- Lists return `{ items, total, page, pages }` via `parsePaging` and `paged` in `utils/paginate.js`.
+- Validate request bodies with zod through `validate(schema)`. Do not put defaults in zod schemas that are reused with `.partial()` for updates; defaults belong in the Mongoose schema.
+- New simple record types use `crudRouter` from `routes/crud.js`.
+- Anything that needs a credential must degrade when its env var is missing (S3 and Stripe answer 503, email is skipped, reCAPTCHA and revalidate are skipped). Tests stub the client through `setStripeClient` and `setTransport`.
 
 ## Backend rules
 
