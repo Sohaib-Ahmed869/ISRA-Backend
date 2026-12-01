@@ -1,0 +1,90 @@
+{
+  "header": [
+    {
+      "label": "Study",
+      "url": "/study",
+      "description": "University courses delivered in partnership with Charles Sturt University.",
+      "cta": { "label": "Find a course", "url": "/study/find-a-course" },
+      "children": [
+        { "label": "University Courses", "url": "/study/university-courses" },
+        { "label": "Undergraduate Courses", "url": "/study/undergraduate-courses" },
+        { "label": "Postgraduate Courses", "url": "/study/postgraduate-courses" },
+        { "label": "Research Degrees", "url": "/study/research-degrees" },
+        { "label": "How to Apply", "url": "/study/how-to-apply" }
+      ]
+    },
+    {
+      "label": "Community Programs",
+      "url": "/community-programs",
+      "description": "Learning for every age and stage, online and on campus.",
+      "children": [
+        { "label": "All Programs", "url": "/community-programs/all-programs" },
+        { "label": "Quran Academy", "url": "/community-programs/quran-academy" },
+        { "label": "Children and Youth", "url": "/community-programs/children-and-youth" }
+      ]
+    },
+    {
+      "label": "Community",
+      "url": "/community",
+      "children": [
+        { "label": "Community Services", "url": "/community/community-services" },
+        { "label": "New to Islam Support", "url": "/community/new-to-islam-support" }
+      ]
+    },
+    { "label": "For Schools", "url": "/for-schools" },
+    {
+      "label": "What's On",
+      "url": "/whats-on",
+      "children": [
+        { "label": "Upcoming Events", "url": "/whats-on/upcoming-events" },
+        { "label": "Past Events", "url": "/whats-on/past-events" },
+        { "label": "Calendar", "url": "/whats-on/calendar" }
+      ]
+    },
+    { "label": "Research", "url": "/research" },
+    {
+      "label": "About",
+      "url": "/about",
+      "children": [
+        { "label": "Our Story", "url": "/about/our-story" },
+        { "label": "Mission, Vision and Values", "url": "/about/mission-vision-and-values" }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "label": "Study",
+      "url": "/study",
+      "children": [
+        { "label": "University Courses", "url": "/study/university-courses" },
+        { "label": "Find a Course", "url": "/study/find-a-course" },
+        { "label": "How to Apply", "url": "/study/how-to-apply" }
+      ]
+    },
+    {
+      "label": "Community",
+      "url": "/community",
+      "children": [
+        { "label": "Community Programs", "url": "/community-programs" },
+        { "label": "For Schools", "url": "/for-schools" },
+        { "label": "What's On", "url": "/whats-on" }
+      ]
+    },
+    {
+      "label": "ISRA",
+      "url": "/about",
+      "children": [
+        { "label": "About ISRA", "url": "/about" },
+        { "label": "Research", "url": "/research" },
+        { "label": "Support ISRA", "url": "/support" },
+        { "label": "Contact", "url": "/contact" }
+      ]
+    }
+  ],
+  "bottomBar": [
+    { "label": "Courses", "url": "/study" },
+    { "label": "Events", "url": "/whats-on" },
+    { "label": "Donate", "url": "/support" },
+    { "label": "Contact", "url": "/contact" }
+  ]
+}

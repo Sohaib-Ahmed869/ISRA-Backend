@@ -1,0 +1,26 @@
+[
+  {
+    "name": "General Fund",
+    "slug": "general-fund",
+    "description": "Supports ISRA where the need is greatest.",
+    "order": 1
+  },
+  {
+    "name": "New ISRA Centre",
+    "slug": "new-isra-centre",
+    "description": "Helps build the new ISRA Centre.",
+    "order": 2
+  },
+  {
+    "name": "Scholarships",
+    "slug": "scholarships",
+    "description": "Helps students who could not otherwise afford to study.",
+    "order": 3
+  },
+  {
+    "name": "Zakat",
+    "slug": "zakat",
+    "description": "Zakat eligible support distributed by ISRA.",
+    "order": 4
+  }
+]

@@ -1,0 +1,4 @@
+[
+  { "path": "/", "title": "Home", "area": "global", "headerStyle": "transparent", "publish": true },
+  { "path": "/about", "title": "About ISRA", "area": "about", "publish": true }
+]

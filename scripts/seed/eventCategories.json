@@ -1,0 +1,7 @@
+[
+  { "name": "Lectures and Talks", "slug": "lectures-and-talks", "order": 1 },
+  { "name": "Courses and Workshops", "slug": "courses-and-workshops", "order": 2 },
+  { "name": "Conferences", "slug": "conferences", "order": 3 },
+  { "name": "Community", "slug": "community", "order": 4 },
+  { "name": "Youth", "slug": "youth", "order": 5 }
+]

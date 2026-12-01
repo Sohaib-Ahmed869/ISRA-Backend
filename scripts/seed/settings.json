@@ -1,0 +1,22 @@
+{
+  "utilityLinks": [
+    {
+      "label": "Support ISRA",
+      "url": "/support"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "defaultSeo": {
+    "metaTitle": "ISRA Academy",
+    "metaDescription": "ISRA Academy: university courses, community programs, events and research."
+  },
+  "announcement": {
+    "enabled": false
+  },
+  "footerNote": "ISRA Academy. All rights reserved.",
+  "newsletterHeading": "Stay up to date with ISRA",
+  "emailFromName": "ISRA Academy"
+}

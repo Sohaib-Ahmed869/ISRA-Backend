@@ -1,0 +1,41 @@
+[
+  {
+    "key": "newsletter",
+    "name": "Newsletter",
+    "successMessage": "Thank you for subscribing.",
+    "fields": [
+      {
+        "name": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "placeholder": "you@example.com",
+        "width": "full"
+      }
+    ]
+  },
+  {
+    "key": "contact",
+    "name": "Contact",
+    "successMessage": "Thank you. We will be in touch soon.",
+    "fields": [
+      { "name": "name", "label": "Full name", "type": "text", "required": true, "width": "half" },
+      { "name": "email", "label": "Email", "type": "email", "required": true, "width": "half" },
+      { "name": "phone", "label": "Phone", "type": "phone", "width": "half" },
+      {
+        "name": "campus",
+        "label": "Campus",
+        "type": "select",
+        "options": ["Sydney", "Melbourne", "Online"],
+        "width": "half"
+      },
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "textarea",
+        "required": true,
+        "width": "full"
+      }
+    ]
+  }
+]
