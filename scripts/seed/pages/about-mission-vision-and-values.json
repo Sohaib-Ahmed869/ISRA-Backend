@@ -1,0 +1,113 @@
+{
+  "path": "/about/mission-vision-and-values",
+  "title": "Mission, Vision and Values",
+  "area": "about",
+  "headerStyle": "transparent",
+  "publish": true,
+  "seo": {
+    "metaTitle": "Mission, Vision and Values",
+    "metaDescription": "ISRA's mission, vision and values keep education, community service and institutional growth connected to strong Islamic scholarship and academic excellence.",
+    "canonical": "",
+    "ogImage": "/media/mission-hero.webp",
+    "noindex": false
+  },
+  "data": {
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "eyebrow": "Mission, Vision and Values",
+          "heading": "The ideas that hold the work together.",
+          "intro": "ISRA's mission, vision and values keep education, community service and institutional growth connected to strong Islamic scholarship, academic excellence and a confident Australian Muslim contribution.",
+          "image": "/media/mission-hero.webp",
+          "imageAlt": "An ISRA scholar teaching",
+          "buttons": [
+            {
+              "label": "See Our Work",
+              "url": "/about",
+              "variant": ""
+            }
+          ],
+          "height": "standard",
+          "align": "left",
+          "textWidth": "narrow",
+          "showBreadcrumb": false
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "Our mission",
+          "heading": "A point of reference for Islamic education and community service.",
+          "level": "h2",
+          "text": "We combine the scholarly tradition of Islam with academic excellence. We foster the development and enrichment of Australian Muslim identity in faith, knowledge and service.",
+          "image": "/media/mission-our-mission.webp",
+          "imageAlt": "ISRA students in class",
+          "imageSide": "right",
+          "imageRatio": "square",
+          "slides": [],
+          "buttons": [],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "Our vision",
+          "heading": "Be the leading voice of Islam in Australia through Islamic tertiary education and community service.",
+          "level": "h2",
+          "text": "This vision asks ISRA to contribute through education and service: developing knowledge, people and institutions that can serve Australian Muslims and the broader society with confidence and responsibility.",
+          "image": "/media/mission-our-vision.webp",
+          "imageAlt": "An ISRA community event",
+          "imageSide": "left",
+          "imageRatio": "square",
+          "slides": [],
+          "buttons": [],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "Values",
+        "props": {
+          "eyebrow": "Our values",
+          "heading": "Values that shape how the work is done.",
+          "items": [
+            {
+              "title": "Sincerity in intention and action.",
+              "text": "Work that is done for the sake of Allah, whether or not anyone is watching.",
+              "image": "/media/value-sincerity.webp",
+              "imageAlt": "A student in reflection"
+            }
+          ],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "CtaBand",
+        "props": {
+          "eyebrow": "Islamic Sciences & Research Academy",
+          "heading": "Begin your journey in\nIslamic scholarship",
+          "text": "",
+          "buttons": [
+            {
+              "label": "Explore Our Degrees",
+              "url": "/study",
+              "variant": ""
+            },
+            {
+              "label": "Explore the Community",
+              "url": "/community-programs",
+              "variant": ""
+            }
+          ],
+          "showPeople": true,
+          "imageLeft": "/images/cta-graduate-left.webp",
+          "imageRight": "/images/cta-graduate-right.webp"
+        }
+      }
+    ]
+  }
+}
