@@ -1,0 +1,30 @@
+{
+  "name": "isra-backend",
+  "version": "1.0.0",
+  "description": "ISRA Academy website API (Express, Mongoose)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "helmet": "8.3.0",
+    "mongoose": "9.13.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
