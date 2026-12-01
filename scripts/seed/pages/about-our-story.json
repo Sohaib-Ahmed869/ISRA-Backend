@@ -1,0 +1,143 @@
+{
+  "path": "/about/our-story",
+  "title": "Our Story",
+  "area": "about",
+  "headerStyle": "transparent",
+  "publish": true,
+  "seo": {
+    "metaTitle": "Our Story",
+    "metaDescription": "Established in 2009, ISRA grew from Australia's dialogue movement into an institution of learning and service for Australian Muslim life.",
+    "canonical": "",
+    "ogImage": "/media/our-story-hero.webp",
+    "noindex": false
+  },
+  "data": {
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "eyebrow": "Our Story",
+          "heading": "An institution shaped by Australian Muslim life.",
+          "intro": "ISRA emerged at a time when Australian Muslims were asking what contribution could look like beyond settlement and dialogue. Its answer was to invest in deeper knowledge, stronger local leadership and institutions able to serve confidently while staying grounded in the tradition.",
+          "image": "/media/our-story-hero.webp",
+          "imageAlt": "An ISRA community gathering",
+          "buttons": [
+            {
+              "label": "Explore Our Impact",
+              "url": "/about",
+              "variant": ""
+            }
+          ],
+          "height": "standard",
+          "align": "left",
+          "textWidth": "medium",
+          "showBreadcrumb": false
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "Since 2009",
+          "heading": "From dialogue to an institution of learning and service.",
+          "level": "h2",
+          "text": "Established in 2009, ISRA grew from Australia's dialogue movement and the evolving place of Muslims within Australian society. Education became the bridge: a way to strengthen Muslim identity, connect communities with institutions and contribute thoughtfully to religious, intellectual and social life.",
+          "image": "/media/our-story-since-2009.webp",
+          "imageAlt": "ISRA's early years",
+          "imageSide": "left",
+          "imageRatio": "square",
+          "slides": [],
+          "buttons": [],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "Sydney, Melbourne and beyond",
+          "heading": "The work grew because the need did.",
+          "level": "h2",
+          "text": "University education expanded. Community programs took shape. Melbourne became a permanent part of ISRA's story. Research, youth development, school services and support for people new to Islam followed. Online learning widened access again. The form of the work has changed, but its centre has remained the same: knowledge in service of people.",
+          "image": "/media/about-overview-hero.webp",
+          "imageAlt": "ISRA graduates at a graduation ceremony",
+          "imageSide": "right",
+          "imageRatio": "square",
+          "slides": [],
+          "buttons": [],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "background": "white",
+          "paddingTop": "md",
+          "paddingBottom": "none",
+          "width": "contained",
+          "gap": "sm",
+          "anchor": "",
+          "content": [
+            {
+              "type": "HeadingIntro",
+              "props": {
+                "eyebrow": "What comes next",
+                "heading": "Build institutions worthy of the next generation.",
+                "level": "h2",
+                "size": "h2",
+                "intro": "The next chapter is about depth as much as growth: developing scholarship, strengthening local leadership, creating spaces for worship and learning, and leaving Australian Muslims with institutions that can carry knowledge responsibly into the future.",
+                "align": "left",
+                "maxWidth": "wide",
+                "buttons": [
+                  {
+                    "label": "See the New ISRA Centre",
+                    "url": "/community/new-isra-centre",
+                    "variant": ""
+                  },
+                  {
+                    "label": "Support the Work",
+                    "url": "/support",
+                    "variant": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "ImageBlock",
+              "props": {
+                "image": "/media/our-story-next-chapter.webp",
+                "imageAlt": "The New ISRA Centre",
+                "shape": "banner",
+                "bleed": true,
+                "caption": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "CtaBand",
+        "props": {
+          "eyebrow": "Islamic Sciences & Research Academy",
+          "heading": "Begin your journey in\nIslamic scholarship",
+          "text": "",
+          "buttons": [
+            {
+              "label": "Explore Our Degrees",
+              "url": "/study",
+              "variant": ""
+            },
+            {
+              "label": "Explore the Community",
+              "url": "/community-programs",
+              "variant": ""
+            }
+          ],
+          "showPeople": true,
+          "imageLeft": "/images/cta-graduate-left.webp",
+          "imageRight": "/images/cta-graduate-right.webp"
+        }
+      }
+    ]
+  }
+}
