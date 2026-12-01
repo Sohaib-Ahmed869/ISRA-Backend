@@ -5,23 +5,37 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
+    "dev:memory": "node scripts/devMemory.js",
     "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seed:admin": "node scripts/seedAdmin.js",
+    "seed:content": "node scripts/seedContent.js"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1182.0",
+    "@aws-sdk/s3-request-presigner": "3.1182.0",
+    "bcryptjs": "3.0.3",
     "cors": "2.8.6",
     "dotenv": "18.0.10",
     "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
     "helmet": "8.3.0",
-    "mongoose": "9.13.1"
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "9.13.1",
+    "nodemailer": "10.6.2",
+    "stripe": "23.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.16.0",
     "globals": "17.14.0",
-    "prettier": "3.10.1"
+    "mongodb-memory-server": "11.4.0",
+    "prettier": "3.10.1",
+    "supertest": "7.3.2"
   },
   "private": true,
   "engines": {
