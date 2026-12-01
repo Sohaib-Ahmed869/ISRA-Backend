@@ -1,0 +1,137 @@
+{
+  "path": "/",
+  "title": "Home",
+  "area": "global",
+  "headerStyle": "transparent",
+  "publish": true,
+  "seo": {
+    "metaTitle": "ISRA Academy: Islamic scholarship for Australian Muslim life",
+    "metaDescription": "ISRA is a point of reference for Islamic education and community service, bringing the scholarly tradition of Islam together with academic excellence.",
+    "canonical": "",
+    "ogImage": "/media/home-hero.webp",
+    "noindex": false
+  },
+  "data": {
+    "content": [
+      {
+        "type": "HomeHero",
+        "props": {
+          "eyebrow": "Faith. Knowledge. Service.",
+          "heading": "Islamic scholarship for Australian Muslim life.",
+          "intro": "ISRA is a point of reference for Islamic education and community service, bringing the scholarly tradition of Islam together with academic excellence and the realities of Muslim life in Australia. Across university study, community learning, research, schools and service, knowledge is connected to faith, practice and contribution.",
+          "image": "/media/home-hero.webp",
+          "imageAlt": "A graduate receives a gift at an ISRA graduation ceremony",
+          "video": "",
+          "overlay": "standard",
+          "buttons": [
+            {
+              "label": "Explore study",
+              "url": "/study",
+              "variant": ""
+            },
+            {
+              "label": "Explore program",
+              "url": "/community-programs",
+              "variant": ""
+            }
+          ],
+          "barTitle": "Find what is happening near you.",
+          "barText": "See local programs, events and services",
+          "locations": [
+            {
+              "label": "Sydney",
+              "url": "/community-programs/sydney-programs",
+              "image": "/media/location-sydney.webp"
+            },
+            {
+              "label": "Melbourne",
+              "url": "/community-programs/melbourne-programs",
+              "image": "/media/location-sydney.webp"
+            },
+            {
+              "label": "Online",
+              "url": "/community-programs/online-programs",
+              "image": "/media/location-sydney.webp"
+            }
+          ]
+        }
+      },
+      {
+        "type": "CardGrid",
+        "props": {
+          "eyebrow": "Start where you are",
+          "heading": "What brings you to ISRA today?",
+          "intro": "You may be looking for a degree, a place to learn Quran, support for your school, a community gathering, research or simply a place to ask a question. Start with what you need and we will help you find the right place.",
+          "cards": [
+            {
+              "image": "/media/home-start-1.webp",
+              "imageAlt": "",
+              "title": "Study at university",
+              "text": "",
+              "linkLabel": "Browse Degrees",
+              "url": "/study"
+            },
+            {
+              "image": "/media/home-start-2.webp",
+              "imageAlt": "",
+              "title": "Join a community program",
+              "text": "",
+              "linkLabel": "Browse Programs",
+              "url": "/community-programs"
+            },
+            {
+              "image": "/media/home-start-3.webp",
+              "imageAlt": "",
+              "title": "Find an event",
+              "text": "",
+              "linkLabel": "View Events",
+              "url": "/whats-on"
+            },
+            {
+              "image": "/media/home-start-4.webp",
+              "imageAlt": "",
+              "title": "For schools",
+              "text": "",
+              "linkLabel": "For Schools",
+              "url": "/for-schools"
+            },
+            {
+              "image": "/media/home-start-4.webp",
+              "imageAlt": "",
+              "title": "Explore research",
+              "text": "",
+              "linkLabel": "Explore Research",
+              "url": "/research"
+            }
+          ],
+          "layout": "row",
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "CtaBand",
+        "props": {
+          "eyebrow": "Islamic Sciences & Research Academy",
+          "heading": "Begin your journey in\nIslamic scholarship",
+          "text": "",
+          "buttons": [
+            {
+              "label": "Explore Our Degrees",
+              "url": "/study",
+              "variant": ""
+            },
+            {
+              "label": "Explore the Community",
+              "url": "/community-programs",
+              "variant": ""
+            }
+          ],
+          "showPeople": true,
+          "imageLeft": "/images/cta-graduate-left.webp",
+          "imageRight": "/images/cta-graduate-right.webp"
+        }
+      }
+    ]
+  }
+}
