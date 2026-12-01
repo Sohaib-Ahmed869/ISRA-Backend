@@ -1,0 +1,119 @@
+{
+  "path": "/about/overview",
+  "title": "About Overview",
+  "area": "about",
+  "headerStyle": "transparent",
+  "publish": true,
+  "seo": {
+    "metaTitle": "About ISRA: faith, knowledge and service",
+    "metaDescription": "ISRA is a point of reference for Islamic education and community service in Australia, bringing the scholarly tradition of Islam together with academic excellence.",
+    "canonical": "",
+    "ogImage": "/media/about-overview-hero.webp",
+    "noindex": false
+  },
+  "data": {
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "eyebrow": "About ISRA",
+          "heading": "Faith, knowledge and service\nin Australian Muslim life.",
+          "intro": "ISRA is a point of reference for Islamic education and community service. Since 2009, the work has grown across university education, community programs, research, schools, youth, new Muslim support and public engagement, while remaining centred on the scholarly tradition of Islam and the needs of Australian Muslim life.",
+          "image": "/media/about-overview-hero.webp",
+          "imageAlt": "ISRA graduates at a graduation ceremony",
+          "buttons": [
+            {
+              "label": "Our Story",
+              "url": "/about/our-story",
+              "variant": ""
+            },
+            {
+              "label": "Our Impact",
+              "url": "/about",
+              "variant": ""
+            }
+          ],
+          "height": "standard",
+          "align": "left",
+          "showBreadcrumb": false
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "What holds the work together",
+          "heading": "A point of reference for Islamic education and community service.",
+          "level": "h2",
+          "text": "ISRA combines the scholarly tradition of Islam with academic excellence, fostering the development and enrichment of Australian Muslim identity in faith, knowledge and service.",
+          "image": "/media/about-overview-reference.webp",
+          "imageAlt": "Students learning together at ISRA",
+          "imageSide": "left",
+          "imageRatio": "portrait",
+          "slides": [],
+          "buttons": [
+            {
+              "label": "Mission, Vision and Values",
+              "url": "/about/mission-vision-and-values",
+              "variant": ""
+            }
+          ],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "ImageWithText",
+        "props": {
+          "eyebrow": "An Australian Muslim institution",
+          "heading": "Rooted in the tradition, engaged with Australian society.",
+          "level": "h2",
+          "text": "ISRA was built around the conviction that Muslims can engage deeply with their tradition while contributing confidently to the society they call home. That means scholarship, critical thought, service and institutions able to respond to the religious, intellectual and social needs of Australian Muslim life.",
+          "image": "/media/about-overview-university-study.webp",
+          "imageAlt": "University study at ISRA",
+          "imageSide": "right",
+          "imageRatio": "tall",
+          "slides": [
+            {
+              "title": "University Study",
+              "text": "Accredited Islamic studies and Arabic qualifications, from a six-month certificate to a doctorate.",
+              "image": "/media/about-overview-university-study.webp",
+              "imageAlt": "University study at ISRA"
+            }
+          ],
+          "buttons": [
+            {
+              "label": "Explore Our Work",
+              "url": "/about",
+              "variant": ""
+            }
+          ],
+          "background": "white",
+          "anchor": ""
+        }
+      },
+      {
+        "type": "CtaBand",
+        "props": {
+          "eyebrow": "Islamic Sciences & Research Academy",
+          "heading": "Begin your journey in\nIslamic scholarship",
+          "text": "",
+          "buttons": [
+            {
+              "label": "Explore Our Degrees",
+              "url": "/study",
+              "variant": ""
+            },
+            {
+              "label": "Explore the Community",
+              "url": "/community-programs",
+              "variant": ""
+            }
+          ],
+          "showPeople": true,
+          "imageLeft": "/images/cta-graduate-left.webp",
+          "imageRight": "/images/cta-graduate-right.webp"
+        }
+      }
+    ]
+  }
+}

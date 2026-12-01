@@ -95,3 +95,24 @@ test('seed:admin creates the admin once and resets the password on a second run'
     .send({ email: 'seed@test.local', password: 'second-password' })
     .expect(200);
 });
+
+test('page seed files get stable block ids, including blocks inside slots', () => {
+  const { withBlockIds } = require('../scripts/seedContent');
+  const data = {
+    content: [
+      { type: 'PageHero', props: { heading: 'Hello' } },
+      {
+        type: 'Section',
+        props: { content: [{ type: 'RichText', props: { body: '<p>x</p>' } }], id: 'kept' },
+      },
+    ],
+  };
+  const first = withBlockIds(data, '/about/overview');
+  const second = withBlockIds(data, '/about/overview');
+  assert.deepEqual(first, second);
+  assert.equal(first.content[0].props.id, 'PageHero-about-overview-0');
+  assert.equal(first.content[1].props.id, 'kept');
+  assert.equal(first.content[1].props.content[0].props.id, 'RichText-about-overview-1-content-0');
+  assert.deepEqual(first.root, { props: {} });
+  assert.equal(withBlockIds(data, '/').content[0].props.id, 'PageHero-home-0');
+});

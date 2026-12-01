@@ -1,12 +1,20 @@
 {
   "utilityLinks": [
     {
-      "label": "Support ISRA",
-      "url": "/support"
+      "label": "Current Students",
+      "url": "https://www.isra.org.au"
     },
     {
-      "label": "Contact",
-      "url": "/contact"
+      "label": "SoR Resource Login",
+      "url": "/for-schools/sor-resource-login"
+    },
+    {
+      "label": "Staff Login",
+      "url": "/admin/login"
+    },
+    {
+      "label": "Search",
+      "url": "/search"
     }
   ],
   "defaultSeo": {
@@ -14,9 +22,50 @@
     "metaDescription": "ISRA Academy: university courses, community programs, events and research."
   },
   "announcement": {
-    "enabled": false
+    "enabled": true,
+    "text": "Session 2 applications for the Bachelor of Islamic Studies close soon.",
+    "linkLabel": "View Key Dates",
+    "linkUrl": "/study/applying-to-study"
   },
-  "footerNote": "ISRA Academy. All rights reserved.",
-  "newsletterHeading": "Stay up to date with ISRA",
-  "emailFromName": "ISRA Academy"
+  "footerNote": "TEQSA Provider Identification: PRV12018 (Australian University). CRICOS Provider: 00005F.",
+  "newsletterHeading": "Stay Connected to Islamic Learning",
+  "emailFromName": "ISRA Academy",
+  "campuses": [
+    {
+      "name": "Sydney",
+      "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+      "email": "info@isra.org.au",
+      "phone": "",
+      "mapUrl": ""
+    },
+    {
+      "name": "Melbourne",
+      "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+      "email": "melb@isra.org.au",
+      "phone": "",
+      "mapUrl": ""
+    }
+  ],
+  "socials": [
+    {
+      "platform": "facebook",
+      "url": "#"
+    },
+    {
+      "platform": "x",
+      "url": "#"
+    },
+    {
+      "platform": "youtube",
+      "url": "#"
+    },
+    {
+      "platform": "instagram",
+      "url": "#"
+    },
+    {
+      "platform": "linkedin",
+      "url": "#"
+    }
+  ]
 }

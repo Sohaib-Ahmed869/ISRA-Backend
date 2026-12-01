@@ -7,6 +7,9 @@
 //   funds.json            [{ name, slug?, description?, image?, active?, order? }]
 //   forms.json            [{ key, name, fields, recipients?, successMessage? }]
 //   pages.json            [{ path, title, area?, headerStyle?, seo?, data?, publish? }]
+//   pages/*.json          one page per file, same shape as a pages.json record. Blocks in
+//                         data.content (and in slots) may leave out props.id; a stable id is
+//                         generated from the page path and the block position.
 //   events.json           [{ title, slug?, startAt, category? (slug), ... }]
 //   articles.json         [{ title, slug?, type?, ... }]
 //   courses.json          [{ title, slug?, kind?, ... }]
@@ -77,6 +80,44 @@ async function seedNavigation(data) {
   return count;
 }
 
+// Reads every file in seed/pages/ as one page record.
+function readPageFiles(dir) {
+  const folder = path.join(dir, 'pages');
+  if (!fs.existsSync(folder)) return [];
+  return fs
+    .readdirSync(folder)
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .map((file) => JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')));
+}
+
+// Gives every block a stable props.id (Puck needs one) so seed files stay readable
+// and a second run produces identical data.
+function withBlockIds(data, pagePath) {
+  if (!data || !Array.isArray(data.content)) return data;
+  const prefix = pagePath.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
+  const visit = (blocks, trail) =>
+    blocks.map((block, index) => {
+      const here = `${trail}${index}`;
+      const props = { ...(block.props || {}) };
+      if (!props.id) props.id = `${block.type}-${prefix}-${here}`;
+      for (const [key, value] of Object.entries(props)) {
+        const isSlot =
+          Array.isArray(value) &&
+          value.length > 0 &&
+          value.every((item) => item && item.type && item.props);
+        if (isSlot) props[key] = visit(value, `${here}-${key}-`);
+      }
+      return { ...block, props };
+    });
+  return {
+    root: { props: {} },
+    zones: {},
+    ...data,
+    content: visit(data.content, ''),
+  };
+}
+
 // Parents first, so "/about" exists before "/about/our-story".
 async function seedPages(records) {
   const pages = records
@@ -106,7 +147,7 @@ async function seedPages(records) {
     if (record.seo) page.seo = record.seo;
     // Without "data" an existing page keeps whatever the editors built.
     if (record.data) {
-      page.draftData = record.data;
+      page.draftData = withBlockIds(record.data, record.path);
       page.markModified('draftData');
     }
     await page.save();
@@ -160,7 +201,11 @@ const STEPS = [
 async function seedContent({ dir = SEED_DIR, log = console.log } = {}) {
   const summary = {};
   for (const [file, run] of STEPS) {
-    const data = readJson(dir, file);
+    let data = readJson(dir, file);
+    if (file === 'pages.json') {
+      const extra = readPageFiles(dir);
+      if (extra.length > 0) data = [...(data || []), ...extra];
+    }
     if (data === null) continue;
     summary[file] = await run(data);
     log(`Seeded ${file} (${summary[file]})`);
@@ -181,4 +226,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { seedContent };
+module.exports = { seedContent, withBlockIds };

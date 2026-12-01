@@ -3,51 +3,1127 @@
     {
       "label": "Study",
       "url": "/study",
-      "description": "University courses delivered in partnership with Charles Sturt University.",
-      "cta": { "label": "Find a course", "url": "/study/find-a-course" },
+      "description": "Accredited Islamic studies and Arabic with Charles Sturt University.",
+      "image": "",
+      "cta": {
+        "label": "Find a course",
+        "url": "/study/find-a-course"
+      },
       "children": [
-        { "label": "University Courses", "url": "/study/university-courses" },
-        { "label": "Undergraduate Courses", "url": "/study/undergraduate-courses" },
-        { "label": "Postgraduate Courses", "url": "/study/postgraduate-courses" },
-        { "label": "Research Degrees", "url": "/study/research-degrees" },
-        { "label": "How to Apply", "url": "/study/how-to-apply" }
+        {
+          "label": "University courses",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "University Courses",
+              "url": "/study",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Find a Course",
+              "url": "/study/find-a-course",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Undergraduate Courses",
+              "url": "/study/undergraduate-courses",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Postgraduate Courses",
+              "url": "/study/postgraduate-courses",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Research Degrees",
+              "url": "/study/research-degrees",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Disciplines",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Islamic Studies",
+              "url": "/study/islamic-studies",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Arabic",
+              "url": "/study/arabic",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Islamic Psychology",
+              "url": "/study/islamic-psychology",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Applying",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Applying to Study",
+              "url": "/study/applying-to-study",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "How to Apply",
+              "url": "/study/applying-to-study/how-to-apply",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Recognition of Prior Learning",
+              "url": "/study/applying-to-study/recognition-of-prior-learning",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Careers and Requirements",
+              "url": "/study/applying-to-study/careers-and-requirements",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "ISRA x Charles Sturt Partnership",
+              "url": "/study/charles-sturt-partnership",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
       ]
     },
     {
       "label": "Community Programs",
       "url": "/community-programs",
-      "description": "Learning for every age and stage, online and on campus.",
+      "description": "Weekly learning, Quran, youth and special courses in Sydney, Melbourne and online.",
+      "image": "",
+      "cta": {
+        "label": "All programs",
+        "url": "/community-programs/all-programs"
+      },
       "children": [
-        { "label": "All Programs", "url": "/community-programs/all-programs" },
-        { "label": "Quran Academy", "url": "/community-programs/quran-academy" },
-        { "label": "Children and Youth", "url": "/community-programs/children-and-youth" }
+        {
+          "label": "Browse",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Community Programs",
+              "url": "/community-programs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "All Programs",
+              "url": "/community-programs/all-programs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Online Programs",
+              "url": "/community-programs/online-programs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Sydney Programs",
+              "url": "/community-programs/sydney-programs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Melbourne Programs",
+              "url": "/community-programs/melbourne-programs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Quran and youth",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Quran Academy",
+              "url": "/community-programs/quran-academy",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Children and Youth",
+              "url": "/community-programs/children-and-youth",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "ISRA Youth College",
+              "url": "/community-programs/children-and-youth/isra-youth-college",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "ISRA Children's Library",
+              "url": "/community-programs/children-and-youth/isra-childrens-library",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Adult learning",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Adult Islamic Learning",
+              "url": "/community-programs/adult-islamic-learning",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Weekly Islamic Learning",
+              "url": "/community-programs/adult-islamic-learning/weekly-islamic-learning",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Special Courses",
+              "url": "/community-programs/adult-islamic-learning/special-courses",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "For Schools",
+      "url": "/for-schools",
+      "description": "Studies of Religion support, incursions, workshops and teacher development.",
+      "image": "",
+      "cta": {
+        "label": "School services enquiry",
+        "url": "/for-schools/school-services-enquiry"
+      },
+      "children": [
+        {
+          "label": "Curriculum",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "For Schools",
+              "url": "/for-schools",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Studies of Religion",
+              "url": "/for-schools/studies-of-religion",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Society and Culture",
+              "url": "/for-schools/society-and-culture",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Teaching Resources and Subscription",
+              "url": "/for-schools/teaching-resources-and-subscription",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "SoR Resource Login",
+              "url": "/for-schools/sor-resource-login",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Experiences",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Incursions and Excursions",
+              "url": "/for-schools/incursions-and-excursions",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Student Workshops",
+              "url": "/for-schools/student-workshops",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Student Iftar",
+              "url": "/for-schools/student-iftar",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "In Focus Conference",
+              "url": "/for-schools/in-focus-conference",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Services",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Speaker Requests",
+              "url": "/for-schools/speaker-requests",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Teacher In Service",
+              "url": "/for-schools/teacher-in-service",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Islamic Education Services",
+              "url": "/for-schools/islamic-education-services",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "School Services Enquiry",
+              "url": "/for-schools/school-services-enquiry",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
       ]
     },
     {
       "label": "Community",
       "url": "/community",
+      "description": "Support for new Muslims, community talks, prayer and the New ISRA Centre.",
+      "image": "",
+      "cta": {
+        "label": "Book a community talk",
+        "url": "/community/community-talks/book-a-community-talk"
+      },
       "children": [
-        { "label": "Community Services", "url": "/community/community-services" },
-        { "label": "New to Islam Support", "url": "/community/new-to-islam-support" }
+        {
+          "label": "Support",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Community Services",
+              "url": "/community",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "New to Islam Support",
+              "url": "/community/new-to-islam-support",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Get Support and Learn to Pray",
+              "url": "/community/new-to-islam-support/get-support-and-learn-to-pray",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Prayer and Worship",
+              "url": "/community/prayer-and-worship",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Engage",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Community Talks",
+              "url": "/community/community-talks",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Book a Community Talk",
+              "url": "/community/community-talks/book-a-community-talk",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Community Initiative",
+              "url": "/community/community-initiative",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "New ISRA Centre",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "New ISRA Centre",
+              "url": "/community/new-isra-centre",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Vision and Masterplan",
+              "url": "/community/new-isra-centre/vision-and-masterplan",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Facilities and Services",
+              "url": "/community/new-isra-centre/facilities-and-services",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Project Updates",
+              "url": "/community/new-isra-centre/project-updates",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Centre FAQs",
+              "url": "/community/new-isra-centre/centre-faqs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
       ]
     },
-    { "label": "For Schools", "url": "/for-schools" },
     {
-      "label": "What's On",
-      "url": "/whats-on",
+      "label": "Research & Insight",
+      "url": "/research",
+      "description": "Scholarship, publications and commentary from ISRA researchers.",
+      "image": "",
+      "cta": {
+        "label": "Media and expert enquiries",
+        "url": "/research/media-and-expert-enquiries"
+      },
       "children": [
-        { "label": "Upcoming Events", "url": "/whats-on/upcoming-events" },
-        { "label": "Past Events", "url": "/whats-on/past-events" },
-        { "label": "Calendar", "url": "/whats-on/calendar" }
+        {
+          "label": "Research",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Research and Insights",
+              "url": "/research",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Research Overview",
+              "url": "/research/research-overview",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Researchers and Academic Team",
+              "url": "/research/researchers-and-academic-team",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Conferences and Symposia",
+              "url": "/research/conferences-and-symposia",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Read",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Articles and Commentary",
+              "url": "/research/articles",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Publications and Reports",
+              "url": "/research/publications",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Australian Journal of Islamic Studies",
+              "url": "/research/australian-journal-of-islamic-studies",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
       ]
     },
-    { "label": "Research", "url": "/research" },
+    {
+      "label": "What’s On",
+      "url": "/whats-on",
+      "description": "Events, talks and gatherings in Sydney, Melbourne and online.",
+      "image": "",
+      "cta": {
+        "label": "View the calendar",
+        "url": "/whats-on/calendar"
+      },
+      "children": [
+        {
+          "label": "Events",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "What’s On",
+              "url": "/whats-on",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Upcoming Events",
+              "url": "/whats-on/upcoming-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Past Events",
+              "url": "/whats-on/past-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Calendar and Filters",
+              "url": "/whats-on/calendar",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "By location",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Sydney Events",
+              "url": "/whats-on/sydney-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Melbourne Events",
+              "url": "/whats-on/melbourne-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Online Events",
+              "url": "/whats-on/online-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
     {
       "label": "About",
       "url": "/about",
+      "description": "Our story, mission and the people behind ISRA since 2009.",
+      "image": "",
+      "cta": {
+        "label": "Contact us",
+        "url": "/contact"
+      },
       "children": [
-        { "label": "Our Story", "url": "/about/our-story" },
-        { "label": "Mission, Vision and Values", "url": "/about/mission-vision-and-values" }
+        {
+          "label": "About ISRA",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "About ISRA",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "About Overview",
+              "url": "/about/overview",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Our Story",
+              "url": "/about/our-story",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Mission, Vision and Values",
+              "url": "/about/mission-vision-and-values",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Governance",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Partnerships and Accreditation",
+              "url": "/about/partnerships-and-accreditation",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Annual Reports",
+              "url": "/about/annual-reports",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Support ISRA",
+          "url": "",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Support ISRA",
+              "url": "/support",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Donate",
+              "url": "/support/donate",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Ways to Give and FAQs",
+              "url": "/support/ways-to-give",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Volunteer",
+              "url": "/support/volunteer",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
       ]
     }
   ],
@@ -55,36 +1131,249 @@
     {
       "label": "Study",
       "url": "/study",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
       "children": [
-        { "label": "University Courses", "url": "/study/university-courses" },
-        { "label": "Find a Course", "url": "/study/find-a-course" },
-        { "label": "How to Apply", "url": "/study/how-to-apply" }
+        {
+          "label": "Browse All Programs",
+          "url": "/study/find-a-course",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "How to Apply",
+          "url": "/study/applying-to-study/how-to-apply",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Entry Requirements",
+          "url": "/study/applying-to-study/careers-and-requirements",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Fees and Scholarship",
+          "url": "/study/applying-to-study",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Short Courses",
+          "url": "/community-programs/adult-islamic-learning/special-courses",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Postgraduate Study",
+          "url": "/study/postgraduate-courses",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        }
       ]
     },
     {
-      "label": "Community",
-      "url": "/community",
-      "children": [
-        { "label": "Community Programs", "url": "/community-programs" },
-        { "label": "For Schools", "url": "/for-schools" },
-        { "label": "What's On", "url": "/whats-on" }
-      ]
-    },
-    {
-      "label": "ISRA",
+      "label": "About ISRA",
       "url": "/about",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
       "children": [
-        { "label": "About ISRA", "url": "/about" },
-        { "label": "Research", "url": "/research" },
-        { "label": "Support ISRA", "url": "/support" },
-        { "label": "Contact", "url": "/contact" }
+        {
+          "label": "Our Story",
+          "url": "/about/our-story",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Research & Publications",
+          "url": "/research",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Events",
+          "url": "/whats-on",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "News and Blogs",
+          "url": "/research/articles",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Careers",
+          "url": "/about",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Contact Us",
+          "url": "/contact",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "label": "ISRA Network",
+      "url": "",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": [
+        {
+          "label": "ISRA Academy",
+          "url": "https://www.isra.org.au",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Museum of Islamic Art Australia",
+          "url": "https://miaaustralia.org",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Sydney Muslim Writers Festival",
+          "url": "#",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        }
       ]
     }
   ],
   "bottomBar": [
-    { "label": "Courses", "url": "/study" },
-    { "label": "Events", "url": "/whats-on" },
-    { "label": "Donate", "url": "/support" },
-    { "label": "Contact", "url": "/contact" }
+    {
+      "label": "Study",
+      "url": "/study",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": []
+    },
+    {
+      "label": "Programs",
+      "url": "/community-programs",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": []
+    },
+    {
+      "label": "Events",
+      "url": "/whats-on",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": []
+    },
+    {
+      "label": "Donate",
+      "url": "/support/donate",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": []
+    }
   ]
 }
