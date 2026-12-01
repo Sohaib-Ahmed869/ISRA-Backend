@@ -2,19 +2,80 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const { LOCAL_FRONTEND_URL } = require('./config/constants');
-const healthRouter = require('./routes/health');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+const healthRouter = require('./routes/health');
+const webhooksRouter = require('./routes/webhooks');
+const authRouter = require('./routes/auth');
+const usersRouter = require('./routes/users');
+const pagesRouter = require('./routes/pages');
+const events = require('./routes/events');
+const eventCategories = require('./routes/eventCategories');
+const articles = require('./routes/articles');
+const courses = require('./routes/courses');
+const people = require('./routes/people');
+const mediaRouter = require('./routes/media');
+const navigation = require('./routes/navigation');
+const settings = require('./routes/settings');
+const forms = require('./routes/forms');
+const funds = require('./routes/funds');
+const donations = require('./routes/donations');
+const redirects = require('./routes/redirects');
+const searchRouter = require('./routes/search');
+const sitemapRouter = require('./routes/sitemap');
 
 const app = express();
 
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_URL || LOCAL_FRONTEND_URL }));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || LOCAL_FRONTEND_URL,
+    allowedHeaders: ['Authorization', 'Content-Type'],
+  }),
+);
 
-// The Stripe webhook route (day 6) must be mounted here, before express.json(), with express.raw().
+// Stripe needs the raw body for its signature check, so this router (which applies
+// express.raw() itself) is mounted before express.json().
+app.use('/api/webhooks', webhooksRouter);
+
 app.use(express.json({ limit: '2mb' }));
 
 app.use('/health', healthRouter);
+app.use('/api/health', healthRouter);
+
+// Public and mixed routers
+app.use('/api/auth', authRouter);
+app.use('/api/pages', pagesRouter);
+app.use('/api/events', events.publicRouter);
+app.use('/api/event-categories', eventCategories.publicRouter);
+app.use('/api/articles', articles.publicRouter);
+app.use('/api/courses', courses.publicRouter);
+app.use('/api/people', people.publicRouter);
+app.use('/api/media', mediaRouter);
+app.use('/api/navigation', navigation.publicRouter);
+app.use('/api/settings', settings.publicRouter);
+app.use('/api/forms', forms.publicRouter);
+app.use('/api/funds', funds.publicRouter);
+app.use('/api/donations', donations.publicRouter);
+app.use('/api/redirects', redirects.publicRouter);
+app.use('/api/search', searchRouter);
+app.use('/api/sitemap', sitemapRouter);
+
+// Admin routers (JWT)
+app.use('/api/admin/users', usersRouter);
+app.use('/api/admin/events', events.adminRouter);
+app.use('/api/admin/event-categories', eventCategories.adminRouter);
+app.use('/api/admin/articles', articles.adminRouter);
+app.use('/api/admin/courses', courses.adminRouter);
+app.use('/api/admin/people', people.adminRouter);
+app.use('/api/admin/navigation', navigation.adminRouter);
+app.use('/api/admin/settings', settings.adminRouter);
+app.use('/api/admin/forms', forms.adminRouter);
+app.use('/api/admin/submissions', forms.submissionsRouter);
+app.use('/api/admin/funds', funds.adminRouter);
+app.use('/api/admin/donations', donations.adminRouter);
+app.use('/api/admin/redirects', redirects.adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);
