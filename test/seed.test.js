@@ -60,11 +60,18 @@ test('seed:content loads the sample JSON and is safe to run twice', async () => 
 
   const home = await ctx.request.get('/api/pages/by-path?path=/').expect(200);
   assert.equal(home.body.page.fullPath, '/');
-  assert.deepEqual(home.body.page.data, { content: [], root: { props: {} }, zones: {} });
+  // The homepage comes from seed/pages/home.json; every block gets a stable id.
+  assert.ok(home.body.page.data.content.length > 0);
+  assert.ok(home.body.page.data.content.every((block) => block.props.id));
+
+  // A page listed without "data" (About ISRA in pages.json) starts empty.
+  const about = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
+  assert.deepEqual(about.body.page.data, { content: [], root: { props: {} }, zones: {} });
 });
 
+// Applies to pages whose seed record has no "data": the seed then only keeps title and settings.
 test('seed:content does not overwrite page content built by editors', async () => {
-  const home = await ctx.request.get('/api/pages/by-path?path=/').expect(200);
+  const home = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
   const data = {
     content: [{ type: 'Hero', props: { heading: 'Built in the CMS' } }],
     root: { props: {} },
@@ -74,7 +81,7 @@ test('seed:content does not overwrite page content built by editors', async () =
   await ctx.asEditor.post(`/api/pages/${home.body.page.id}/publish`).expect(200);
 
   await seedContent({ log: () => {} });
-  const after = await ctx.request.get('/api/pages/by-path?path=/').expect(200);
+  const after = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
   assert.deepEqual(after.body.page.data, data);
 });
 
