@@ -3,6 +3,8 @@ const MB = 1024 * 1024;
 
 module.exports = {
   DEFAULT_PORT: 4000,
+  // Public resolvers used only when the machine's own DNS cannot do SRV lookups (see db.js).
+  FALLBACK_DNS_SERVERS: ['8.8.8.8', '1.1.1.1'],
   LOCAL_FRONTEND_URL: 'http://localhost:3000',
 
   // Auth
