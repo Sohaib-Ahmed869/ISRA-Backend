@@ -19,9 +19,26 @@
     "name": "Contact",
     "successMessage": "Thank you. We will be in touch soon.",
     "fields": [
-      { "name": "name", "label": "Full name", "type": "text", "required": true, "width": "half" },
-      { "name": "email", "label": "Email", "type": "email", "required": true, "width": "half" },
-      { "name": "phone", "label": "Phone", "type": "phone", "width": "half" },
+      {
+        "name": "name",
+        "label": "Full name",
+        "type": "text",
+        "required": true,
+        "width": "half"
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "width": "half"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "width": "half"
+      },
       {
         "name": "campus",
         "label": "Campus",
@@ -37,5 +54,48 @@
         "width": "full"
       }
     ]
+  },
+  {
+    "key": "pledge",
+    "name": "Pledge",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Full name",
+        "type": "text",
+        "required": true,
+        "width": "full"
+      },
+      {
+        "name": "email",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "width": "half"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "width": "half"
+      },
+      {
+        "name": "amount",
+        "label": "Pledge amount",
+        "type": "text",
+        "required": true,
+        "width": "half"
+      },
+      {
+        "name": "funds",
+        "label": "Funds",
+        "type": "text",
+        "required": false,
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. Your pledge has been recorded and the team will be in touch."
   }
 ]

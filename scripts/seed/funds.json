@@ -1,26 +1,34 @@
 [
   {
-    "name": "General Fund",
+    "name": "Where it is needed most",
     "slug": "general-fund",
-    "description": "Supports ISRA where the need is greatest.",
+    "description": "General ISRA fund. Teaching, student support, community programs and running costs.",
+    "image": "/images/funds/fund-1.svg",
+    "active": true,
     "order": 1
   },
   {
-    "name": "New ISRA Centre",
+    "name": "New ISRA Centre Appeal",
     "slug": "new-isra-centre",
-    "description": "Helps build the new ISRA Centre.",
+    "description": "Construction of the centre at Prestons. Open until the build is funded.",
+    "image": "/images/funds/fund-2.svg",
+    "active": true,
     "order": 2
   },
   {
-    "name": "Scholarships",
-    "slug": "scholarships",
-    "description": "Helps students who could not otherwise afford to study.",
+    "name": "Quran Academy teaching",
+    "slug": "quran-academy",
+    "description": "Teacher hours and student places across Sydney, Melbourne and online.",
+    "image": "/images/funds/fund-3.svg",
+    "active": true,
     "order": 3
   },
   {
-    "name": "Zakat",
-    "slug": "zakat",
-    "description": "Zakat eligible support distributed by ISRA.",
+    "name": "Youth College scholarships",
+    "slug": "scholarships",
+    "description": "Places for families who would otherwise not enrol.",
+    "image": "/images/funds/fund-4.svg",
+    "active": true,
     "order": 4
   }
 ]
