@@ -63,26 +63,37 @@ test('seed:content loads the sample JSON and is safe to run twice', async () => 
   // The homepage comes from seed/pages/home.json; every block gets a stable id.
   assert.ok(home.body.page.data.content.length > 0);
   assert.ok(home.body.page.data.content.every((block) => block.props.id));
-
-  // A page listed without "data" (About ISRA in pages.json) starts empty.
-  const about = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
-  assert.deepEqual(about.body.page.data, { content: [], root: { props: {} }, zones: {} });
 });
 
-// Applies to pages whose seed record has no "data": the seed then only keeps title and settings.
+// A seed record without "data" only sets the title and settings: it starts the page empty and
+// never replaces what editors built. Uses its own seed folder so it does not depend on which
+// pages the real seed happens to contain.
 test('seed:content does not overwrite page content built by editors', async () => {
-  const home = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'isra-seed-'));
+  fs.writeFileSync(
+    path.join(dir, 'pages.json'),
+    JSON.stringify([{ path: '/seed-rule-test', title: 'Seed rule test', publish: true }]),
+  );
+
+  await seedContent({ dir, log: () => {} });
+  const first = await ctx.request.get('/api/pages/by-path?path=/seed-rule-test').expect(200);
+  assert.deepEqual(first.body.page.data, { content: [], root: { props: {} }, zones: {} });
+
   const data = {
     content: [{ type: 'Hero', props: { heading: 'Built in the CMS' } }],
     root: { props: {} },
     zones: {},
   };
-  await ctx.asEditor.put(`/api/pages/${home.body.page.id}`).send({ draftData: data }).expect(200);
-  await ctx.asEditor.post(`/api/pages/${home.body.page.id}/publish`).expect(200);
+  await ctx.asEditor.put(`/api/pages/${first.body.page.id}`).send({ draftData: data }).expect(200);
+  await ctx.asEditor.post(`/api/pages/${first.body.page.id}/publish`).expect(200);
 
-  await seedContent({ log: () => {} });
-  const after = await ctx.request.get('/api/pages/by-path?path=/about').expect(200);
+  await seedContent({ dir, log: () => {} });
+  const after = await ctx.request.get('/api/pages/by-path?path=/seed-rule-test').expect(200);
   assert.deepEqual(after.body.page.data, data);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('seed:admin creates the admin once and resets the password on a second run', async () => {
