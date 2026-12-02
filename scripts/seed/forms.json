@@ -43,7 +43,11 @@
         "name": "campus",
         "label": "Campus",
         "type": "select",
-        "options": ["Sydney", "Melbourne", "Online"],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "width": "half"
       },
       {
@@ -269,7 +273,11 @@
         "label": "Preferred location",
         "type": "select",
         "required": false,
-        "options": ["Sydney", "Melbourne", "Online"],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Sydney, Melbourne or online",
         "width": "full"
       },
@@ -377,7 +385,11 @@
         "label": "Location",
         "type": "select",
         "required": false,
-        "options": ["Sydney", "Melbourne", "Online"],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Sydney, Melbourne or online",
         "width": "full"
       },
@@ -458,7 +470,11 @@
         "label": "Location",
         "type": "select",
         "required": false,
-        "options": ["Sydney", "Melbourne", "Online"],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Sydney, Melbourne or online",
         "width": "full"
       },
@@ -837,6 +853,70 @@
     "fromDesign": true
   },
   {
+    "key": "islamic-education-services",
+    "name": "Islamic Education Services: What do you want students to leave with?",
+    "fields": [
+      {
+        "name": "year_group",
+        "label": "Year Group",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Years 7 to 9",
+          "Years 9 to 10",
+          "Years 11 to 12",
+          "Mixed",
+          "Staff"
+        ],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "topic_or_syllabus_area",
+        "label": "Topic or syllabus area",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Belief and Worship",
+          "Identity and Belonging",
+          "Ethics",
+          "Quran and Sources",
+          "Ramadan",
+          "Contemporary questions",
+          "Something else"
+        ],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "time_available",
+        "label": "Time available",
+        "type": "select",
+        "required": false,
+        "options": [
+          "One period",
+          "A double",
+          "Half a day",
+          "Across a term"
+        ],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "what_should_students_leave_understanding",
+        "label": "What should students leave understanding?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "One or two sentences is enough. It is the part the team reads first.",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
     "key": "school-services-enquiry",
     "name": "School Services Enquiry: form",
     "fields": [
@@ -895,6 +975,23 @@
         "width": "full"
       },
       {
+        "name": "year_group",
+        "label": "Year group",
+        "type": "select",
+        "required": false,
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "Staff"
+        ],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
         "name": "service_you_are_considering",
         "label": "Service you are considering",
         "type": "select",
@@ -919,6 +1016,20 @@
         "required": false,
         "options": [],
         "placeholder": "90",
+        "width": "full"
+      },
+      {
+        "name": "delivery_format",
+        "label": "Delivery format",
+        "type": "select",
+        "required": false,
+        "options": [
+          "At our school",
+          "At an ISRA campus",
+          "Online",
+          "Open to either"
+        ],
+        "placeholder": "",
         "width": "full"
       },
       {
@@ -1421,7 +1532,11 @@
         "label": "Location",
         "type": "select",
         "required": false,
-        "options": ["Sydney", "Melbourne", "Online"],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Sydney, Melbourne or online",
         "width": "full"
       },
