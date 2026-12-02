@@ -97,5 +97,1355 @@
     ],
     "recipients": [],
     "successMessage": "Thank you. Your pledge has been recorded and the team will be in touch."
+  },
+  {
+    "key": "find-a-course",
+    "name": "Find a Course: Still choosing between two courses?",
+    "fields": [
+      {
+        "name": "courses_you_are_considering",
+        "label": "Courses you are considering",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      },
+      {
+        "name": "your_study_level",
+        "label": "Your study level",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select study level",
+        "width": "full"
+      },
+      {
+        "name": "your_question",
+        "label": "Your question",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "undergraduate-courses",
+    "name": "Undergraduate Courses: Need help choosing?",
+    "fields": [
+      {
+        "name": "courses_you_are_considering",
+        "label": "Courses you are considering",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      },
+      {
+        "name": "your_study_level",
+        "label": "Your study level",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select study level",
+        "width": "full"
+      },
+      {
+        "name": "your_question",
+        "label": "Your question",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "isra-childrens-library",
+    "name": "ISRA Children's Library: Volunteer with us",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "half"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "when_could_you_help",
+        "label": "When could you help?",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "what_would_you_like_to_help_with",
+        "label": "What would you like to help with?",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "anything_you_would_like_us_to_know",
+        "label": "Anything you would like us to know?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Short is fine.",
+        "width": "full"
+      },
+      {
+        "name": "do_you_have_a_working_with_children_chec",
+        "label": "Do you have a Working with Children Check?",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "new-to-islam-support",
+    "name": "New to Islam Support: Your enquiry can begin simply.",
+    "fields": [
+      {
+        "name": "preferred_location",
+        "label": "Preferred location",
+        "type": "select",
+        "required": false,
+        "options": ["Sydney", "Melbourne", "Online"],
+        "placeholder": "Sydney, Melbourne or online",
+        "width": "full"
+      },
+      {
+        "name": "the_kind_of_support_you_are_looking_for",
+        "label": "The kind of support you are looking for",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select support",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      },
+      {
+        "name": "anything_else_you_would_like_us_to_know",
+        "label": "Anything else you would like us to know",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "community-talks",
+    "name": "Community Talks: Tell us who is coming.",
+    "fields": [
+      {
+        "name": "organisation",
+        "label": "Organisation",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Name of your group or organisation",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email",
+        "width": "half"
+      },
+      {
+        "name": "audience",
+        "label": "Audience",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Who is coming, and roughly how many",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date",
+        "label": "Preferred date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "alternative_date",
+        "label": "Alternative date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "select",
+        "required": false,
+        "options": ["Sydney", "Melbourne", "Online"],
+        "placeholder": "Sydney, Melbourne or online",
+        "width": "full"
+      },
+      {
+        "name": "venue_or_suburb",
+        "label": "Venue or suburb",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Where the talk will be held",
+        "width": "full"
+      },
+      {
+        "name": "topic",
+        "label": "Topic",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a topic or describe your own",
+        "width": "full"
+      },
+      {
+        "name": "anything_the_speaker_should_know",
+        "label": "Anything the speaker should know",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Prior knowledge, language, time limits, questions you expect",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "book-a-community-talk",
+    "name": "Book a Community Talk: Start with the audience.",
+    "fields": [
+      {
+        "name": "organisation",
+        "label": "Organisation",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Name of your group or organisation",
+        "width": "full"
+      },
+      {
+        "name": "audience",
+        "label": "Audience",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Who is coming, and roughly how many",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date",
+        "label": "Preferred date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "alternative_date",
+        "label": "Alternative date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "select",
+        "required": false,
+        "options": ["Sydney", "Melbourne", "Online"],
+        "placeholder": "Sydney, Melbourne or online",
+        "width": "full"
+      },
+      {
+        "name": "venue_or_suburb",
+        "label": "Venue or suburb",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Where the talk will be held",
+        "width": "full"
+      },
+      {
+        "name": "topic",
+        "label": "Topic",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a topic or describe your own",
+        "width": "full"
+      },
+      {
+        "name": "anything_the_speaker_should_know",
+        "label": "Anything the speaker should know",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Prior knowledge, language, time limits, questions you expect",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "society-and-culture",
+    "name": "Society and Culture: Tell us about your class",
+    "fields": [
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "your_role",
+        "label": "Your role",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "SoR coordinator",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      },
+      {
+        "name": "year_group",
+        "label": "Year group",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter year group",
+        "width": "half"
+      },
+      {
+        "name": "number_of_students",
+        "label": "Number of students",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter number",
+        "width": "half"
+      },
+      {
+        "name": "topics_of_interest",
+        "label": "Topics of interest",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select topic",
+        "width": "full"
+      },
+      {
+        "name": "school_name",
+        "label": "School name",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter school name",
+        "width": "full"
+      },
+      {
+        "name": "school_or_venue_address",
+        "label": "School or venue address",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Aspendale Secondary College, Liverpool NSW",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date",
+        "label": "Preferred date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "preferred_format",
+        "label": "Preferred format",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select format",
+        "width": "half"
+      },
+      {
+        "name": "anything_else_you_would_like_us_to_know",
+        "label": "Anything else you would like us to know?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "student-workshops",
+    "name": "Student Workshops: Tell us what success looks like.",
+    "fields": [
+      {
+        "name": "school_and_suburb",
+        "label": "School and suburb",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Aspendale Secondary College, Liverpool NSW",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "your_role",
+        "label": "Your role",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "SoR coordinator",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      },
+      {
+        "name": "workshop",
+        "label": "Workshop",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Ethics and decision making",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date_or_window",
+        "label": "Preferred date or window",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Week 5 or 6, Term 3",
+        "width": "full"
+      },
+      {
+        "name": "what_do_students_need_to_understand_by_t",
+        "label": "What do students need to understand by the end?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "One or two sentences is enough. The educator builds the activity around this.",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "speaker-requests",
+    "name": "Speaker Requests: Topic, audience, date and format.",
+    "fields": [
+      {
+        "name": "school_and_suburb",
+        "label": "School and suburb",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Aspendale Secondary College, Liverpool NSW",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "your_role",
+        "label": "Your role",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "SoR coordinator",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      },
+      {
+        "name": "topic",
+        "label": "Topic",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Women in Islam",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date_or_window",
+        "label": "Preferred date or window",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Week 4, Term 3",
+        "width": "full"
+      },
+      {
+        "name": "learning_focus_what_should_students_take",
+        "label": "Learning focus: what should students take away?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "One or two sentences is enough. This is what the team matches the speaker against.",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "teacher-in-service",
+    "name": "Teacher In Service: Tell us where the gaps are.",
+    "fields": [
+      {
+        "name": "school_and_suburb",
+        "label": "School and suburb",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Aspendale Secondary College, Liverpool NSW",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "your_role",
+        "label": "Your role",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "SoR coordinator",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email address",
+        "width": "full"
+      },
+      {
+        "name": "modules_you_are_interested_in",
+        "label": "Modules you are interested in",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select as many as apply",
+        "width": "half"
+      },
+      {
+        "name": "format",
+        "label": "Format",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Half day",
+        "width": "half"
+      },
+      {
+        "name": "how_many_teaching_staff",
+        "label": "How many teaching staff",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "9",
+        "width": "half"
+      },
+      {
+        "name": "preferred_date_or_window",
+        "label": "Preferred date or window",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Staff development day, start of Term 3",
+        "width": "half"
+      },
+      {
+        "name": "where_are_the_gaps",
+        "label": "Where are the gaps?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "The areas your teachers find hardest to teach, or the questions students raise that staff feel least equipped to answer.",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "school-services-enquiry",
+    "name": "School Services Enquiry: form",
+    "fields": [
+      {
+        "name": "school_name",
+        "label": "School name",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Aspendale Secondary College",
+        "width": "full"
+      },
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "full"
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "s.mansour@example.edu.au",
+        "width": "full"
+      },
+      {
+        "name": "campus_suburb_and_state",
+        "label": "Campus suburb and state",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Liverpool, NSW",
+        "width": "full"
+      },
+      {
+        "name": "your_role",
+        "label": "Your role",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Studies of Religion coordinator",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Optional",
+        "width": "full"
+      },
+      {
+        "name": "service_you_are_considering",
+        "label": "Service you are considering",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select service",
+        "width": "full"
+      },
+      {
+        "name": "topic_or_syllabus_area",
+        "label": "Topic or syllabus area",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Religious tradition depth study, Islam",
+        "width": "full"
+      },
+      {
+        "name": "approximate_student_numbers",
+        "label": "Approximate student numbers",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "90",
+        "width": "full"
+      },
+      {
+        "name": "preferred_date_or_window",
+        "label": "Preferred date or window",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Week 6 or 7, Term 2 2027",
+        "width": "full"
+      },
+      {
+        "name": "what_do_you_want_students_to_leave_under",
+        "label": "What do you want students to leave understanding?",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "One or two sentences is enough. This is the part the schools team reads first.",
+        "width": "full"
+      },
+      {
+        "name": "anything_else_we_should_know",
+        "label": "Anything else we should know",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Access, timetable constraints, student needs, previous sessions with ISRA.",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "event-detail",
+    "name": "Event Detail: Pledges are open.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "select_location",
+        "label": "Select Location",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "event-detail-variant-2",
+    "name": "Event Detail (variant 2): Pledges are open.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "select_location",
+        "label": "Select Location",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "research",
+    "name": "Research and Insights: Need informed expert commentary?",
+    "fields": [
+      {
+        "name": "your_name",
+        "label": "Your name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Sarah Mansour",
+        "width": "half"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter email",
+        "width": "half"
+      },
+      {
+        "name": "topic",
+        "label": "Topic",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select topic",
+        "width": "full"
+      },
+      {
+        "name": "outlet_and_format",
+        "label": "Outlet and Format",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "deadline",
+        "label": "Deadline",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Select Date",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "media-and-expert-enquiries",
+    "name": "Media and Expert Enquiries: Tell us the topic, format and deadline.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "organisation",
+        "label": "Organisation",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your organisation",
+        "width": "full"
+      },
+      {
+        "name": "subject_of_enquiry",
+        "label": "Subject of Enquiry",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter subject",
+        "width": "full"
+      },
+      {
+        "name": "area_of_expertise_sought",
+        "label": "Area of expertise sought",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "interview_format",
+        "label": "Interview format",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "deadline",
+        "label": "Deadline",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "full"
+      },
+      {
+        "name": "anything_else_that_would_help_us_match_y",
+        "label": "Anything else that would help us match your request",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "make-a-pledge",
+    "name": "Make a Pledge: Amount, designation and fulfilment date.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "campaign",
+        "label": "Campaign",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "schedule",
+        "label": "Schedule",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      },
+      {
+        "name": "first_payment_date",
+        "label": "First payment date",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "half"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "sponsor-a-program",
+    "name": "Sponsor a Program or Corporate Partnerships: Start a conversation.",
+    "fields": [
+      {
+        "name": "organisation",
+        "label": "Organisation",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter organisation name",
+        "width": "full"
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "area_of_interest",
+        "label": "Area of interest",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "what_you_hope_the_partnership_achieves",
+        "label": "What you hope the partnership achieves",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "volunteer",
+    "name": "Volunteer: Tell us what you can offer.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "roles_you_are_interested_in",
+        "label": "Roles you are interested in",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "when_you_are_available",
+        "label": "When you are available",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "full"
+      },
+      {
+        "name": "skills_or_experience",
+        "label": "Skills or experience",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Write here",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "volunteer-variant-2",
+    "name": "Volunteer (variant 2): Tell us what you can offer.",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your full name",
+        "width": "full"
+      },
+      {
+        "name": "email_address",
+        "label": "Email address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter your email adress",
+        "width": "full"
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "phone",
+        "required": false,
+        "options": [],
+        "placeholder": "Enter your phone number",
+        "width": "full"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "select",
+        "required": false,
+        "options": ["Sydney", "Melbourne", "Online"],
+        "placeholder": "Sydney, Melbourne or online",
+        "width": "full"
+      },
+      {
+        "name": "areas_of_interest",
+        "label": "Areas of interest",
+        "type": "select",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose any",
+        "width": "full"
+      },
+      {
+        "name": "a_skill_you_would_like_to_offer",
+        "label": "A skill you would like to offer",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "For example design, legal, accounting, first aid",
+        "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
   }
 ]
