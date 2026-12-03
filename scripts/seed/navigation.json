@@ -3,85 +3,18 @@
     {
       "label": "Study",
       "url": "/study",
-      "description": "Accredited Islamic studies and Arabic with Charles Sturt University.",
+      "description": "All 15 courses. Filter by area, level, delivery and intake",
       "image": "",
       "cta": {
-        "label": "Find a course",
+        "label": "Find a Course",
         "url": "/study/find-a-course"
       },
       "children": [
         {
-          "label": "University courses",
-          "url": "",
-          "description": "",
-          "image": "",
-          "cta": {
-            "label": "",
-            "url": ""
-          },
-          "children": [
-            {
-              "label": "University Courses",
-              "url": "/study",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Find a Course",
-              "url": "/study/find-a-course",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Undergraduate Courses",
-              "url": "/study/undergraduate-courses",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Postgraduate Courses",
-              "url": "/study/postgraduate-courses",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Research Degrees",
-              "url": "/study/research-degrees",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            }
-          ]
-        },
-        {
-          "label": "Disciplines",
-          "url": "",
-          "description": "",
-          "image": "",
+          "label": "By Study Area",
+          "url": "/study",
+          "description": "What you want to learn",
+          "image": "/media/icons/menu-study-area.svg",
           "cta": {
             "label": "",
             "url": ""
@@ -91,29 +24,223 @@
               "label": "Islamic Studies",
               "url": "/study/islamic-studies",
               "description": "",
-              "image": "",
+              "image": "/media/icons/menu-islamic-studies.svg",
               "cta": {
                 "label": "",
                 "url": ""
               },
-              "children": []
+              "children": [
+                {
+                  "label": "Undergraduate",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": [
+                    {
+                      "label": "Undergraduate Certificate in Islamic Studies",
+                      "url": "/study/undergraduate-courses/undergraduate-certificate-in-islamic-studies",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Bachelor of Islamic Studies",
+                      "url": "/study/undergraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Bachelor of Islamic Studies, Pathway to Teaching",
+                      "url": "/study/undergraduate-courses/bachelor-of-islamic-studies-pathway",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Bachelor of Islamic Studies (Honours)",
+                      "url": "/study/undergraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Postgraduate",
+                  "url": "/study/postgraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": [
+                    {
+                      "label": "Graduate Certificate in Islamic Studies",
+                      "url": "/study/postgraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Graduate Diploma in Islamic Studies",
+                      "url": "/study/postgraduate-courses/graduate-diploma-of-islamic-studies",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Master of Islamic Studies",
+                      "url": "/study/postgraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Research",
+                  "url": "/study/research-degrees",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": [
+                    {
+                      "label": "Master of Islamic Studies (Research)",
+                      "url": "/study/research-degrees",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Doctor of Philosophy (PhD)",
+                      "url": "/study/research-degrees",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
             },
             {
               "label": "Arabic",
               "url": "/study/arabic",
               "description": "",
-              "image": "",
+              "image": "/media/icons/menu-arabic.svg",
               "cta": {
                 "label": "",
                 "url": ""
               },
-              "children": []
+              "children": [
+                {
+                  "label": "Undergraduate",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": [
+                    {
+                      "label": "Undergraduate Certificate in Arabic Language",
+                      "url": "/study/undergraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    },
+                    {
+                      "label": "Undergraduate Certificate in Arabic Grammar",
+                      "url": "/study/undergraduate-courses",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Postgraduate",
+                  "url": "/study/postgraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": [
+                    {
+                      "label": "Graduate Diploma of Classical Arabic",
+                      "url": "/study/postgraduate-courses/graduate-diploma-of-classical-arabic",
+                      "description": "",
+                      "image": "",
+                      "cta": {
+                        "label": "",
+                        "url": ""
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
             },
             {
               "label": "Islamic Psychology",
               "url": "/study/islamic-psychology",
               "description": "",
-              "image": "",
+              "image": "/media/icons/menu-islamic-psychology.svg",
               "cta": {
                 "label": "",
                 "url": ""
@@ -123,8 +250,188 @@
           ]
         },
         {
-          "label": "Applying",
-          "url": "",
+          "label": "By Qualification Level",
+          "url": "/study",
+          "description": "Where you are up to",
+          "image": "/media/icons/menu-qualification.svg",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Undergraduate",
+              "url": "/study/undergraduate-courses",
+              "description": "",
+              "image": "/media/icons/menu-undergraduate.svg",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": [
+                {
+                  "label": "Undergraduate Certificate in Islamic Studies",
+                  "url": "/study/undergraduate-courses/undergraduate-certificate-in-islamic-studies",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Undergraduate Certificate in Arabic Language",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Undergraduate Certificate in Arabic Grammar",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Bachelor of Islamic Studies",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Bachelor of Islamic Studies, Pathway to Teaching",
+                  "url": "/study/undergraduate-courses/bachelor-of-islamic-studies-pathway",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Bachelor of Islamic Studies (Honours)",
+                  "url": "/study/undergraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Postgraduate",
+              "url": "/study/postgraduate-courses",
+              "description": "",
+              "image": "/media/icons/menu-postgraduate.svg",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": [
+                {
+                  "label": "Graduate Certificate in Islamic Studies",
+                  "url": "/study/postgraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Graduate Diploma in Islamic Studies",
+                  "url": "/study/postgraduate-courses/graduate-diploma-of-islamic-studies",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Graduate Diploma of Classical Arabic",
+                  "url": "/study/postgraduate-courses/graduate-diploma-of-classical-arabic",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Master of Islamic Studies",
+                  "url": "/study/postgraduate-courses",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "label": "Research Degrees",
+              "url": "/study/research-degrees",
+              "description": "",
+              "image": "/media/icons/menu-research-degrees.svg",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": [
+                {
+                  "label": "Master of Islamic Studies (Research)",
+                  "url": "/study/research-degrees",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                },
+                {
+                  "label": "Doctor of Philosophy (PhD)",
+                  "url": "/study/research-degrees",
+                  "description": "",
+                  "image": "",
+                  "cta": {
+                    "label": "",
+                    "url": ""
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Applying to Study",
+          "url": "/study/applying-to-study",
           "description": "",
           "image": "",
           "cta": {
@@ -133,8 +440,8 @@
           },
           "children": [
             {
-              "label": "Applying to Study",
-              "url": "/study/applying-to-study",
+              "label": "How to Apply",
+              "url": "/study/applying-to-study/how-to-apply",
               "description": "",
               "image": "",
               "cta": {
@@ -144,8 +451,8 @@
               "children": []
             },
             {
-              "label": "How to Apply",
-              "url": "/study/applying-to-study/how-to-apply",
+              "label": "Key Dates and Intake",
+              "url": "/study/applying-to-study",
               "description": "",
               "image": "",
               "cta": {
@@ -166,8 +473,8 @@
               "children": []
             },
             {
-              "label": "Careers and Requirements",
-              "url": "/study/applying-to-study/careers-and-requirements",
+              "label": "Fees and Scholarships",
+              "url": "/study/applying-to-study",
               "description": "",
               "image": "",
               "cta": {
@@ -177,7 +484,18 @@
               "children": []
             },
             {
-              "label": "ISRA x Charles Sturt Partnership",
+              "label": "Study FAQs",
+              "url": "/study/applying-to-study",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Charles Sturt University Partnership",
               "url": "/study/charles-sturt-partnership",
               "description": "",
               "image": "",
@@ -194,16 +512,49 @@
     {
       "label": "Community Programs",
       "url": "/community-programs",
-      "description": "Weekly learning, Quran, youth and special courses in Sydney, Melbourne and online.",
+      "description": "",
       "image": "",
       "cta": {
-        "label": "All programs",
-        "url": "/community-programs/all-programs"
+        "label": "",
+        "url": ""
       },
       "children": [
         {
-          "label": "Browse",
-          "url": "",
+          "label": "All Programs",
+          "url": "/community-programs/all-programs",
+          "description": "Filter by audience, age, topic, format and status.",
+          "image": "/media/f/c07a39308607dae3.webp",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Program Calendar and Key Dates",
+          "url": "/community-programs/children-and-youth/isra-youth-college/program-calendar-and-key-dates",
+          "description": "",
+          "image": "/media/icons/menu-calendar.svg",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Short Courses and Workshops",
+          "url": "/community-programs/adult-islamic-learning/special-courses",
+          "description": "",
+          "image": "/media/icons/menu-short-courses.svg",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": []
+        },
+        {
+          "label": "Adult Islamic Learning",
+          "url": "/community-programs/adult-islamic-learning",
           "description": "",
           "image": "",
           "cta": {
@@ -212,8 +563,8 @@
           },
           "children": [
             {
-              "label": "Community Programs",
-              "url": "/community-programs",
+              "label": "Islamic Essentials Program",
+              "url": "/community-programs/adult-islamic-learning/special-courses/islamic-essentials-program",
               "description": "",
               "image": "",
               "cta": {
@@ -223,8 +574,8 @@
               "children": []
             },
             {
-              "label": "All Programs",
-              "url": "/community-programs/all-programs",
+              "label": "Scholar Development Program",
+              "url": "/community-programs/adult-islamic-learning/special-courses/scholar-development-program",
               "description": "",
               "image": "",
               "cta": {
@@ -234,8 +585,8 @@
               "children": []
             },
             {
-              "label": "Online Programs",
-              "url": "/community-programs/online-programs",
+              "label": "Islamic Chaplaincy Course",
+              "url": "/community-programs/adult-islamic-learning/special-courses/islamic-chaplaincy-course",
               "description": "",
               "image": "",
               "cta": {
@@ -245,19 +596,8 @@
               "children": []
             },
             {
-              "label": "Sydney Programs",
-              "url": "/community-programs/sydney-programs",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Melbourne Programs",
-              "url": "/community-programs/melbourne-programs",
+              "label": "Faith and Reason in the Modern World",
+              "url": "/community-programs/adult-islamic-learning/special-courses/faith-and-reason-in-the-modern-world",
               "description": "",
               "image": "",
               "cta": {
@@ -269,8 +609,8 @@
           ]
         },
         {
-          "label": "Quran and youth",
-          "url": "",
+          "label": "Quran, children and youth",
+          "url": "/community-programs/children-and-youth",
           "description": "",
           "image": "",
           "cta": {
@@ -290,7 +630,18 @@
               "children": []
             },
             {
-              "label": "Children and Youth",
+              "label": "Online Quran Classes",
+              "url": "/community-programs/quran-academy/online-quran-classes",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Children and Youth Programs",
               "url": "/community-programs/children-and-youth",
               "description": "",
               "image": "",
@@ -312,7 +663,7 @@
               "children": []
             },
             {
-              "label": "ISRA Children's Library",
+              "label": "ISRA Children’s Library",
               "url": "/community-programs/children-and-youth/isra-childrens-library",
               "description": "",
               "image": "",
@@ -325,7 +676,7 @@
           ]
         },
         {
-          "label": "Adult learning",
+          "label": "Browse by locations",
           "url": "",
           "description": "",
           "image": "",
@@ -335,8 +686,8 @@
           },
           "children": [
             {
-              "label": "Adult Islamic Learning",
-              "url": "/community-programs/adult-islamic-learning",
+              "label": "Sydney",
+              "url": "/community-programs/sydney-programs",
               "description": "",
               "image": "",
               "cta": {
@@ -346,8 +697,8 @@
               "children": []
             },
             {
-              "label": "Weekly Islamic Learning",
-              "url": "/community-programs/adult-islamic-learning/weekly-islamic-learning",
+              "label": "Melbourne",
+              "url": "/community-programs/melbourne-programs",
               "description": "",
               "image": "",
               "cta": {
@@ -357,8 +708,8 @@
               "children": []
             },
             {
-              "label": "Special Courses",
-              "url": "/community-programs/adult-islamic-learning/special-courses",
+              "label": "Online",
+              "url": "/community-programs/online-programs",
               "description": "",
               "image": "",
               "cta": {
@@ -374,16 +725,16 @@
     {
       "label": "For Schools",
       "url": "/for-schools",
-      "description": "Studies of Religion support, incursions, workshops and teacher development.",
+      "description": "",
       "image": "",
       "cta": {
-        "label": "School services enquiry",
-        "url": "/for-schools/school-services-enquiry"
+        "label": "",
+        "url": ""
       },
       "children": [
         {
-          "label": "Curriculum",
-          "url": "",
+          "label": "Studies of religion",
+          "url": "/for-schools/studies-of-religion",
           "description": "",
           "image": "",
           "cta": {
@@ -392,30 +743,8 @@
           },
           "children": [
             {
-              "label": "For Schools",
-              "url": "/for-schools",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Studies of Religion",
+              "label": "Studies of Religion Overview",
               "url": "/for-schools/studies-of-religion",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Society and Culture",
-              "url": "/for-schools/society-and-culture",
               "description": "",
               "image": "",
               "cta": {
@@ -436,8 +765,19 @@
               "children": []
             },
             {
-              "label": "SoR Resource Login",
-              "url": "/for-schools/sor-resource-login",
+              "label": "Teacher In-Service",
+              "url": "/for-schools/teacher-in-service",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "In-Focus Conference",
+              "url": "/for-schools/in-focus-conference",
               "description": "",
               "image": "",
               "cta": {
@@ -449,8 +789,8 @@
           ]
         },
         {
-          "label": "Experiences",
-          "url": "",
+          "label": "Bring ISRA to your school",
+          "url": "/for-schools",
           "description": "",
           "image": "",
           "cta": {
@@ -461,6 +801,17 @@
             {
               "label": "Incursions and Excursions",
               "url": "/for-schools/incursions-and-excursions",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Speaker Requests",
+              "url": "/for-schools/speaker-requests",
               "description": "",
               "image": "",
               "cta": {
@@ -490,23 +841,12 @@
                 "url": ""
               },
               "children": []
-            },
-            {
-              "label": "In Focus Conference",
-              "url": "/for-schools/in-focus-conference",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
             }
           ]
         },
         {
-          "label": "Services",
-          "url": "",
+          "label": "Islamic education services",
+          "url": "/for-schools/islamic-education-services",
           "description": "",
           "image": "",
           "cta": {
@@ -515,29 +855,7 @@
           },
           "children": [
             {
-              "label": "Speaker Requests",
-              "url": "/for-schools/speaker-requests",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Teacher In Service",
-              "url": "/for-schools/teacher-in-service",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Islamic Education Services",
+              "label": "Islamic Talks",
               "url": "/for-schools/islamic-education-services",
               "description": "",
               "image": "",
@@ -548,8 +866,19 @@
               "children": []
             },
             {
-              "label": "School Services Enquiry",
-              "url": "/for-schools/school-services-enquiry",
+              "label": "Workshops",
+              "url": "/for-schools/islamic-education-services",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Multi-session Courses",
+              "url": "/for-schools/islamic-education-services",
               "description": "",
               "image": "",
               "cta": {
@@ -559,78 +888,44 @@
               "children": []
             }
           ]
+        },
+        {
+          "label": "Book a school service",
+          "url": "/for-schools/school-services-enquiry",
+          "description": "One form for talks, incursions, workshops and speaker requests. Tell us your year group, topic and dates and we will route it to the right team.",
+          "image": "",
+          "cta": {
+            "label": "Request a Program",
+            "url": "/for-schools/school-services-enquiry"
+          },
+          "children": []
         }
       ]
     },
     {
       "label": "Community",
       "url": "/community",
-      "description": "Support for new Muslims, community talks, prayer and the New ISRA Centre.",
+      "description": "",
       "image": "",
       "cta": {
-        "label": "Book a community talk",
-        "url": "/community/community-talks/book-a-community-talk"
+        "label": "",
+        "url": ""
       },
       "children": [
         {
-          "label": "Support",
-          "url": "",
+          "label": "The New ISRA Centre",
+          "url": "/community/new-isra-centre",
           "description": "",
-          "image": "",
+          "image": "/media/f/133cc53b25820de3.webp",
           "cta": {
             "label": "",
             "url": ""
           },
-          "children": [
-            {
-              "label": "Community Services",
-              "url": "/community",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "New to Islam Support",
-              "url": "/community/new-to-islam-support",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Get Support and Learn to Pray",
-              "url": "/community/new-to-islam-support/get-support-and-learn-to-pray",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Prayer and Worship",
-              "url": "/community/prayer-and-worship",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            }
-          ]
+          "children": []
         },
         {
-          "label": "Engage",
-          "url": "",
+          "label": "The New ISRA Centre",
+          "url": "/community/new-isra-centre",
           "description": "",
           "image": "",
           "cta": {
@@ -638,62 +933,6 @@
             "url": ""
           },
           "children": [
-            {
-              "label": "Community Talks",
-              "url": "/community/community-talks",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Book a Community Talk",
-              "url": "/community/community-talks/book-a-community-talk",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Community Initiative",
-              "url": "/community/community-initiative",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            }
-          ]
-        },
-        {
-          "label": "New ISRA Centre",
-          "url": "",
-          "description": "",
-          "image": "",
-          "cta": {
-            "label": "",
-            "url": ""
-          },
-          "children": [
-            {
-              "label": "New ISRA Centre",
-              "url": "/community/new-isra-centre",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
             {
               "label": "Vision and Masterplan",
               "url": "/community/new-isra-centre/vision-and-masterplan",
@@ -739,22 +978,10 @@
               "children": []
             }
           ]
-        }
-      ]
-    },
-    {
-      "label": "Research & Insight",
-      "url": "/research",
-      "description": "Scholarship, publications and commentary from ISRA researchers.",
-      "image": "",
-      "cta": {
-        "label": "Media and expert enquiries",
-        "url": "/research/media-and-expert-enquiries"
-      },
-      "children": [
+        },
         {
-          "label": "Research",
-          "url": "",
+          "label": "Prayer and support",
+          "url": "/community/prayer-and-worship",
           "description": "",
           "image": "",
           "cta": {
@@ -763,8 +990,8 @@
           },
           "children": [
             {
-              "label": "Research and Insights",
-              "url": "/research",
+              "label": "Jumu’ah and Prayer Times",
+              "url": "/community/prayer-and-worship",
               "description": "",
               "image": "",
               "cta": {
@@ -773,6 +1000,141 @@
               },
               "children": []
             },
+            {
+              "label": "Ramadan and Eid",
+              "url": "/community/prayer-and-worship",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "New to Islam Support",
+              "url": "/community/new-to-islam-support",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Support Circles Sydney",
+              "url": "/community/new-to-islam-support/ladies-support-circle-sydney",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Support Circles Melbourne",
+              "url": "/community/new-to-islam-support/ladies-support-circle-melbourne",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Talks and initiatives",
+          "url": "/community/community-talks",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Community Talks",
+              "url": "/community/community-talks",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Community Initiative",
+              "url": "/community/community-initiative",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Sydney Muslim Writers Festival",
+              "url": "/community/community-initiative",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Volunteer with ISRA",
+              "url": "/support/volunteer",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Museum of Islamic Art Australia",
+              "url": "/community/community-initiative",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Research & Insight",
+      "url": "/research",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": [
+        {
+          "label": "Research",
+          "url": "/research",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
             {
               "label": "Research Overview",
               "url": "/research/research-overview",
@@ -785,8 +1147,8 @@
               "children": []
             },
             {
-              "label": "Researchers and Academic Team",
-              "url": "/research/researchers-and-academic-team",
+              "label": "Research Areas",
+              "url": "/research",
               "description": "",
               "image": "",
               "cta": {
@@ -809,8 +1171,8 @@
           ]
         },
         {
-          "label": "Read",
-          "url": "",
+          "label": "Publishing",
+          "url": "/research/publications",
           "description": "",
           "image": "",
           "cta": {
@@ -819,8 +1181,8 @@
           },
           "children": [
             {
-              "label": "Articles and Commentary",
-              "url": "/research/articles",
+              "label": "Publications and Reports",
+              "url": "/research/publications",
               "description": "",
               "image": "",
               "cta": {
@@ -830,8 +1192,8 @@
               "children": []
             },
             {
-              "label": "Publications and Reports",
-              "url": "/research/publications",
+              "label": "Articles and Commentary",
+              "url": "/research/articles",
               "description": "",
               "image": "",
               "cta": {
@@ -852,22 +1214,10 @@
               "children": []
             }
           ]
-        }
-      ]
-    },
-    {
-      "label": "What’s On",
-      "url": "/whats-on",
-      "description": "Events, talks and gatherings in Sydney, Melbourne and online.",
-      "image": "",
-      "cta": {
-        "label": "View the calendar",
-        "url": "/whats-on/calendar"
-      },
-      "children": [
+        },
         {
-          "label": "Events",
-          "url": "",
+          "label": "People",
+          "url": "/research/researchers-and-academic-team",
           "description": "",
           "image": "",
           "cta": {
@@ -876,8 +1226,8 @@
           },
           "children": [
             {
-              "label": "What’s On",
-              "url": "/whats-on",
+              "label": "Researchers and Academic Team",
+              "url": "/research/researchers-and-academic-team",
               "description": "",
               "image": "",
               "cta": {
@@ -887,8 +1237,88 @@
               "children": []
             },
             {
+              "label": "Media and Expert Enquiries",
+              "url": "/research/media-and-expert-enquiries",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Featured post",
+          "url": "/research/articles",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Teaching Arabic Grammar to Adult Beginners",
+              "url": "/research/articles",
+              "description": "",
+              "image": "/media/f/460a420952c351d0.webp",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Teaching Arabic Grammar to Adult Beginners",
+              "url": "/research/articles",
+              "description": "",
+              "image": "/media/f/460a420952c351d0.webp",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "What’s On",
+      "url": "/whats-on",
+      "description": "",
+      "image": "",
+      "cta": {
+        "label": "",
+        "url": ""
+      },
+      "children": [
+        {
+          "label": "Events",
+          "url": "/whats-on",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
               "label": "Upcoming Events",
               "url": "/whats-on/upcoming-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Calendar View",
+              "url": "/whats-on/calendar",
               "description": "",
               "image": "",
               "cta": {
@@ -907,10 +1337,44 @@
                 "url": ""
               },
               "children": []
+            }
+          ]
+        },
+        {
+          "label": "By location",
+          "url": "/whats-on",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Sydney",
+              "url": "/whats-on/sydney-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
             },
             {
-              "label": "Calendar and Filters",
-              "url": "/whats-on/calendar",
+              "label": "Melbourne",
+              "url": "/whats-on/melbourne-events",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Online",
+              "url": "/whats-on/online-events",
               "description": "",
               "image": "",
               "cta": {
@@ -922,8 +1386,8 @@
           ]
         },
         {
-          "label": "By location",
-          "url": "",
+          "label": "Featured events",
+          "url": "/whats-on/upcoming-events",
           "description": "",
           "image": "",
           "cta": {
@@ -932,10 +1396,10 @@
           },
           "children": [
             {
-              "label": "Sydney Events",
-              "url": "/whats-on/sydney-events",
+              "label": "Women's Awareness in Reproductive Health ('Aafiya)",
+              "url": "/whats-on/event-detail",
               "description": "",
-              "image": "",
+              "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
                 "label": "",
                 "url": ""
@@ -943,10 +1407,10 @@
               "children": []
             },
             {
-              "label": "Melbourne Events",
-              "url": "/whats-on/melbourne-events",
+              "label": "Women's Awareness in Reproductive Health ('Aafiya)",
+              "url": "/whats-on/event-detail",
               "description": "",
-              "image": "",
+              "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
                 "label": "",
                 "url": ""
@@ -954,10 +1418,21 @@
               "children": []
             },
             {
-              "label": "Online Events",
-              "url": "/whats-on/online-events",
+              "label": "Women's Awareness in Reproductive Health ('Aafiya)",
+              "url": "/whats-on/event-detail",
               "description": "",
-              "image": "",
+              "image": "/media/f/e68f618f338d7c12.webp",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Women's Awareness in Reproductive Health ('Aafiya)",
+              "url": "/whats-on/event-detail",
+              "description": "",
+              "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
                 "label": "",
                 "url": ""
@@ -971,16 +1446,16 @@
     {
       "label": "About",
       "url": "/about",
-      "description": "Our story, mission and the people behind ISRA since 2009.",
+      "description": "",
       "image": "",
       "cta": {
-        "label": "Contact us",
-        "url": "/contact"
+        "label": "",
+        "url": ""
       },
       "children": [
         {
-          "label": "About ISRA",
-          "url": "",
+          "label": "Who we are",
+          "url": "/about",
           "description": "",
           "image": "",
           "cta": {
@@ -991,17 +1466,6 @@
             {
               "label": "About ISRA",
               "url": "/about",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "About Overview",
-              "url": "/about/overview",
               "description": "",
               "image": "",
               "cta": {
@@ -1022,8 +1486,19 @@
               "children": []
             },
             {
-              "label": "Mission, Vision and Values",
+              "label": "Mission, Vision, and Values",
               "url": "/about/mission-vision-and-values",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Our Impact",
+              "url": "/about/overview",
               "description": "",
               "image": "",
               "cta": {
@@ -1036,7 +1511,74 @@
         },
         {
           "label": "Governance",
-          "url": "",
+          "url": "/about",
+          "description": "",
+          "image": "",
+          "cta": {
+            "label": "",
+            "url": ""
+          },
+          "children": [
+            {
+              "label": "Leadership and Governance",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Board of Directors",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Leadership and Staff",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Annual Report",
+              "url": "/about/annual-reports",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Policies and Governance",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "label": "Connect",
+          "url": "/contact",
           "description": "",
           "image": "",
           "cta": {
@@ -1056,8 +1598,41 @@
               "children": []
             },
             {
-              "label": "Annual Reports",
-              "url": "/about/annual-reports",
+              "label": "Careers",
+              "url": "/about",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Contact ISRA",
+              "url": "/contact",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "ISRA Sydney",
+              "url": "/contact",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "ISRA Melbourne",
+              "url": "/contact",
               "description": "",
               "image": "",
               "cta": {
@@ -1069,60 +1644,15 @@
           ]
         },
         {
-          "label": "Support ISRA",
-          "url": "",
-          "description": "",
+          "label": "Accredited and recognised",
+          "url": "/study",
+          "description": "ISRA delivers higher education in partnership with Charles Sturt University.",
           "image": "",
           "cta": {
-            "label": "",
-            "url": ""
+            "label": "Explore courses",
+            "url": "/study"
           },
-          "children": [
-            {
-              "label": "Support ISRA",
-              "url": "/support",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Donate",
-              "url": "/support/donate",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Ways to Give and FAQs",
-              "url": "/support/ways-to-give",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            },
-            {
-              "label": "Volunteer",
-              "url": "/support/volunteer",
-              "description": "",
-              "image": "",
-              "cta": {
-                "label": "",
-                "url": ""
-              },
-              "children": []
-            }
-          ]
+          "children": []
         }
       ]
     }
