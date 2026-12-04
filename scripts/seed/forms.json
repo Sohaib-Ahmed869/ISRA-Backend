@@ -120,7 +120,12 @@
         "label": "Your study level",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Undergraduate",
+          "Postgraduate",
+          "Research",
+          "Not sure yet"
+        ],
         "placeholder": "Select study level",
         "width": "full"
       },
@@ -165,7 +170,12 @@
         "label": "Your study level",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Undergraduate",
+          "Postgraduate",
+          "Research",
+          "Not sure yet"
+        ],
         "placeholder": "Select study level",
         "width": "full"
       },
@@ -186,6 +196,73 @@
         "options": [],
         "placeholder": "Enter email address",
         "width": "full"
+      }
+    ],
+    "recipients": [],
+    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
+    "fromDesign": true
+  },
+  {
+    "key": "community-programs",
+    "name": "Community Programs: Tell us where you are starting",
+    "fields": [
+      {
+        "name": "age_or_life_stage",
+        "label": "Age or life stage",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Children (5 to 12)",
+          "Teenagers (13 to 17)",
+          "Young adults (18 to 25)",
+          "Adults",
+          "Seniors"
+        ],
+        "placeholder": "Select age",
+        "width": "half"
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
+        "placeholder": "Select location",
+        "width": "half"
+      },
+      {
+        "name": "what_you_want_to_learn",
+        "label": "What you want to learn",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Quran and Tajwid",
+          "Islamic foundations",
+          "Arabic",
+          "Deeper Islamic scholarship",
+          "Leadership",
+          "Chaplaincy and service",
+          "Not sure yet"
+        ],
+        "placeholder": "Select subject",
+        "width": "half"
+      },
+      {
+        "name": "how_you_prefer_to_learn",
+        "label": "How you prefer to learn",
+        "type": "select",
+        "required": false,
+        "options": [
+          "In person",
+          "Online",
+          "In person and Online"
+        ],
+        "placeholder": "In person and Online",
+        "width": "half"
       }
     ],
     "recipients": [],
@@ -228,7 +305,12 @@
         "label": "When could you help?",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Weekdays",
+          "Weekends",
+          "School holidays",
+          "Flexible"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -237,7 +319,12 @@
         "label": "What would you like to help with?",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Reading sessions",
+          "Shelving and cataloguing",
+          "Events and activities",
+          "Wherever I am needed"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -255,7 +342,11 @@
         "label": "Do you have a Working with Children Check?",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Yes",
+          "No",
+          "Application in progress"
+        ],
         "placeholder": "Select",
         "width": "full"
       }
@@ -286,7 +377,13 @@
         "label": "The kind of support you are looking for",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Learning about Islam",
+          "Learning to pray",
+          "Joining a support circle",
+          "Speaking with someone one to one",
+          "Something else"
+        ],
         "placeholder": "Select support",
         "width": "full"
       },
@@ -564,7 +661,14 @@
         "label": "Topics of interest",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Beliefs and practices",
+          "Islam in Australia",
+          "Ethics",
+          "Women in Islam",
+          "Contemporary issues",
+          "Other"
+        ],
         "placeholder": "Select topic",
         "width": "full"
       },
@@ -600,7 +704,11 @@
         "label": "Preferred format",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Incursion at our school",
+          "Excursion to ISRA",
+          "Online session"
+        ],
         "placeholder": "Select format",
         "width": "half"
       },
@@ -807,7 +915,12 @@
         "label": "Modules you are interested in",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Islam in the Studies of Religion syllabus",
+          "Teaching Islam with confidence",
+          "Supporting Muslim students",
+          "Other"
+        ],
         "placeholder": "Select as many as apply",
         "width": "half"
       },
@@ -816,7 +929,12 @@
         "label": "Format",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Half day",
+          "Full day",
+          "After school session",
+          "Online"
+        ],
         "placeholder": "Half day",
         "width": "half"
       },
@@ -996,7 +1114,16 @@
         "label": "Service you are considering",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Studies of Religion",
+          "Society and Culture",
+          "Incursions and Excursions",
+          "Student Workshops",
+          "Speaker Requests",
+          "Student Iftar",
+          "Teacher In-Service",
+          "Not sure yet"
+        ],
         "placeholder": "Select service",
         "width": "full"
       },
@@ -1100,7 +1227,11 @@
         "label": "Select Location",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Select",
         "width": "full"
       }
@@ -1145,7 +1276,11 @@
         "label": "Select Location",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Select",
         "width": "full"
       }
@@ -1181,7 +1316,14 @@
         "label": "Topic",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Beliefs and practices",
+          "Islam in Australia",
+          "Ethics",
+          "Women in Islam",
+          "Contemporary issues",
+          "Other"
+        ],
         "placeholder": "Select topic",
         "width": "full"
       },
@@ -1190,7 +1332,13 @@
         "label": "Outlet and Format",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Television",
+          "Radio",
+          "Print",
+          "Online",
+          "Podcast"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1262,7 +1410,14 @@
         "label": "Area of expertise sought",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Islamic Studies",
+          "Islam in Australia",
+          "Islamic ethics",
+          "Islamic psychology",
+          "Classical Arabic",
+          "Other"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1271,7 +1426,12 @@
         "label": "Interview format",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Live broadcast",
+          "Recorded interview",
+          "Phone interview",
+          "Written comment"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1334,7 +1494,11 @@
         "label": "Campaign",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "New ISRA Centre",
+          "Community Programs",
+          "Where it is needed most"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1406,7 +1570,13 @@
         "label": "Area of interest",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Events",
+          "Community programs",
+          "Youth programs",
+          "Administration",
+          "Wherever I am needed"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1460,7 +1630,11 @@
         "label": "Location",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Sydney",
+          "Melbourne",
+          "Online"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1469,7 +1643,13 @@
         "label": "Roles you are interested in",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Events",
+          "Community programs",
+          "Youth programs",
+          "Administration",
+          "Wherever I am needed"
+        ],
         "placeholder": "Select",
         "width": "full"
       },
@@ -1545,7 +1725,13 @@
         "label": "Areas of interest",
         "type": "select",
         "required": false,
-        "options": [],
+        "options": [
+          "Events",
+          "Community programs",
+          "Youth programs",
+          "Administration",
+          "Wherever I am needed"
+        ],
         "placeholder": "Choose any",
         "width": "full"
       },
