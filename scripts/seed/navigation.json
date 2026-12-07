@@ -785,6 +785,17 @@
                 "url": ""
               },
               "children": []
+            },
+            {
+              "label": "Society and Culture",
+              "url": "/for-schools/society-and-culture",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
             }
           ]
         },
@@ -969,6 +980,17 @@
             {
               "label": "Centre FAQs",
               "url": "/community/new-isra-centre/centre-faqs",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
+            },
+            {
+              "label": "Donate or Make a Pledge",
+              "url": "/community/new-isra-centre/donate-or-make-a-pledge",
               "description": "",
               "image": "",
               "cta": {
