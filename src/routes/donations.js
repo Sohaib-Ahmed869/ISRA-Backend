@@ -39,7 +39,20 @@ const checkoutSchema = z.object({
       .trim()
       .nullish()
       .transform((value) => value ?? ''),
+    country: z
+      .string()
+      .trim()
+      .max(80, 'That country name is too long')
+      .nullish()
+      .transform((value) => value ?? ''),
   }),
+  // Optional: the person the gift is given in memory of (printed on the receipt).
+  inMemoryOf: z
+    .string()
+    .trim()
+    .max(120, 'That name is too long')
+    .nullish()
+    .transform((value) => value ?? ''),
   items: z
     .array(
       z.object({
@@ -73,7 +86,7 @@ publicRouter.post(
     const stripe = getStripe();
     if (!stripe) throw createError(503, 'Donations are not configured yet');
 
-    const { frequency, returnPath } = req.body;
+    const { frequency, returnPath, inMemoryOf } = req.body;
     let { donor } = req.body;
 
     // A signed in donor: the gift belongs to the account, uses the account email, and goes on the
@@ -155,6 +168,7 @@ publicRouter.post(
     await Donation.create({
       _id: donationId,
       donor,
+      inMemoryOf,
       items,
       total,
       currency: CURRENCY,
@@ -277,6 +291,8 @@ adminRouter.get('/export', async (req, res) => {
     donation.donor.name,
     donation.donor.email,
     donation.donor.phone,
+    donation.donor.country || '',
+    donation.inMemoryOf || '',
     donation.items.map((item) => `${item.name} ${money(item.amount)}`),
     money(donation.total),
     donation.currency.toUpperCase(),
@@ -296,6 +312,8 @@ adminRouter.get('/export', async (req, res) => {
       'Name',
       'Email',
       'Phone',
+      'Country',
+      'In memory of',
       'Funds',
       'Total',
       'Currency',

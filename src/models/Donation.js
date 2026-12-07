@@ -46,7 +46,10 @@ const donationSchema = new Schema(
       name: { type: String, required: true, trim: true },
       email: { type: String, required: true, lowercase: true, trim: true, index: true },
       phone: { type: String, trim: true, default: '' },
+      country: { type: String, trim: true, default: '' },
     },
+    // Optional: the person the gift is given in memory of. Printed on the receipt only.
+    inMemoryOf: { type: String, trim: true, default: '' },
     // The donor account this gift belongs to: set at checkout for a signed in donor, or when a
     // donor verifies the email the gift was made with. Null for guest gifts.
     donorAccount: { type: Schema.Types.ObjectId, ref: 'Donor', default: null, index: true },

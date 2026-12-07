@@ -85,6 +85,13 @@
         "width": "half"
       },
       {
+        "name": "country",
+        "label": "Country",
+        "type": "text",
+        "required": false,
+        "width": "half"
+      },
+      {
         "name": "amount",
         "label": "Pledge amount",
         "type": "text",
@@ -94,6 +101,13 @@
       {
         "name": "funds",
         "label": "Funds",
+        "type": "text",
+        "required": false,
+        "width": "full"
+      },
+      {
+        "name": "in_memory_of",
+        "label": "Give in memory of someone",
         "type": "text",
         "required": false,
         "width": "full"

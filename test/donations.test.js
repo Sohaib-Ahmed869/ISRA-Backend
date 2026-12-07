@@ -261,6 +261,38 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
   assert.match(stripe.sent[0].html, /75\.50 AUD/);
 });
 
+test('a gift keeps the country and the in memory name, and the receipt and CSV show them', async (t) => {
+  const stripe = stubStripe(t);
+  const res = await checkout({
+    donor: { ...donor, country: 'Australia' },
+    inMemoryOf: 'Aminah Rahman',
+    items: [{ fund: general.id, amount: 5000 }],
+    frequency: 'one_off',
+  }).expect(200);
+  const sessionId = sessionIdFrom(res.body.url);
+  const pending = await Donation.findOne({ stripeSessionId: sessionId });
+  assert.equal(pending.donor.country, 'Australia');
+  assert.equal(pending.inMemoryOf, 'Aminah Rahman');
+
+  await stripe.webhook('checkout.session.completed', stripe.pay(sessionId)).expect(200);
+  assert.match(stripe.sent.at(-1).html, /In memory of/);
+  assert.match(stripe.sent.at(-1).html, /Aminah Rahman/);
+
+  const csv = await ctx.asEditor.get('/api/admin/donations/export').expect(200);
+  assert.match(csv.text, /Country,In memory of/);
+  assert.match(csv.text, /Australia,Aminah Rahman/);
+
+  // Both are optional, and an over long name is refused.
+  await checkout({
+    donor,
+    inMemoryOf: 'x'.repeat(121),
+    items: [{ fund: general.id, amount: 5000 }],
+    frequency: 'one_off',
+  }).expect(400);
+  // The counts in the later tests do not include this gift.
+  await Donation.deleteOne({ stripeSessionId: sessionId });
+});
+
 test('one off gift: the thank you page records the payment when the webhook is late', async (t) => {
   const stripe = stubStripe(t);
   const res = await checkout({
@@ -445,12 +477,12 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   const lines = csv.text.trim().split('\r\n');
   assert.equal(
     lines[0],
-    'Date,Receipt,Name,Email,Phone,Funds,Total,Currency,Frequency,Status,Renewals,Receipt email,Mode,Stripe session',
+    'Date,Receipt,Name,Email,Phone,Country,In memory of,Funds,Total,Currency,Frequency,Status,Renewals,Receipt email,Mode,Stripe session',
   );
   assert.equal(lines.length, 2);
   assert.match(
     lines[1],
-    /,Fatima Noor,fatima@test\.local,0400 000 000,General Fund 50\.00; Zakat 25\.50,75\.50,AUD,one_off,refunded,0,sent,test,cs_test_1$/,
+    /,Fatima Noor,fatima@test\.local,0400 000 000,,,General Fund 50\.00; Zakat 25\.50,75\.50,AUD,one_off,refunded,0,sent,test,cs_test_1$/,
   );
 
   // A live key switches the badge off.

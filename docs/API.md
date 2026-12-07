@@ -629,7 +629,13 @@ Field shape:
 
 ```json
 {
-  "donor": { "name": "Fatima Noor", "email": "f@x.org", "phone": "0400 000 000" },
+  "donor": {
+    "name": "Fatima Noor",
+    "email": "f@x.org",
+    "phone": "0400 000 000",
+    "country": "Australia"
+  },
+  "inMemoryOf": "",
   "items": [{ "fund": "<fund id>", "amount": 5000 }],
   "frequency": "one_off",
   "returnPath": "/support/donate"
@@ -638,7 +644,9 @@ Field shape:
 
 → `{ "url": "https://checkout.stripe.com/..." }`. Redirect the browser there.
 
-- `amount` is integer cents, minimum 100. `frequency`: `one_off` | `monthly`. `phone` is optional.
+- `amount` is integer cents, minimum 100. `frequency`: `one_off` | `monthly`. `phone` and `country` are optional.
+- `inMemoryOf` is optional (up to 120 characters): the name the gift is given in memory of. It is
+  saved on the donation, printed on the receipt PDF and email, and exported in the CSV.
 - `returnPath` is optional: the page Stripe returns to when the donor cancels (default
   `/support/donate`). Success always returns to
   `FRONTEND_URL/donate/thank-you?session_id=<session id>`.

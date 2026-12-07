@@ -37,6 +37,7 @@ function paymentFromDonation(donation, renewal = null) {
   return {
     donationId: donation._id,
     donor: donation.donor,
+    inMemoryOf: donation.inMemoryOf || '',
     items: donation.items,
     frequency: donation.frequency,
     renewal: Boolean(renewal),
@@ -177,6 +178,7 @@ async function receiptPdf(payment) {
         ['Date paid', longDate(payment.paidAt)],
         ['Donor', payment.donor.name],
         ['Email', payment.donor.email],
+        ...(payment.inMemoryOf ? [['In memory of', payment.inMemoryOf]] : []),
         ['Gift', payment.frequency === 'monthly' ? 'Monthly' : 'One off'],
         ['Payment reference', payment.reference],
       ],

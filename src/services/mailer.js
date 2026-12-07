@@ -153,6 +153,7 @@ async function sendDonationReceipt(donation, { renewal = null } = {}) {
     ['Receipt number', payment.receiptNumber],
     ['Date', sydneyDate(payment.paidAt || new Date())],
     ['Donor', donation.donor.name],
+    ...(donation.inMemoryOf ? [['In memory of', donation.inMemoryOf]] : []),
     ['Frequency', donation.frequency === 'monthly' ? 'Monthly' : 'One off'],
     ...donation.items.map((item) => [item.name, formatMoney(item.amount, donation.currency)]),
     ['Total', formatMoney(payment.amount, donation.currency)],
