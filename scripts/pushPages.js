@@ -25,19 +25,33 @@ let PASSWORD =
   process.env.PUSH_PASSWORD || (isLocalUrl(API_URL) && !LIVE ? 'isra-local-admin' : '');
 
 /** Asks a question in the terminal; a hidden answer is not shown while it is typed. */
+// Answers are queued as lines arrive, so none is lost when they come faster than the questions.
 let reader = null;
+let hiding = false;
+const answers = [];
+const waiting = [];
 function ask(question, hidden = false) {
-  reader ??= readline.createInterface({ input: process.stdin, output: process.stdout });
-  const rl = reader;
-  const write = rl._writeToOutput.bind(rl);
-  rl._writeToOutput = (text) => write(!hidden || text.includes(question) ? text : '');
-  return new Promise((resolve) =>
-    rl.question(question, (answer) => {
-      rl._writeToOutput = write;
-      if (hidden) rl.output.write('\n');
-      resolve(answer.trim());
-    }),
-  );
+  if (!reader) {
+    reader = readline.createInterface({ input: process.stdin, output: process.stdout });
+    const write = reader._writeToOutput.bind(reader);
+    // While a hidden answer is typed, the terminal is not shown the letters.
+    reader._writeToOutput = (text) => write(hiding ? '' : text);
+    reader.on('line', (line) => {
+      if (waiting.length) waiting.shift()(line.trim());
+      else answers.push(line.trim());
+    });
+  }
+  process.stdout.write(question);
+  hiding = hidden;
+  return new Promise((resolve) => {
+    const done = (answer) => {
+      hiding = false;
+      if (hidden) process.stdout.write('\n');
+      resolve(answer);
+    };
+    if (answers.length) done(answers.shift());
+    else waiting.push(done);
+  });
 }
 const PAGES_DIR = path.join(__dirname, 'seed', 'pages');
 
