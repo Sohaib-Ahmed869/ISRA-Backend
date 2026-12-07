@@ -115,6 +115,92 @@ at a time; a new code replaces the old one.
 - **me/password**: `400` when `currentPassword` is wrong (not `401`, so the donor stays signed
   in). Every other session is signed out; the response carries a fresh token.
 
+### Donor giving (donor)
+
+Every donor endpoint reads only the signed in donor's gifts (`donorAccount` is the donor). Asking
+for a record that is not the donor's own gives `404`, the same as one that does not exist.
+Responses are sent with `Cache-Control: no-store`.
+
+Gifts are linked to an account only once its email is verified: on verify (and on a password
+reset, which also verifies) every earlier gift with that email is linked, monthly gifts
+included, and the account picks up a Stripe customer id from them; every gift paid later with
+that email is linked when it is paid.
+
+All totals come from one helper (`services/giving.js`) over paid payments: the first payment of
+each paid gift plus every renewal, with refunded payments and unpaid gifts left out.
+
+`payment` (one row per payment; a monthly gift's renewals are rows of their own):
+
+```json
+{
+  "donationId": "...",
+  "invoice": null,
+  "renewal": false,
+  "paidAt": "...",
+  "amount": 5000,
+  "currency": "aud",
+  "frequency": "one_off",
+  "receiptNumber": "ISRA-20261208-1A2B3C",
+  "status": "paid",
+  "funds": [{ "fund": "<fund id>", "name": "General Fund", "amount": 5000 }]
+}
+```
+
+`invoice` is the Stripe invoice id of a renewal (use it as `?invoice=` for its receipt). `status`
+is `paid` or `refunded` (refunded rows appear in history but never in totals).
+
+`gift` (a monthly gift):
+
+```json
+{
+  "id": "...",
+  "funds": [{ "fund": "<fund id>", "name": "Zakat", "amount": 2000 }],
+  "amount": 2000,
+  "currency": "aud",
+  "status": "active",
+  "startedAt": "...",
+  "nextPaymentAt": "...",
+  "lastPaidAt": "...",
+  "totalPaid": 6000,
+  "payments": 3,
+  "cancelledAt": null
+}
+```
+
+`status`: `active` | `paused` | `past_due` | `cancelled`. A monthly gift that was started but
+never paid is never listed.
+
+| Method | Path                                   | Response                                                        |
+| ------ | -------------------------------------- | --------------------------------------------------------------- |
+| GET    | `/api/donor/summary`                   | `{ summary }`                                                   |
+| GET    | `/api/donor/donations?fy=&fund=&page=` | `{ items: [payment], total, page, pages, filters }`             |
+| GET    | `/api/donor/monthly`                   | `{ items: [gift] }`                                             |
+| POST   | `/api/donor/monthly/:id/pause`         | `{ gift }`                                                      |
+| POST   | `/api/donor/monthly/:id/resume`        | `{ gift }`                                                      |
+| POST   | `/api/donor/monthly/:id/cancel`        | `{ gift }`                                                      |
+| POST   | `/api/donor/billing-portal`            | `{ url }` (body `{ donationId? }`)                              |
+| GET    | `/api/donor/receipts/:donationId`      | receipt PDF (`?invoice=<id>` for a renewal)                     |
+| GET    | `/api/donor/statements/:fy`            | statement PDF for the financial year, `fy` written as `2025-26` |
+
+- **summary**:
+  `{ totalGiven, paymentCount, givenThisFinancialYear, financialYear: "2026-27", activeMonthlyGifts, lastGiftAt, recent: [payment] (latest 5), financialYears: [{ fy, total, count }] }`.
+  `financialYears` lists only years with gifts, newest first.
+- **donations**: newest first, 10 per page. `fy` filters to one financial year (`400` if it is
+  not like `2025-26`), `fund` to gifts that include that fund. `filters` is
+  `{ financialYears: ["2026-27", ...], funds: [{ id, name }] }` for the filter menus.
+- **pause** sets Stripe `pause_collection: { behavior: "void" }`; **resume** clears it;
+  **cancel** ends the Stripe subscription now. Each updates the gift and emails the donor a
+  confirmation. Only the call that actually changes the status sends that email, so Stripe's
+  webhook arriving afterwards sends nothing more. `409` when the change does not apply (pausing
+  a paused gift, resuming an active one, anything on a cancelled or one off gift), `502` when
+  Stripe refuses, `503` when Stripe is not configured.
+- **billing-portal** returns a Stripe customer portal link that only updates the card and comes
+  back to `/donor/monthly`. `409` when the donor has no Stripe customer yet.
+- **receipts** and **statements** download as `application/pdf` attachments with
+  `Cache-Control: no-store`. The browser fetches them with the `Authorization` header and saves
+  the file; a token never goes in a URL. Refunded payments have no receipt (`404`) and are left
+  out of statements. Financial years run 1 July to 30 June in Sydney time.
+
 ## Users (admin)
 
 | Method | Path                   | Body                                       | Response                        |
@@ -449,11 +535,14 @@ Keys: `header`, `footer`, `bottomBar`. Item shape (the same at every level):
   "footerNote": "",
   "newsletterHeading": "",
   "emailFromName": "ISRA Academy",
-  "defaultNotificationEmail": ""
+  "defaultNotificationEmail": "",
+  "receipts": { "legalName": "", "abn": "", "address": "", "taxStatement": "" }
 }
 ```
 
-`emailFromName` and `defaultNotificationEmail` are only in the admin response.
+`emailFromName`, `defaultNotificationEmail` and `receipts` are only in the admin response.
+`receipts` is printed on donation receipts and statements (`address` may have line breaks);
+blank fields are left off.
 
 ## Forms
 
@@ -555,6 +644,11 @@ Field shape:
   `FRONTEND_URL/donate/thank-you?session_id=<session id>`.
 - `400` for a bad body, an unknown fund or an inactive fund. `503 { error }` when
   `STRIPE_SECRET_KEY` is not set. `502` when Stripe cannot create the session.
+- **Signed in donor** (optional `Authorization: Bearer <donor token>`): the gift is linked to the
+  account (`donorAccount`), the account email is used whatever the form sent, and the session is
+  created for the donor's Stripe customer, which is created on the first signed in gift and saved
+  on the account. A missing, invalid or staff token is ignored and the gift goes through as a
+  guest gift.
 
 ### `GET /api/donations/session/:id` (public)
 
@@ -565,6 +659,8 @@ call repeatedly).
 ```json
 {
   "donation": {
+    "email": "f@x.org",
+    "account": "none",
     "status": "paid",
     "total": 7550,
     "currency": "aud",
@@ -576,28 +672,40 @@ call repeatedly).
 ```
 
 `status`: `pending` | `paid` | `failed` | `refunded` | `cancelled`. `receiptNumber` is `""` until
-paid. `404` for an unknown session id.
+paid. `404` for an unknown session id. `account` picks the thank you page prompt: `linked` (the
+gift is in an account: "View in my account"), `exists` (an account has this email: "Sign in to
+see this gift") or `none` ("Create an account", with `email` filled in).
 
 ### `POST /api/webhooks/stripe` (Stripe only)
 
 Raw body, verified with `STRIPE_WEBHOOK_SECRET`. → `{ "received": true }`. `400` on a bad
 signature, `503` when Stripe is not configured. Events handled:
 
-| Event                                                                    | Effect                                                 |
-| ------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | pending → `paid`, receipt number, receipt email        |
-| `checkout.session.expired`, `checkout.session.async_payment_failed`      | pending → `failed`                                     |
-| `invoice.paid`                                                           | monthly renewal stored once per invoice, receipt email |
-| `invoice.payment_failed`                                                 | logged only                                            |
-| `customer.subscription.deleted`                                          | → `cancelled`                                          |
-| `charge.refunded` (fully refunded)                                       | → `refunded`                                           |
+| Event                                                                    | Effect                                                                                                                                       |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `checkout.session.completed`, `checkout.session.async_payment_succeeded` | pending → `paid`, receipt number, receipt email with PDF; monthly → `subscriptionStatus: active`; linked to a verified donor with that email |
+| `checkout.session.expired`, `checkout.session.async_payment_failed`      | pending → `failed`                                                                                                                           |
+| `invoice.paid` (first invoice)                                           | stores the payment reference and `nextPaymentAt`                                                                                             |
+| `invoice.paid` (later invoices)                                          | renewal stored once per invoice with its own receipt number, receipt email with PDF, `past_due` → `active`                                   |
+| `invoice.payment_failed`                                                 | renewal failed: `active` → `past_due`                                                                                                        |
+| `customer.subscription.updated`                                          | `subscriptionStatus` (`paused` when `pause_collection` is set, `past_due`, `active`) and `nextPaymentAt`                                     |
+| `customer.subscription.deleted`                                          | `subscriptionStatus: cancelled` (payments stay `paid`)                                                                                       |
+| `charge.refunded` (fully refunded)                                       | first payment → status `refunded`; a renewal → that renewal's `refundedAt`                                                                   |
+
+Every handler is idempotent. The thank you page and the webhook can settle the same gift in either
+order; only the call that changes the status sends email. A failed PDF or email never fails a
+payment (it is recorded in `emailStatus`). A monthly gift that was never paid never becomes
+active. Cancelled is final.
 
 ### Admin (editor+)
 
-- `GET /api/admin/donations?status=&frequency=&from=&to=&search=&page=&limit=`
-  → `{ items, total, page, pages, testMode }`. `from` / `to` are dates on `createdAt`
-  (`2026-12-08` as `to` includes the whole day). `testMode` is `true` while the Stripe key is a
-  test key or not set.
+- `GET /api/admin/donations?status=&frequency=&account=&from=&to=&search=&page=&limit=`
+  → `{ items, total, page, pages, paid: { total, payments }, testMode }`. `from` / `to` are
+  Sydney days on when the gift was made (`2026-12-08` as `to` includes the whole day).
+  `account`: `yes` (gifts in an account) or `guest`. `paid` is the money actually paid in the
+  date range (renewals in the month they were paid, refunds left out) for the same search,
+  frequency and account filters, from the same helper as the dashboard. `testMode` is `true`
+  while the Stripe key is a test key or not set.
 - `GET /api/admin/donations/export?...same filters` → `text/csv` download.
 - `GET /api/admin/donations/:id` → `{ donation }`
 
@@ -634,13 +742,66 @@ signature, `503` when Stripe is not configured. Events handled:
 }
 ```
 
-Donor portal fields (filled in from the next build steps):
+Donor portal fields:
 
 - `donorAccount`: id of the donor account the gift belongs to, or `null` for a guest gift.
 - `subscriptionStatus`: monthly gifts only, `active` | `paused` | `past_due` | `cancelled`;
-  `null` for one off gifts.
+  `null` for one off gifts and for monthly gifts not paid yet.
 - `nextPaymentAt`: the Stripe subscription's current period end.
-- `renewals[].receiptNumber` and `renewals[].emailStatus`: each monthly payment's own receipt.
+- `cancelledAt`, `cancelledBy: { by: "donor" | "staff" | "stripe", userId, name }`.
+- `renewals[]`: each monthly payment after the first, with its own `receiptNumber`,
+  `emailStatus`, `stripePaymentIntentId` and `refundedAt` (set when refunded).
+
+More admin endpoints (editor+ unless marked):
+
+| Method | Path                                       | Response                                                  |
+| ------ | ------------------------------------------ | --------------------------------------------------------- |
+| GET    | `/api/admin/donations/stats?from=&to=`     | `{ stats, range, testMode }`                              |
+| GET    | `/api/admin/donations/:id/receipt`         | receipt PDF (`?invoice=<id>` for a renewal)               |
+| POST   | `/api/admin/donations/:id/resend-receipt`  | `{ emailStatus }` (body or query `invoice` for a renewal) |
+| GET    | `/api/admin/donors?search=&sort=&page=`    | `{ items: [donorRow], total, page, pages }`               |
+| GET    | `/api/admin/donors/export?search=&sort=`   | `text/csv`                                                |
+| GET    | `/api/admin/donors/:email`                 | `{ donor }`                                               |
+| GET    | `/api/admin/donors/:email/statements/:fy`  | statement PDF                                             |
+| GET    | `/api/admin/monthly?status=&search=&page=` | `{ items, total, page, pages, counts, testMode }`         |
+| POST   | `/api/admin/monthly/:id/cancel` (admin)    | `{ gift }`                                                |
+
+- **stats**: `from` / `to` are Sydney days, both optional (all time). Only paid money counts,
+  refunds are out, and each renewal counts in the month it was paid.
+
+  ```json
+  {
+    "totals": {
+      "raised": 19500,
+      "payments": 6,
+      "donors": 4,
+      "averageGift": 3250,
+      "activeMonthlyGifts": 1,
+      "monthlyIncome": 1500
+    },
+    "perMonth": [{ "month": "2025-07", "amount": 10000 }],
+    "byFund": [{ "fund": "<fund id>", "name": "General Fund", "amount": 14500, "payments": 4 }],
+    "byFrequency": { "oneOff": 15000, "monthly": 4500 },
+    "latest": ["<payment row, latest 10>"]
+  }
+  ```
+
+  `perMonth` is always the 12 months ending with the month of `to` (or this month).
+  `activeMonthlyGifts` and `monthlyIncome` (the sum of active monthly amounts) are the current
+  state, not limited to the range. `latest` rows have `donationId`, `donor`, `items`, `amount`,
+  `paidAt`, `receiptNumber`, `renewal`, `invoice`, `frequency`.
+
+- **donors**: one row per donor email, so guests appear next to accounts (an account with no
+  gifts yet is listed too). `sort`: `total` (default, highest first) or `lastGift`.
+  `donorRow`: `{ email, name, account: "none" | "unverified" | "verified", totalGiven, payments, activeMonthly, firstGiftAt, lastGiftAt }`.
+- **donors/:email** (email URL encoded): `{ email, name, account, totals: { totalGiven, payments, firstGiftAt, lastGiftAt }, payments: [payment row with paymentStatus], monthly: [donation + totalPaid, paymentsCount, lastPaidAt], financialYears: [{ fy, total, count }] }`.
+  `account` is `null` for a guest, otherwise contact details, address, `emailVerified` and
+  `lastLoginAt`; never a password or code. `404` when the email has no account and no gifts.
+- **monthly**: every monthly gift paid at least once. `status` filters by `subscriptionStatus`;
+  `search` matches name or email. Rows are donations plus `totalPaid`, `paymentsCount` and
+  `lastPaidAt`. `counts` is `{ all, active, paused, past_due, cancelled }` for the tabs.
+- **monthly/:id/cancel** (admin only, `403` for editors): ends the Stripe subscription, records
+  `cancelledBy: { by: "staff", userId, name }` and emails the donor. `409` if already cancelled.
 
 ## Redirects
 
@@ -725,3 +886,11 @@ fails the admin request.
 | `RECAPTCHA_SECRET_KEY`               | reCAPTCHA check is skipped                                                                                                                                                                  |
 | `REVALIDATE_SECRET` / `FRONTEND_URL` | revalidation is skipped; CORS falls back to `http://localhost:3000`                                                                                                                         |
 | `JWT_SECRET`                         | login and every authenticated request → `503 { error }`                                                                                                                                     |
+| `STRIPE_SECRET_KEY` (donor portal)   | pause, resume, cancel and update card → `503 { error }`                                                                                                                                     |
+
+## Data migration for the donor portal
+
+`npm run migrate:donor-portal` (safe to run twice) updates donations recorded before the donor
+portal: paid monthly gifts with no `subscriptionStatus` become `active`, monthly gifts the old
+webhook marked `cancelled` go back to `paid` with `subscriptionStatus: cancelled`, and renewals
+without a receipt number get one.

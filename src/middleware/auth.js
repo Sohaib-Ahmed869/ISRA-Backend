@@ -62,6 +62,25 @@ async function requireDonor(req, res, next) {
   next();
 }
 
+// The signed in donor when a valid donor token is sent, otherwise null. Never throws: a missing
+// or bad token must never block a guest donation.
+async function optionalDonor(req) {
+  const header = req.get('Authorization') || '';
+  if (!header) return null;
+  try {
+    const payload = readBearer(req);
+    if (payload.type !== DONOR_TOKEN_TYPE) return null;
+    const donor = await Donor.findById(payload.sub);
+    if (!donor) return null;
+    if (donor.passwordChangedAt && payload.iat < Math.floor(donor.passwordChangedAt / 1000)) {
+      return null;
+    }
+    return donor;
+  } catch {
+    return null;
+  }
+}
+
 function requireRole(...roles) {
   return [
     requireAuth,
@@ -83,4 +102,5 @@ module.exports = {
   requireAdmin,
   requireEditor,
   requireDonor,
+  optionalDonor,
 };

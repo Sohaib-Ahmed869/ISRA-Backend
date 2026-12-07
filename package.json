@@ -13,6 +13,7 @@
     "format:check": "prettier --check .",
     "seed:admin": "node scripts/seedAdmin.js",
     "seed:content": "node scripts/seedContent.js",
+    "migrate:donor-portal": "node scripts/migrateDonorPortal.js",
     "push:pages": "node scripts/pushPages.js"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "jsonwebtoken": "9.0.3",
     "mongoose": "9.13.1",
     "nodemailer": "10.6.2",
+    "pdfkit": "0.21.0",
     "stripe": "23.2.0",
     "zod": "4.6.7"
   },

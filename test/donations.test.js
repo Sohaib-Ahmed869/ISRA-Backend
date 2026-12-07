@@ -227,7 +227,9 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
 
   const paid = await ctx.request.get(`/api/donations/session/${sessionId}`).expect(200);
   assert.deepEqual(Object.keys(paid.body.donation).sort(), [
+    'account',
     'currency',
+    'email',
     'frequency',
     'items',
     'receiptNumber',
@@ -235,6 +237,9 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
     'total',
   ]);
   assert.equal(paid.body.donation.status, 'paid');
+  // A guest with no account for this email: the thank you page offers to create one.
+  assert.equal(paid.body.donation.account, 'none');
+  assert.equal(paid.body.donation.email, 'fatima@test.local');
   assert.equal(paid.body.donation.total, 7550);
   assert.equal(paid.body.donation.currency, 'aud');
   assert.equal(paid.body.donation.frequency, 'one_off');
@@ -331,7 +336,10 @@ test('monthly gift: subscription checkout, renewals and cancellation', async (t)
 
   await stripe.webhook('customer.subscription.deleted', { id: session.subscription }).expect(200);
   donation = await Donation.findOne({ stripeSessionId: sessionId });
-  assert.equal(donation.status, 'cancelled');
+  // The monthly gift ends; the payments it made stay paid and keep counting.
+  assert.equal(donation.status, 'paid');
+  assert.equal(donation.subscriptionStatus, 'cancelled');
+  assert.equal(donation.cancelledBy.by, 'stripe');
 });
 
 test('an unpaid or expired session is never recorded as paid; refunds are tracked', async (t) => {
@@ -412,10 +420,11 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   assert.equal(typeof list.body.items[0].id, 'string');
 
   const paid = await ctx.asEditor.get('/api/admin/donations?status=paid').expect(200);
-  assert.equal(paid.body.total, 1);
+  assert.equal(paid.body.total, 2);
   const monthly = await ctx.asEditor.get('/api/admin/donations?frequency=monthly').expect(200);
   assert.equal(monthly.body.total, 1);
-  assert.equal(monthly.body.items[0].status, 'cancelled');
+  assert.equal(monthly.body.items[0].status, 'paid');
+  assert.equal(monthly.body.items[0].subscriptionStatus, 'cancelled');
   const search = await ctx.asEditor.get('/api/admin/donations?search=omar').expect(200);
   assert.equal(search.body.total, 1);
 

@@ -21,6 +21,13 @@ module.exports = {
   DONOR_CODE_MAX_ATTEMPTS: 5,
   DONOR_CODE_PURPOSES: ['verify', 'reset'],
   DEFAULT_COUNTRY: 'Australia',
+  DONOR_PAGE_SIZE: 10,
+  DONOR_RECENT_GIFTS: 5,
+  // Where Stripe's customer portal (update card) returns to.
+  DONOR_MONTHLY_PATH: '/donor/monthly',
+
+  // Dates on receipts, statements and dashboards are Sydney dates.
+  TIME_ZONE: 'Australia/Sydney',
 
   // Pagination
   PUBLIC_PAGE_SIZE: 12,
@@ -88,6 +95,10 @@ module.exports = {
   DONATION_STATUSES: ['pending', 'paid', 'failed', 'refunded', 'cancelled'],
   // Monthly gifts only; empty for one off gifts. Set to active when the first payment succeeds.
   SUBSCRIPTION_STATUSES: ['active', 'paused', 'past_due', 'cancelled'],
+  // Who cancelled a monthly gift.
+  CANCELLED_BY: ['donor', 'staff', 'stripe'],
+  DASHBOARD_MONTHS: 12,
+  DASHBOARD_LATEST: 10,
   DONATION_MIN_CENTS: 100,
   DONATION_MAX_CENTS: 100000000,
   RECEIPT_PREFIX: 'ISRA',

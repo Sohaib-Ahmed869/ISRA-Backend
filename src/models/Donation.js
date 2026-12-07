@@ -5,6 +5,7 @@ const {
   DONATION_STATUSES,
   EMAIL_STATUSES,
   SUBSCRIPTION_STATUSES,
+  CANCELLED_BY,
 } = require('../config/constants');
 
 // All money is stored in integer cents.
@@ -32,6 +33,9 @@ const renewalSchema = new Schema(
     paidAt: Date,
     receiptNumber: { type: String, default: '' },
     emailStatus: { type: String, enum: EMAIL_STATUSES, default: 'pending' },
+    // Lets charge.refunded find this payment. Set when the refund arrives.
+    stripePaymentIntentId: { type: String, default: '' },
+    refundedAt: { type: Date, default: null },
   },
   { _id: false },
 );
@@ -63,10 +67,22 @@ const donationSchema = new Schema(
     subscriptionStatus: { type: String, enum: [...SUBSCRIPTION_STATUSES, null], default: null },
     // From the Stripe subscription's current period end.
     nextPaymentAt: { type: Date, default: null },
+    cancelledAt: { type: Date, default: null },
+    // Who cancelled a monthly gift: the donor in the portal, staff in the CMS (with their name),
+    // or Stripe (for example after failed retries or from the Stripe dashboard).
+    cancelledBy: {
+      by: { type: String, enum: [...CANCELLED_BY, null], default: null },
+      userId: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+      name: { type: String, default: '' },
+    },
     // Monthly gifts: one entry per renewal invoice after the first payment.
     renewals: { type: [renewalSchema], default: [] },
   },
   { timestamps: true },
 );
+
+donationSchema.index({ stripePaymentIntentId: 1 });
+donationSchema.index({ 'renewals.stripePaymentIntentId': 1 });
+donationSchema.index({ paidAt: -1 });
 
 module.exports = model('Donation', donationSchema);

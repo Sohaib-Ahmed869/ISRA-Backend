@@ -21,6 +21,8 @@ const settings = require('./routes/settings');
 const forms = require('./routes/forms');
 const funds = require('./routes/funds');
 const donations = require('./routes/donations');
+const adminDonors = require('./routes/adminDonors');
+const adminMonthly = require('./routes/adminMonthly');
 const redirects = require('./routes/redirects');
 const searchRouter = require('./routes/search');
 const sitemapRouter = require('./routes/sitemap');
@@ -77,6 +79,8 @@ app.use('/api/admin/forms', forms.adminRouter);
 app.use('/api/admin/submissions', forms.submissionsRouter);
 app.use('/api/admin/funds', funds.adminRouter);
 app.use('/api/admin/donations', donations.adminRouter);
+app.use('/api/admin/donors', adminDonors);
+app.use('/api/admin/monthly', adminMonthly);
 app.use('/api/admin/redirects', redirects.adminRouter);
 
 app.use(notFound);

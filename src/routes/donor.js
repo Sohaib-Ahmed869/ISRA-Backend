@@ -1,8 +1,10 @@
 const { Router } = require('express');
+const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const Donor = require('../models/Donor');
+const Donation = require('../models/Donation');
 const { signDonorToken, requireDonor } = require('../middleware/auth');
-const { validate, z } = require('../middleware/validate');
+const { validate, validateIdParam, z } = require('../middleware/validate');
 const {
   donorRegisterLimiter,
   donorLoginLimiter,
@@ -14,11 +16,49 @@ const {
 const { verifyRecaptcha } = require('../services/recaptcha');
 const { issueCode, checkCode } = require('../services/donorCodes');
 const { sendDonorCode } = require('../services/mailer');
+const {
+  donorSummary,
+  pagedPaymentRows,
+  paymentRows,
+  financialYears,
+  monthlyGifts,
+  linkEarlierGifts,
+} = require('../services/giving');
+const {
+  pauseGift,
+  resumeGift,
+  cancelGift,
+  billingPortalUrl,
+} = require('../services/monthlyActions');
+const {
+  receiptPdf,
+  statementPdf,
+  receiptFilename,
+  statementFilename,
+  sendPdf,
+} = require('../services/receiptPdf');
 const { serialize } = require('../utils/serialize');
+const { parsePaging, paged } = require('../utils/paginate');
+const { parseFy } = require('../utils/financialYear');
 const { createError } = require('../utils/httpError');
-const { BCRYPT_ROUNDS, MIN_PASSWORD_LENGTH, DONOR_CODE_LENGTH } = require('../config/constants');
+const {
+  BCRYPT_ROUNDS,
+  MIN_PASSWORD_LENGTH,
+  DONOR_CODE_LENGTH,
+  DONOR_PAGE_SIZE,
+  DONOR_MONTHLY_PATH,
+  LOCAL_FRONTEND_URL,
+} = require('../config/constants');
 
 const router = Router();
+router.param('id', validateIdParam);
+router.param('donationId', validateIdParam);
+
+// Donor data is private: never cached by a browser or proxy.
+router.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 // ---------------------------------------------------------------------------------------------
 // Validation
@@ -165,7 +205,9 @@ router.post('/verify', donorVerifyLimiter, validate(verifySchema), async (req, r
   donor.emailVerifiedAt = donor.emailVerifiedAt || new Date();
   donor.lastLoginAt = new Date();
   await donor.save();
-  res.json(signedIn(donor));
+  // Every earlier gift made with this (now verified) email shows in the account.
+  await linkEarlierGifts(donor);
+  res.json(signedIn(await Donor.findById(donor._id)));
 });
 
 router.post('/resend-code', donorResendCodeLimiter, validate(emailOnlySchema), async (req, res) => {
@@ -221,6 +263,7 @@ router.post(
     // The code reached this inbox, which proves the donor owns the email.
     donor.emailVerifiedAt = donor.emailVerifiedAt || new Date();
     await donor.save();
+    await linkEarlierGifts(donor);
     res.json({ ok: true, message: 'Your password has been changed. You can now sign in.' });
   },
 );
@@ -261,6 +304,175 @@ router.post('/me/password', requireDonor, validate(changePasswordSchema), async 
   await donor.save();
   // Every other session is signed out; this one gets a fresh token.
   res.json(signedIn(donor));
+});
+
+// ---------------------------------------------------------------------------------------------
+// Signed in donor: giving. Every read is limited to { donorAccount: req.donor._id }, and a
+// record that is not the donor's own is a 404.
+// ---------------------------------------------------------------------------------------------
+
+const frontendUrl = () => (process.env.FRONTEND_URL || LOCAL_FRONTEND_URL).replace(/\/+$/, '');
+const mine = (req) => ({ donorAccount: req.donor._id });
+
+// One payment as the donor sees it.
+function publicPayment(row) {
+  const plain = serialize(row);
+  return {
+    donationId: plain.donationId,
+    invoice: plain.invoice || null,
+    renewal: plain.renewal,
+    paidAt: plain.paidAt,
+    amount: plain.amount,
+    currency: plain.currency,
+    frequency: plain.frequency,
+    receiptNumber: plain.receiptNumber,
+    status: plain.paymentStatus,
+    funds: (plain.items || []).map((item) => ({
+      fund: item.fund,
+      name: item.name,
+      amount: item.amount,
+    })),
+  };
+}
+
+function publicMonthly({ gift, totalPaid, payments, lastPaidAt }) {
+  return {
+    id: String(gift._id),
+    funds: gift.items.map((item) => ({
+      fund: String(item.fund),
+      name: item.name,
+      amount: item.amount,
+    })),
+    amount: gift.total,
+    currency: gift.currency,
+    status: gift.subscriptionStatus,
+    startedAt: gift.paidAt,
+    nextPaymentAt: gift.subscriptionStatus === 'cancelled' ? null : gift.nextPaymentAt,
+    lastPaidAt,
+    totalPaid,
+    payments,
+    cancelledAt: gift.cancelledAt,
+  };
+}
+
+async function ownGift(req) {
+  const gift = await Donation.findOne({ _id: req.params.id, ...mine(req) });
+  if (!gift) throw createError(404, 'Monthly gift not found');
+  return gift;
+}
+
+async function monthlyResponse(req, gift) {
+  const { items } = await monthlyGifts({ _id: gift._id, ...mine(req) });
+  return { gift: items[0] ? publicMonthly(items[0]) : null };
+}
+
+router.get('/summary', requireDonor, async (req, res) => {
+  const summary = await donorSummary(req.donor._id);
+  res.json({
+    summary: {
+      ...summary,
+      recent: summary.recent.map(publicPayment),
+    },
+  });
+});
+
+router.get('/donations', requireDonor, async (req, res) => {
+  const paging = parsePaging(req.query, DONOR_PAGE_SIZE);
+  const range = req.query.fy ? parseFy(req.query.fy) : null;
+  let extraMatch = null;
+  if (req.query.fund) {
+    if (!mongoose.isValidObjectId(req.query.fund)) throw createError(400, 'Unknown fund');
+    extraMatch = { 'items.fund': new mongoose.Types.ObjectId(String(req.query.fund)) };
+  }
+  const [{ items, total }, years, funds] = await Promise.all([
+    pagedPaymentRows(mine(req), range ? { from: range.start, to: range.end } : undefined, {
+      skip: paging.skip,
+      limit: paging.limit,
+      extraMatch,
+      includeRefunded: true,
+    }),
+    financialYears(mine(req)),
+    Donation.aggregate([
+      { $match: { ...mine(req), paidAt: { $ne: null } } },
+      { $unwind: '$items' },
+      { $group: { _id: '$items.fund', name: { $last: '$items.name' } } },
+      { $sort: { name: 1 } },
+    ]),
+  ]);
+  res.json({
+    ...paged(items.map(publicPayment), total, paging),
+    filters: {
+      financialYears: years.map((year) => year.fy),
+      funds: funds.map((fund) => ({ id: String(fund._id), name: fund.name })),
+    },
+  });
+});
+
+router.get('/monthly', requireDonor, async (req, res) => {
+  const { items } = await monthlyGifts(mine(req));
+  res.json({ items: items.map(publicMonthly) });
+});
+
+router.post('/monthly/:id/pause', requireDonor, async (req, res) => {
+  const gift = await pauseGift(await ownGift(req));
+  res.json(await monthlyResponse(req, gift));
+});
+
+router.post('/monthly/:id/resume', requireDonor, async (req, res) => {
+  const gift = await resumeGift(await ownGift(req));
+  res.json(await monthlyResponse(req, gift));
+});
+
+router.post('/monthly/:id/cancel', requireDonor, async (req, res) => {
+  const name = `${req.donor.firstName} ${req.donor.lastName}`.trim();
+  const gift = await cancelGift(await ownGift(req), { by: 'donor', userId: null, name });
+  res.json(await monthlyResponse(req, gift));
+});
+
+// Stripe's secure page to update the card, for the donor's Stripe customer. Optional body
+// { donationId } picks the customer of one monthly gift.
+router.post('/billing-portal', requireDonor, async (req, res) => {
+  let customerId = req.donor.stripeCustomerId;
+  const donationId = req.body && req.body.donationId;
+  if (donationId) {
+    if (!mongoose.isValidObjectId(donationId)) throw createError(404, 'Monthly gift not found');
+    const gift = await Donation.findOne({ _id: donationId, ...mine(req) });
+    if (!gift) throw createError(404, 'Monthly gift not found');
+    customerId = gift.stripeCustomerId || customerId;
+  }
+  if (!customerId) {
+    const latest = await Donation.findOne({
+      ...mine(req),
+      stripeCustomerId: { $nin: ['', null] },
+    }).sort({ paidAt: -1 });
+    customerId = latest ? latest.stripeCustomerId : '';
+  }
+  const url = await billingPortalUrl(customerId, `${frontendUrl()}${DONOR_MONTHLY_PATH}`);
+  res.json({ url });
+});
+
+// Receipt PDF for one payment. ?invoice= picks a monthly renewal.
+router.get('/receipts/:donationId', requireDonor, async (req, res) => {
+  const owned = await Donation.exists({ _id: req.params.donationId, ...mine(req) });
+  if (!owned) throw createError(404, 'Receipt not found');
+  const rows = await paymentRows({ _id: owned._id });
+  const invoice = req.query.invoice ? String(req.query.invoice) : null;
+  const payment = rows.find((row) => (invoice ? row.invoice === invoice : !row.renewal));
+  if (!payment) throw createError(404, 'Receipt not found');
+  sendPdf(res, receiptFilename(payment), await receiptPdf(payment));
+});
+
+// Statement PDF for one Australian financial year (1 July to 30 June), written 2025-26.
+router.get('/statements/:fy', requireDonor, async (req, res) => {
+  const { fy, start, end } = parseFy(req.params.fy);
+  const payments = await paymentRows(mine(req), { from: start, to: end }, { sort: { paidAt: 1 } });
+  const pdf = await statementPdf({
+    name: `${req.donor.firstName} ${req.donor.lastName}`.trim(),
+    email: req.donor.email,
+    fy,
+    payments,
+  });
+  sendPdf(res, statementFilename(fy), pdf);
 });
 
 module.exports = router;
