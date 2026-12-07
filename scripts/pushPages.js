@@ -141,5 +141,7 @@ async function main() {
 
 main().catch((error) => {
   console.error('push:pages failed:', error.message);
-  process.exit(1);
+  // Exit once the terminal reader has closed; exiting at once crashes Node on Windows.
+  reader?.close();
+  process.exitCode = 1;
 });
