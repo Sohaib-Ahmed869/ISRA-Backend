@@ -4,6 +4,8 @@
 //
 //   node scripts/pushPages.js                       every file in scripts/seed/pages
 //   node scripts/pushPages.js about-overview home   only these files (names without .json)
+//   node scripts/pushPages.js --live                 to the live backend: asks for its address,
+//                                                    the admin email and the password (hidden)
 //
 // Environment (read at run time only, never stored):
 //   API_URL            default http://localhost:4100 (the local dev:memory stack)
@@ -13,10 +15,30 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { withBlockIds } = require('./seedContent');
 
-const API_URL = (process.env.API_URL || 'http://localhost:4100').replace(/\/+$/, '');
-const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(API_URL);
-const EMAIL = process.env.PUSH_EMAIL || (isLocal ? 'admin@isra.local' : '');
-const PASSWORD = process.env.PUSH_PASSWORD || (isLocal ? 'isra-local-admin' : '');
+const readline = require('node:readline');
+
+const LIVE = process.argv.includes('--live');
+let API_URL = (process.env.API_URL || 'http://localhost:4100').replace(/\/+$/, '');
+const isLocalUrl = (url) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url);
+let EMAIL = process.env.PUSH_EMAIL || (isLocalUrl(API_URL) && !LIVE ? 'admin@isra.local' : '');
+let PASSWORD =
+  process.env.PUSH_PASSWORD || (isLocalUrl(API_URL) && !LIVE ? 'isra-local-admin' : '');
+
+/** Asks a question in the terminal; a hidden answer is not shown while it is typed. */
+let reader = null;
+function ask(question, hidden = false) {
+  reader ??= readline.createInterface({ input: process.stdin, output: process.stdout });
+  const rl = reader;
+  const write = rl._writeToOutput.bind(rl);
+  rl._writeToOutput = (text) => write(!hidden || text.includes(question) ? text : '');
+  return new Promise((resolve) =>
+    rl.question(question, (answer) => {
+      rl._writeToOutput = write;
+      if (hidden) rl.output.write('\n');
+      resolve(answer.trim());
+    }),
+  );
+}
 const PAGES_DIR = path.join(__dirname, 'seed', 'pages');
 
 let token = '';
@@ -75,8 +97,20 @@ async function pushPage(record) {
 }
 
 async function main() {
+  if (LIVE) {
+    if (isLocalUrl(API_URL))
+      API_URL = (
+        await ask('Live backend address (from Render, e.g. https://isra-backend.onrender.com): ')
+      ).replace(/\/+$/, '');
+    if (!EMAIL) EMAIL = await ask('Live admin email: ');
+    if (!PASSWORD) PASSWORD = await ask('Live admin password (hidden): ', true);
+    reader?.close();
+  }
   if (!EMAIL || !PASSWORD) throw new Error('Set PUSH_EMAIL and PUSH_PASSWORD for a non local API');
-  const wanted = process.argv.slice(2).map((name) => name.replace(/\.json$/, ''));
+  const wanted = process.argv
+    .slice(2)
+    .filter((arg) => arg !== '--live')
+    .map((name) => name.replace(/\.json$/, ''));
   const files = fs
     .readdirSync(PAGES_DIR)
     .filter((file) => file.endsWith('.json'))
