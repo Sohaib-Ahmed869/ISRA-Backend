@@ -1,6 +1,14 @@
 const mongoose = require('mongoose');
 
-const HIDDEN_KEYS = new Set(['__v', 'passwordHash']);
+// Never sent to anyone: password hashes and donor verify or reset codes.
+const HIDDEN_KEYS = new Set([
+  '__v',
+  'passwordHash',
+  'codeHash',
+  'codePurpose',
+  'codeExpiresAt',
+  'codeAttempts',
+]);
 
 function clean(value) {
   if (value === null || value === undefined) return value;
@@ -20,7 +28,8 @@ function clean(value) {
   return value;
 }
 
-// Every document leaves the API through here: `id` instead of `_id`, no `__v`, no `passwordHash`.
+// Every document leaves the API through here: `id` instead of `_id`, no `__v`, no password hash
+// and no code fields.
 function serialize(doc) {
   if (doc === null || doc === undefined) return doc;
   if (Array.isArray(doc)) return doc.map(serialize);

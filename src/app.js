@@ -7,6 +7,7 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const healthRouter = require('./routes/health');
 const webhooksRouter = require('./routes/webhooks');
 const authRouter = require('./routes/auth');
+const donorRouter = require('./routes/donor');
 const usersRouter = require('./routes/users');
 const pagesRouter = require('./routes/pages');
 const events = require('./routes/events');
@@ -46,6 +47,7 @@ app.use('/api/health', healthRouter);
 
 // Public and mixed routers
 app.use('/api/auth', authRouter);
+app.use('/api/donor', donorRouter);
 app.use('/api/pages', pagesRouter);
 app.use('/api/events', events.publicRouter);
 app.use('/api/event-categories', eventCategories.publicRouter);

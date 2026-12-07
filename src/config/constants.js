@@ -13,6 +13,15 @@ module.exports = {
   MIN_PASSWORD_LENGTH: 8,
   ROLES: ['admin', 'editor'],
 
+  // Donor accounts (a separate collection from staff users)
+  DONOR_JWT_EXPIRES_IN: '30d',
+  DONOR_TOKEN_TYPE: 'donor',
+  DONOR_CODE_LENGTH: 6,
+  DONOR_CODE_TTL_MS: 15 * 60 * 1000,
+  DONOR_CODE_MAX_ATTEMPTS: 5,
+  DONOR_CODE_PURPOSES: ['verify', 'reset'],
+  DEFAULT_COUNTRY: 'Australia',
+
   // Pagination
   PUBLIC_PAGE_SIZE: 12,
   ADMIN_PAGE_SIZE: 20,
@@ -77,6 +86,8 @@ module.exports = {
   CURRENCY: 'aud',
   DONATION_FREQUENCIES: ['one_off', 'monthly'],
   DONATION_STATUSES: ['pending', 'paid', 'failed', 'refunded', 'cancelled'],
+  // Monthly gifts only; empty for one off gifts. Set to active when the first payment succeeds.
+  SUBSCRIPTION_STATUSES: ['active', 'paused', 'past_due', 'cancelled'],
   DONATION_MIN_CENTS: 100,
   DONATION_MAX_CENTS: 100000000,
   RECEIPT_PREFIX: 'ISRA',
@@ -89,6 +100,13 @@ module.exports = {
     login: { windowMs: 15 * 60 * 1000, limit: 20 },
     formSubmit: { windowMs: 10 * 60 * 1000, limit: 20 },
     donationCheckout: { windowMs: 10 * 60 * 1000, limit: 20 },
+    // Donor accounts. Login counts failed attempts only, like the staff login.
+    donorRegister: { windowMs: 60 * 60 * 1000, limit: 10 },
+    donorLogin: { windowMs: 15 * 60 * 1000, limit: 20 },
+    donorVerify: { windowMs: 15 * 60 * 1000, limit: 20 },
+    donorResendCode: { windowMs: 15 * 60 * 1000, limit: 5 },
+    donorForgotPassword: { windowMs: 15 * 60 * 1000, limit: 5 },
+    donorResetPassword: { windowMs: 15 * 60 * 1000, limit: 20 },
   },
 
   // Integrations

@@ -5,6 +5,7 @@ const {
   SITE_NAME,
   DEFAULT_EMAIL_FROM_NAME,
   LOCAL_FRONTEND_URL,
+  DONOR_CODE_TTL_MS,
 } = require('../config/constants');
 
 function escapeHtml(value) {
@@ -153,7 +154,48 @@ async function sendDonationReceipt(donation, { renewal = null } = {}) {
   });
 }
 
+const DONOR_CODE_EMAILS = {
+  verify: {
+    subject: 'Your ISRA Academy verification code',
+    heading: 'Confirm your email',
+    intro: 'Enter this code to confirm your email and finish setting up your donor account.',
+  },
+  reset: {
+    subject: 'Your ISRA Academy password reset code',
+    heading: 'Reset your password',
+    intro: 'Enter this code to choose a new password for your donor account.',
+  },
+};
+
+// Only on a developer machine: not production, and the frontend is local (Render does not set
+// NODE_ENV by itself, so the frontend URL is the reliable signal).
+function isLocalMachine() {
+  const frontend = process.env.FRONTEND_URL || LOCAL_FRONTEND_URL;
+  return (
+    process.env.NODE_ENV !== 'production' &&
+    /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(`${frontend}/`)
+  );
+}
+
+// Verify or reset code for a donor account. When SMTP is not configured on a developer machine,
+// the code is printed to the server console so the flow can be tested locally.
+async function sendDonorCode(donor, code, purpose) {
+  const copy = DONOR_CODE_EMAILS[purpose];
+  if (!getTransport() && isLocalMachine()) {
+    console.log(`[dev] Donor ${purpose} code for ${donor.email}: ${code}`);
+  }
+  return sendMail({
+    to: donor.email,
+    subject: copy.subject,
+    heading: copy.heading,
+    intro: copy.intro,
+    contentHtml: `<p style="margin:0 0 20px;font-size:32px;font-weight:700;letter-spacing:.3em;color:#111">${escapeHtml(code)}</p>`,
+    footer: `This code expires in ${DONOR_CODE_TTL_MS / 60000} minutes. If you did not ask for it, you can ignore this email.`,
+  });
+}
+
 module.exports = {
+  sendDonorCode,
   renderTemplate,
   sendMail,
   sendFormNotification,

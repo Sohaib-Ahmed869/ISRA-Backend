@@ -7,16 +7,20 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 - **Auth**: admin endpoints need `Authorization: Bearer <jwt>`. Tokens last 7 days.
   - _editor+_ means role `editor` or `admin`. _admin_ means `admin` only.
   - Editors cannot manage users, settings, navigation or redirects.
+  - _donor_ endpoints need a donor token from `/api/donor/login` or `/api/donor/verify`
+    (30 days). A donor token gets `401` on every staff route, and a staff token gets `401` on
+    every donor route. Tokens never go in a URL.
 - **Errors**: always `{ "error": "message" }` with the right status code.
   `400` validation, `401` no or bad token, `403` wrong role, `404` not found, `409` conflict
   (duplicate, page has children), `429` rate limited, `503` a service is not configured.
-- **Documents**: every document has `id` (string). `_id`, `__v` and `passwordHash` never leave the API.
+- **Documents**: every document has `id` (string). `_id`, `__v`, `passwordHash` and the donor
+  code fields (`codeHash`, `codePurpose`, `codeExpiresAt`, `codeAttempts`) never leave the API.
   Dates are ISO strings. Every document has `createdAt` and `updatedAt`.
 - **Lists**: `{ items, total, page, pages }`. Query `?page=` (from 1) and `?limit=` (max 100).
   Default page size is 12 on public lists and 20 on admin lists. Exceptions are noted below.
 - **Single resources** are wrapped by name: `{ page }`, `{ event }`, `{ article }`, `{ course }`,
   `{ person }`, `{ media }`, `{ form }`, `{ fund }`, `{ donation }`, `{ redirect }`, `{ user }`,
-  `{ navigation }`, `{ settings }`, `{ category }`, `{ submission }`.
+  `{ navigation }`, `{ settings }`, `{ category }`, `{ submission }`, `{ donor }`.
 - **Create** returns `201`, everything else `200`. **Delete** returns `{ "ok": true }`.
 - **Update (`PUT`)** takes the same fields as create, all optional; only the fields sent change.
   An object field that is sent (for example `seo`) replaces the whole object.
@@ -28,7 +32,9 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
   `{ metaTitle, metaDescription, canonical, ogImage, noindex }` (strings, `noindex` boolean).
 - **Money** is integer cents. Currency is `aud`.
 - **Rate limits**: login (20 failed attempts per 15 minutes), form submit and donation checkout
-  (20 per 10 minutes each), per IP.
+  (20 per 10 minutes each), per IP. Donor accounts, each counted on its own: register (10 per
+  hour), login (20 failed per 15 minutes), verify and reset password (20 per 15 minutes), resend
+  code and forgot password (5 per 15 minutes).
 
 ## Health
 
@@ -53,6 +59,61 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 ### `GET /api/auth/me` (any logged in user)
 
 → `{ "user": { "id", "name", "email", "role" } }`
+
+## Donor accounts
+
+Donors are a separate collection from staff users and can never reach the CMS. A donor signs up,
+confirms the email with a 6 digit code, and signs in to the donor portal. Codes are stored hashed,
+expire after 15 minutes, allow 5 attempts, and only one code (purpose `verify` or `reset`) is live
+at a time; a new code replaces the old one.
+
+`donor` (what a donor sees about their own account):
+
+```json
+{
+  "id": "...",
+  "firstName": "Amina",
+  "lastName": "Rahman",
+  "email": "amina@x.org",
+  "phone": "",
+  "address": { "street": "", "suburb": "", "state": "", "postcode": "", "country": "Australia" },
+  "emailVerified": true,
+  "emailVerifiedAt": "...",
+  "createdAt": "..."
+}
+```
+
+| Method | Path                         | Auth   | Body                                                               | Response                 |
+| ------ | ---------------------------- | ------ | ------------------------------------------------------------------ | ------------------------ |
+| POST   | `/api/donor/register`        | public | `{ firstName, lastName, email, password, phone?, recaptchaToken }` | `201 { email, message }` |
+| POST   | `/api/donor/verify`          | public | `{ email, code }`                                                  | `{ token, donor }`       |
+| POST   | `/api/donor/resend-code`     | public | `{ email }`                                                        | `{ message }`            |
+| POST   | `/api/donor/login`           | public | `{ email, password }`                                              | `{ token, donor }`       |
+| POST   | `/api/donor/forgot-password` | public | `{ email, recaptchaToken }`                                        | `{ message }`            |
+| POST   | `/api/donor/reset-password`  | public | `{ email, code, password }`                                        | `{ ok: true, message }`  |
+| GET    | `/api/donor/me`              | donor  |                                                                    | `{ donor }`              |
+| PATCH  | `/api/donor/me`              | donor  | any of `firstName`, `lastName`, `phone`, `address.{...}`           | `{ donor }`              |
+| POST   | `/api/donor/me/password`     | donor  | `{ currentPassword, newPassword }`                                 | `{ token, donor }`       |
+
+- **register**: passwords need 8 or more characters. reCAPTCHA is checked when the secret is set.
+  Emails a `verify` code and returns no token. `409` when a verified account already has the
+  email. If an unverified account has it, the names, phone and password are replaced, earlier
+  sessions are signed out and a new code is sent.
+- **verify**: sets `emailVerifiedAt` and signs the donor in. `400 { "error": "That code is not right or has expired" }`
+  for a wrong, used, expired or exhausted code, or an unknown email.
+- **resend-code**: sends a new `verify` code only to an unverified account. Same `message`
+  whatever the email.
+- **login**: unverified donors can sign in (`emailVerified: false`); the portal asks them to
+  verify, and earlier gifts are not linked until they do. `401 { "error": "Invalid email or password" }`
+  for a wrong password or an unknown email alike.
+- **forgot-password**: emails a `reset` code if the account exists. Same `message`, and the same
+  speed, whether or not it does.
+- **reset-password**: sets the new password, signs out every session, and marks the email as
+  verified (the code proves the donor owns it). The donor then signs in. `400` as for verify.
+- **PATCH me**: only name, phone and address change; anything else sent (email, password, ...) is
+  ignored. Only the address fields sent change.
+- **me/password**: `400` when `currentPassword` is wrong (not `401`, so the donor stays signed
+  in). Every other session is signed out; the response carries a fresh token.
 
 ## Users (admin)
 
@@ -557,10 +618,29 @@ signature, `503` when Stripe is not configured. Events handled:
   "emailStatus": "sent",
   "livemode": false,
   "paidAt": "...",
-  "renewals": [{ "stripeInvoiceId": "in_...", "amount": 5000, "paidAt": "..." }],
+  "donorAccount": null,
+  "subscriptionStatus": null,
+  "nextPaymentAt": null,
+  "renewals": [
+    {
+      "stripeInvoiceId": "in_...",
+      "amount": 5000,
+      "paidAt": "...",
+      "receiptNumber": "",
+      "emailStatus": "pending"
+    }
+  ],
   "createdAt": "..."
 }
 ```
+
+Donor portal fields (filled in from the next build steps):
+
+- `donorAccount`: id of the donor account the gift belongs to, or `null` for a guest gift.
+- `subscriptionStatus`: monthly gifts only, `active` | `paused` | `past_due` | `cancelled`;
+  `null` for one off gifts.
+- `nextPaymentAt`: the Stripe subscription's current period end.
+- `renewals[].receiptNumber` and `renewals[].emailStatus`: each monthly payment's own receipt.
 
 ## Redirects
 
@@ -636,12 +716,12 @@ fails the admin request.
 
 ## Running without credentials
 
-| Missing                              | Behaviour                                                           |
-| ------------------------------------ | ------------------------------------------------------------------- |
-| AWS variables                        | `POST /api/media/presign` → `503 { error }`                         |
-| `SMTP_USER` / `SMTP_PASS`            | emails are logged and skipped, `emailStatus: "skipped"`             |
-| `STRIPE_SECRET_KEY`                  | checkout → `503 { error }`; session lookup shows stored state       |
-| `STRIPE_WEBHOOK_SECRET`              | webhook → `503 { error }`                                           |
-| `RECAPTCHA_SECRET_KEY`               | reCAPTCHA check is skipped                                          |
-| `REVALIDATE_SECRET` / `FRONTEND_URL` | revalidation is skipped; CORS falls back to `http://localhost:3000` |
-| `JWT_SECRET`                         | login and every authenticated request → `503 { error }`             |
+| Missing                              | Behaviour                                                                                                                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AWS variables                        | `POST /api/media/presign` → `503 { error }`                                                                                                                                                 |
+| `SMTP_USER` / `SMTP_PASS`            | emails are logged and skipped, `emailStatus: "skipped"`. On a developer machine (not production, `FRONTEND_URL` unset or localhost) donor verify and reset codes are printed to the console |
+| `STRIPE_SECRET_KEY`                  | checkout → `503 { error }`; session lookup shows stored state                                                                                                                               |
+| `STRIPE_WEBHOOK_SECRET`              | webhook → `503 { error }`                                                                                                                                                                   |
+| `RECAPTCHA_SECRET_KEY`               | reCAPTCHA check is skipped                                                                                                                                                                  |
+| `REVALIDATE_SECRET` / `FRONTEND_URL` | revalidation is skipped; CORS falls back to `http://localhost:3000`                                                                                                                         |
+| `JWT_SECRET`                         | login and every authenticated request → `503 { error }`                                                                                                                                     |
