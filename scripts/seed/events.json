@@ -3,7 +3,7 @@
     "title": "Women's Awareness in Reproductive Health ('Aafiya)",
     "slug": "womens-awareness-in-reproductive-health-aafiya",
     "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
-    "body": "<h2>About the evening</h2><p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p>",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
     "startAt": "2027-04-24T08:30:00.000Z",
     "endAt": "2027-04-24T10:30:00.000Z",
     "location": "melbourne",
@@ -16,13 +16,22 @@
     "featured": true,
     "audience": [
       "Women"
+    ],
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "gallery": [
+      "/media/f/402045a65383d639.webp"
     ]
   },
   {
     "title": "Why Does God Allow Suffering? — Public Talk",
     "slug": "why-does-god-allow-suffering-public-talk",
     "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
-    "body": "<h2>About the talk</h2><p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p>",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
     "startAt": "2027-03-11T08:00:00.000Z",
     "endAt": "2027-03-11T10:00:00.000Z",
     "location": "sydney",
@@ -35,6 +44,22 @@
     "featured": true,
     "audience": [
       "Everyone"
+    ],
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Doors open thirty minutes before the talk.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
     ]
   },
   {
@@ -52,6 +77,21 @@
     "status": "published",
     "audience": [
       "Students"
+    ],
+    "address": "Online. The joining link is emailed after you register.",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Explains the pathway into teaching and answers questions."
+    ],
+    "speakersIntro": "Hear from the teaching team, then ask your own questions.",
+    "whoFor": "Anyone thinking about the Bachelor of Islamic Studies or a career in teaching.",
+    "howToTakePart": "Register below and send your questions in advance if you like.",
+    "joiningIn": "Join from any device. The link is emailed the day before.",
+    "accessibility": "Live captions are on. The recording is shared with registered guests.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
     ]
   },
   {
@@ -69,6 +109,14 @@
     "status": "published",
     "audience": [
       "Everyone"
+    ],
+    "priceLabel": "From $25",
+    "whoFor": "Researchers, students, community leaders and anyone interested in Muslim life in Australia.",
+    "howToTakePart": "Register below for one day or both. Papers are listed in the program.",
+    "joiningIn": "Registration desk opens at 8:30 am each day.",
+    "accessibility": "Step-free entry and a quiet room. Tell us in the form if you need anything arranged.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
     ]
   },
   {
@@ -79,16 +127,382 @@
     "startAt": "2026-08-24T14:00:00.000Z",
     "endAt": "2026-09-14T13:55:00.000Z",
     "location": "online",
-    "venue": "Anywhere",
+    "venue": "",
     "category": "community",
     "image": "/media/f/eb698a35a6140e37.webp",
-    "priceLabel": "Free",
+    "priceLabel": "Free. Nothing to pay, and nothing asked of you afterwards.",
     "status": "published",
     "audience": [
       "Everyone"
     ],
     "speakers": [
+      "Dr Amina Yusuf",
+      "Dr Amina Yusuf",
       "Dr Amina Yusuf"
-    ]
+    ],
+    "address": "Anywhere. There is nothing to attend and nowhere to be.",
+    "whenNote": "Closes Monday 14 September 2026, 11:55pm AEST.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
+    ],
+    "speakerNotes": [
+      "Leads the gathering through the three salawat above, and a qasidah in praise of the Prophet ﷺ.",
+      "Leads the gathering through the three salawat above, and a qasidah in praise of the Prophet ﷺ.",
+      "Leads the gathering through the three salawat above, and a qasidah in praise of the Prophet ﷺ."
+    ],
+    "speakersIntro": "The campaign itself has no program, but the closing gathering on Sunday 14 September does. Three voices, one evening, before the final count is read out.",
+    "whoFor": "Everyone. No age limit, no prior knowledge, no Arabic needed.",
+    "howToTakePart": "Pledge a number below, recite in your own time, and update your count as you go.",
+    "joiningIn": "Nothing to join. Recite wherever you are, alone or with others.",
+    "accessibility": "Nothing to arrange. Transliteration and translation are on this page.",
+    "registrationHeading": "Pledges are open.",
+    "registrationText": "Pledge what you intend to recite. You can update your number any time before the campaign closes."
+  },
+  {
+    "title": "Why Does God Allow Suffering? — Public Talk",
+    "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
+    "category": "lectures-and-talks",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "Free",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Doors open thirty minutes before the talk.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "location": "melbourne",
+    "venue": "ISRA Centre Melbourne",
+    "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+    "slug": "why-does-god-allow-suffering-melbourne-2027",
+    "startAt": "2027-05-22T08:30:00.000Z",
+    "endAt": "2027-05-22T10:30:00.000Z",
+    "image": "/media/f/402045a65383d639.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "melbourne",
+    "venue": "ISRA Centre Melbourne",
+    "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+    "slug": "womens-awareness-aafiya-melbourne-june-2027",
+    "startAt": "2027-06-26T08:30:00.000Z",
+    "endAt": "2027-06-26T10:30:00.000Z",
+    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "melbourne",
+    "venue": "ISRA Centre Melbourne",
+    "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+    "slug": "womens-awareness-aafiya-melbourne-2026",
+    "startAt": "2026-04-24T07:30:00.000Z",
+    "endAt": "2026-04-24T09:30:00.000Z",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published"
+  },
+  {
+    "title": "Why Does God Allow Suffering? — Public Talk",
+    "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
+    "category": "lectures-and-talks",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "Free",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Doors open thirty minutes before the talk.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "location": "melbourne",
+    "venue": "ISRA Centre Melbourne",
+    "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+    "slug": "why-does-god-allow-suffering-melbourne-2026",
+    "startAt": "2026-04-24T08:30:00.000Z",
+    "endAt": "2026-04-24T10:30:00.000Z",
+    "image": "/media/f/402045a65383d639.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "melbourne",
+    "venue": "ISRA Centre Melbourne",
+    "address": "250 Somerton Hwy, Craigieburn VIC 3064",
+    "slug": "womens-awareness-aafiya-melbourne-august-2027",
+    "startAt": "2027-08-14T08:30:00.000Z",
+    "endAt": "2027-08-14T10:30:00.000Z",
+    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "slug": "womens-awareness-aafiya-sydney-2027",
+    "startAt": "2027-01-23T07:30:00.000Z",
+    "endAt": "2027-01-23T09:30:00.000Z",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "slug": "womens-awareness-aafiya-sydney-2026",
+    "startAt": "2026-04-24T09:30:00.000Z",
+    "endAt": "2026-04-24T11:30:00.000Z",
+    "image": "/media/f/402045a65383d639.webp",
+    "status": "published"
+  },
+  {
+    "title": "Why Does God Allow Suffering? — Public Talk",
+    "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
+    "category": "lectures-and-talks",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "Free",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Doors open thirty minutes before the talk.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "slug": "why-does-god-allow-suffering-sydney-2027",
+    "startAt": "2027-09-11T07:30:00.000Z",
+    "endAt": "2027-09-11T09:30:00.000Z",
+    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Arrive ten minutes early. Light refreshments are served.",
+    "accessibility": "Step-free entry. Tell us in the form if you need anything arranged.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "slug": "womens-awareness-aafiya-sydney-july-2027",
+    "startAt": "2027-07-17T07:30:00.000Z",
+    "endAt": "2027-07-17T09:30:00.000Z",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Join from any device. The link is emailed the day before.",
+    "accessibility": "Live captions are on. The recording is shared with registered guests.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "online",
+    "venue": "Online",
+    "address": "Online. The joining link is emailed after you register.",
+    "slug": "womens-awareness-aafiya-online-2027",
+    "startAt": "2027-03-27T07:30:00.000Z",
+    "endAt": "2027-03-27T09:30:00.000Z",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published"
+  },
+  {
+    "title": "Why Does God Allow Suffering? — Public Talk",
+    "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
+    "category": "lectures-and-talks",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "Free",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Join from any device. The link is emailed the day before.",
+    "accessibility": "Live captions are on. The recording is shared with registered guests.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "location": "online",
+    "venue": "Online",
+    "address": "Online. The joining link is emailed after you register.",
+    "slug": "why-does-god-allow-suffering-online-2027",
+    "startAt": "2027-05-08T08:30:00.000Z",
+    "endAt": "2027-05-08T10:30:00.000Z",
+    "image": "/media/f/402045a65383d639.webp",
+    "status": "published"
+  },
+  {
+    "title": "Women's Awareness in Reproductive Health ('Aafiya)",
+    "summary": "An evening for women on reproductive health, with time for questions in a private, respectful setting.",
+    "body": "<p>An evening for women on reproductive health, with time for questions in a private, respectful setting.</p><p>A health professional and an ISRA teacher speak together, so the medical and the faith questions are answered side by side.</p>",
+    "category": "community",
+    "audience": [
+      "Women"
+    ],
+    "priceLabel": "Free",
+    "whoFor": "Women of any age. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Join from any device. The link is emailed the day before.",
+    "accessibility": "Live captions are on. The recording is shared with registered guests.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
+    "location": "online",
+    "venue": "Online",
+    "address": "Online. The joining link is emailed after you register.",
+    "slug": "womens-awareness-aafiya-online-august-2027",
+    "startAt": "2027-08-28T08:30:00.000Z",
+    "endAt": "2027-08-28T10:30:00.000Z",
+    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "status": "published"
+  },
+  {
+    "title": "Why Does God Allow Suffering? — Public Talk",
+    "summary": "A public talk on one of the oldest questions of faith, followed by an open discussion.",
+    "body": "<p>A public talk on one of the oldest questions of faith, followed by an open discussion.</p><p>The talk draws on the Qur'an, the classical scholars and lived experience, and leaves time for questions from the floor.</p>",
+    "category": "lectures-and-talks",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "Free",
+    "speakers": [
+      "Dr Amina Yusuf"
+    ],
+    "speakerNotes": [
+      "Gives the talk and leads the discussion that follows."
+    ],
+    "speakersIntro": "One talk, then an open discussion with the floor.",
+    "whoFor": "Everyone. No prior knowledge needed.",
+    "howToTakePart": "Register below. Questions can be sent in advance or asked on the night.",
+    "joiningIn": "Join from any device. The link is emailed the day before.",
+    "accessibility": "Live captions are on. The recording is shared with registered guests.",
+    "registrationHeading": "Registration is open.",
+    "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
+    "location": "online",
+    "venue": "Online",
+    "address": "Online. The joining link is emailed after you register.",
+    "slug": "why-does-god-allow-suffering-online-2026",
+    "startAt": "2026-04-24T06:30:00.000Z",
+    "endAt": "2026-04-24T08:30:00.000Z",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published"
   }
 ]

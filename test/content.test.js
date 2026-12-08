@@ -190,6 +190,40 @@ test('events: audience and speakers are saved, listed and searchable', async () 
   await ctx.asEditor.delete(`/api/admin/events/${created.body.event.id}`).expect(200);
 });
 
+test('events: the event page fields are saved and shown on the event', async () => {
+  const fields = {
+    speakersIntro: 'Three voices, one evening.',
+    whoFor: 'Everyone. No prior knowledge needed.',
+    howToTakePart: 'Register below.',
+    joiningIn: 'Doors open at 6 pm.',
+    accessibility: 'Step-free entry.',
+    registrationHeading: 'Registration is open.',
+    registrationText: 'Leave your details and we will confirm your place.',
+    whenNote: 'Closes Monday 14 September, 11:55pm.',
+  };
+  const created = await ctx.asEditor
+    .post('/api/admin/events')
+    .send({
+      title: 'Page Fields Talk',
+      startAt: '2031-06-01T08:00:00Z',
+      status: 'published',
+      ...fields,
+    })
+    .expect(201);
+  const detail = await ctx.request.get(`/api/events/${created.body.event.slug}`).expect(200);
+  for (const [key, value] of Object.entries(fields)) assert.equal(detail.body.event[key], value);
+  const noted = await ctx.asEditor
+    .put(`/api/admin/events/${created.body.event.id}`)
+    .send({ speakers: ['Dr Amina Karim'], speakerNotes: ['Opens the evening.'] })
+    .expect(200);
+  assert.deepEqual(noted.body.event.speakerNotes, ['Opens the evening.']);
+  await ctx.asEditor
+    .post('/api/admin/events')
+    .send({ title: 'Too Long', startAt: '2031-06-01T08:00:00Z', whoFor: 'x'.repeat(601) })
+    .expect(400);
+  await ctx.asEditor.delete(`/api/admin/events/${created.body.event.id}`).expect(200);
+});
+
 test('deleting a category clears it from its events', async () => {
   await ctx.asEditor.delete(`/api/admin/event-categories/${youth.id}`).expect(200);
   const detail = await ctx.request.get('/api/events/melbourne-youth-camp').expect(200);

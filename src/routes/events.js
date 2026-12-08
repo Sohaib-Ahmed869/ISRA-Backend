@@ -19,6 +19,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const emptyToNull = (value) => (value === '' ? null : value);
 const dateField = z.preprocess(emptyToNull, z.coerce.date().nullable());
+// A short paragraph on the event page (a "Plan your visit" card, the line above the speakers).
+const pageText = z.string().trim().max(600);
 
 const createSchema = z.object({
   title: z.string().trim().min(1, 'Title is required'),
@@ -36,6 +38,15 @@ const createSchema = z.object({
   gallery: z.array(z.string().trim()).optional(),
   audience: z.array(z.string().trim().min(1).max(60)).max(12).optional(),
   speakers: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+  speakersIntro: pageText.optional(),
+  speakerNotes: z.array(z.string().trim().max(300)).max(20).optional(),
+  whenNote: z.string().trim().max(200).optional(),
+  whoFor: pageText.optional(),
+  howToTakePart: pageText.optional(),
+  joiningIn: pageText.optional(),
+  accessibility: pageText.optional(),
+  registrationHeading: z.string().trim().max(120).optional(),
+  registrationText: pageText.optional(),
   priceLabel: optionalText,
   registrationUrl: optionalText,
   featured: z.boolean().optional(),

@@ -345,6 +345,15 @@ Event fields:
   "gallery": [],
   "audience": [],
   "speakers": [],
+  "speakersIntro": "",
+  "speakerNotes": [],
+  "whenNote": "",
+  "whoFor": "",
+  "howToTakePart": "",
+  "joiningIn": "",
+  "accessibility": "",
+  "registrationHeading": "",
+  "registrationText": "",
   "priceLabel": "",
   "registrationUrl": "",
   "featured": false,
@@ -357,6 +366,14 @@ Event fields:
 `category` is populated in responses and is an id (or `null`) in request bodies.
 `audience` and `speakers` are short labels (up to 12 of 60 characters, and 20 of 80); the
 site's event list filters offer the labels that published events use.
+The event page fields are plain text (up to 600 characters; `registrationHeading` up to 120):
+`speakersIntro` is the line above the speakers; `whoFor`, `howToTakePart`, `joiningIn` and
+`accessibility` fill the "Plan your visit" cards of the same names; `registrationHeading` and
+`registrationText` head the registration form. An empty field leaves its part off the page.
+The speaker cards show the People records whose names match `speakers`; `speakerNotes` (up to
+20 of 300 characters, in the order of `speakers`) is what each one does at this event and
+replaces their short bio on the card. `whenNote` (up to 200) replaces the dates on the When
+card.
 
 ### Public
 
