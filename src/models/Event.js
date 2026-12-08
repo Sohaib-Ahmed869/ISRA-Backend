@@ -15,6 +15,10 @@ const eventSchema = new Schema(
     venue: { type: String, trim: true, default: '' },
     address: { type: String, trim: true, default: '' },
     category: { type: Schema.Types.ObjectId, ref: 'EventCategory', default: null },
+    // Who the event is for and who speaks, as short labels ("Women", "Youth"; "Dr Amina Karim").
+    // The site's event list filters offer the labels that published events use.
+    audience: { type: [String], default: [] },
+    speakers: { type: [String], default: [] },
     image: { type: String, trim: true, default: '' },
     gallery: { type: [String], default: [] },
     priceLabel: { type: String, trim: true, default: '' },

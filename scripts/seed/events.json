@@ -13,7 +13,10 @@
     "image": "/media/f/e68f618f338d7c12.webp",
     "priceLabel": "Free",
     "status": "published",
-    "featured": true
+    "featured": true,
+    "audience": [
+      "Women"
+    ]
   },
   {
     "title": "Why Does God Allow Suffering? — Public Talk",
@@ -29,7 +32,10 @@
     "image": "/media/f/7cda8fc8ec2fff6a.webp",
     "priceLabel": "Free",
     "status": "published",
-    "featured": true
+    "featured": true,
+    "audience": [
+      "Everyone"
+    ]
   },
   {
     "title": "Teaching Pathway Info Session",
@@ -43,7 +49,10 @@
     "category": "courses-and-workshops",
     "image": "/media/f/402045a65383d639.webp",
     "priceLabel": "Free",
-    "status": "published"
+    "status": "published",
+    "audience": [
+      "Students"
+    ]
   },
   {
     "title": "Faith, Belonging and Public Life: Muslim Communities in Contemporary Australia",
@@ -57,7 +66,10 @@
     "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
     "category": "conferences",
     "image": "/media/f/7cda8fc8ec2fff6a.webp",
-    "status": "published"
+    "status": "published",
+    "audience": [
+      "Everyone"
+    ]
   },
   {
     "title": "Salawat Campaign 2026",
@@ -71,6 +83,12 @@
     "category": "community",
     "image": "/media/f/eb698a35a6140e37.webp",
     "priceLabel": "Free",
-    "status": "published"
+    "status": "published",
+    "audience": [
+      "Everyone"
+    ],
+    "speakers": [
+      "Dr Amina Yusuf"
+    ]
   }
 ]

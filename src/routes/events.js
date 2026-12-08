@@ -34,6 +34,8 @@ const createSchema = z.object({
   category: z.preprocess(emptyToNull, objectId.nullable()).optional(),
   image: optionalText,
   gallery: z.array(z.string().trim()).optional(),
+  audience: z.array(z.string().trim().min(1).max(60)).max(12).optional(),
+  speakers: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   priceLabel: optionalText,
   registrationUrl: optionalText,
   featured: z.boolean().optional(),
@@ -89,7 +91,7 @@ async function buildFilter(query, { publicOnly }) {
     // Unknown category: match nothing rather than everything.
     and.push({ category: category || new mongoose.Types.ObjectId() });
   }
-  const search = searchFilter(query.search, ['title', 'summary', 'venue']);
+  const search = searchFilter(query.search, ['title', 'summary', 'venue', 'speakers']);
   if (search) and.push(search);
   return and.length ? { $and: and } : {};
 }

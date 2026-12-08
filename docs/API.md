@@ -343,6 +343,8 @@ Event fields:
   "category": { "id": "...", "name": "Community", "slug": "community" },
   "image": "",
   "gallery": [],
+  "audience": [],
+  "speakers": [],
   "priceLabel": "",
   "registrationUrl": "",
   "featured": false,
@@ -353,6 +355,8 @@ Event fields:
 
 `location`: `sydney` | `melbourne` | `online`. `status`: `draft` (default) | `published`.
 `category` is populated in responses and is an id (or `null`) in request bodies.
+`audience` and `speakers` are short labels (up to 12 of 60 characters, and 20 of 80); the
+site's event list filters offer the labels that published events use.
 
 ### Public
 
@@ -364,6 +368,7 @@ Event fields:
   - `category`: category slug or id.
   - `month=2026-12`: events that overlap that month (UTC).
   - `featured=true`.
+  - `search`: matches title, summary, venue and speakers.
 - `GET /api/events/:slug` → `{ event }` (with `body`). `404` if missing or not published.
 - `GET /api/event-categories` → `{ items: [{ id, name, slug, order }] }` ordered by `order`.
 

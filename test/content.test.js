@@ -168,6 +168,28 @@ test('events: detail by slug, admin list, update and delete', async () => {
   await ctx.asEditor.get(`/api/admin/events/${draft.id}`).expect(404);
 });
 
+test('events: audience and speakers are saved, listed and searchable', async () => {
+  const created = await ctx.asEditor
+    .post('/api/admin/events')
+    .send({
+      title: 'Audience Talk',
+      startAt: '2031-05-01T08:00:00Z',
+      status: 'published',
+      audience: ['Women', ' Youth '],
+      speakers: ['Dr Amina Karim'],
+    })
+    .expect(201);
+  assert.deepEqual(created.body.event.audience, ['Women', 'Youth']);
+  assert.deepEqual(created.body.event.speakers, ['Dr Amina Karim']);
+  const found = await ctx.request.get('/api/events?search=Amina').expect(200);
+  assert.deepEqual(titles(found), ['Audience Talk']);
+  await ctx.asEditor
+    .post('/api/admin/events')
+    .send({ title: 'Bad', startAt: '2031-05-01T08:00:00Z', audience: [''] })
+    .expect(400);
+  await ctx.asEditor.delete(`/api/admin/events/${created.body.event.id}`).expect(200);
+});
+
 test('deleting a category clears it from its events', async () => {
   await ctx.asEditor.delete(`/api/admin/event-categories/${youth.id}`).expect(200);
   const detail = await ctx.request.get('/api/events/melbourne-youth-camp').expect(200);
