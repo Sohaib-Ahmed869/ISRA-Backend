@@ -14,6 +14,7 @@ const createSchema = z.object({
   photo: optionalText,
   shortBio: optionalText,
   bio: z.string().optional(),
+  teaches: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   order: z.number().int().optional(),
 });
 
@@ -22,7 +23,7 @@ const SORT = { order: 1, name: 1 };
 function buildFilter(query) {
   const filter = {};
   if (PERSON_GROUPS.includes(query.group)) filter.group = query.group;
-  const search = searchFilter(query.search, ['name', 'role']);
+  const search = searchFilter(query.search, ['name', 'role', 'teaches']);
   if (search) Object.assign(filter, search);
   return filter;
 }

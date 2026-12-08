@@ -9,6 +9,8 @@ const personSchema = new Schema(
     photo: { type: String, trim: true, default: '' },
     shortBio: { type: String, trim: true, default: '' },
     bio: { type: String, default: '' },
+    // What a researcher teaches: short labels the site's researcher list filters by.
+    teaches: { type: [String], default: [] },
     order: { type: Number, default: 0 },
   },
   { timestamps: true },

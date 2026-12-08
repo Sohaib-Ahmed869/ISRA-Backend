@@ -393,6 +393,24 @@ test('people: CRUD and group filter in order', async () => {
   assert.equal(after.body.total, 2);
 });
 
+test('people: what a researcher teaches is saved, trimmed and searchable', async () => {
+  const created = await ctx.asEditor
+    .post('/api/admin/people')
+    .send({ name: 'Dr Teach', group: 'research', role: 'Islamic law', teaches: [' Fiqh ', 'Usul'] })
+    .expect(201);
+  assert.deepEqual(created.body.person.teaches, ['Fiqh', 'Usul']);
+  const found = await ctx.request.get('/api/people?group=research&search=usul').expect(200);
+  assert.deepEqual(
+    found.body.items.map((item) => item.name),
+    ['Dr Teach'],
+  );
+  await ctx.asEditor
+    .post('/api/admin/people')
+    .send({ name: 'Bad', teaches: [''] })
+    .expect(400);
+  await ctx.asEditor.delete(`/api/admin/people/${created.body.person.id}`).expect(200);
+});
+
 // ---------------------------------------------------------------------------------------------
 // Search and sitemap across record types
 // ---------------------------------------------------------------------------------------------

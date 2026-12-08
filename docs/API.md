@@ -441,8 +441,10 @@ send `null` to keep a draft.
 
 ## People
 
-`{ id, name, role, group, photo, shortBio, bio, order }`. `group`: `research` | `board` |
-`staff` (default).
+`{ id, name, role, group, photo, shortBio, bio, teaches, order }`. `group`: `research` |
+`board` | `staff` (default). `teaches`: what a researcher teaches, short labels (up to 20 of
+80 characters); the site's researcher list filters by them ("Teaches on") and by `role`
+("Research area"). `search` matches `name`, `role` and `teaches`.
 
 - `GET /api/people?group=&search=` (public) → `{ items, total, page, pages }` ordered by `order`
   then name. **Default page size is 100.**
