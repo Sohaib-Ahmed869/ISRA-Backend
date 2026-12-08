@@ -10,6 +10,7 @@ const { PERSON_GROUPS, MAX_PAGE_SIZE } = require('../config/constants');
 const createSchema = z.object({
   name: z.string().trim().min(1, 'Name is required'),
   role: optionalText,
+  position: optionalText,
   group: z.enum(PERSON_GROUPS).optional(),
   photo: optionalText,
   shortBio: optionalText,
