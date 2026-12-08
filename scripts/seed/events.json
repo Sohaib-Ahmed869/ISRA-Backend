@@ -78,7 +78,7 @@
     "audience": [
       "Students"
     ],
-    "address": "Online. The joining link is emailed after you register.",
+    "address": "",
     "speakers": [
       "Dr Amina Yusuf"
     ],
@@ -129,7 +129,7 @@
     "location": "online",
     "venue": "",
     "category": "community",
-    "image": "/media/f/eb698a35a6140e37.webp",
+    "image": "/media/f/8f8b403374608ad7.webp",
     "priceLabel": "Free. Nothing to pay, and nothing asked of you afterwards.",
     "status": "published",
     "audience": [
@@ -412,7 +412,7 @@
     "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
     "location": "online",
     "venue": "Online",
-    "address": "Online. The joining link is emailed after you register.",
+    "address": "",
     "slug": "womens-awareness-aafiya-online-2027",
     "startAt": "2027-03-27T07:30:00.000Z",
     "endAt": "2027-03-27T09:30:00.000Z",
@@ -443,7 +443,7 @@
     "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
     "location": "online",
     "venue": "Online",
-    "address": "Online. The joining link is emailed after you register.",
+    "address": "",
     "slug": "why-does-god-allow-suffering-online-2027",
     "startAt": "2027-05-08T08:30:00.000Z",
     "endAt": "2027-05-08T10:30:00.000Z",
@@ -467,7 +467,7 @@
     "registrationText": "Places are limited. Leave your details and we will confirm your place by email.",
     "location": "online",
     "venue": "Online",
-    "address": "Online. The joining link is emailed after you register.",
+    "address": "",
     "slug": "womens-awareness-aafiya-online-august-2027",
     "startAt": "2027-08-28T08:30:00.000Z",
     "endAt": "2027-08-28T10:30:00.000Z",
@@ -498,7 +498,7 @@
     "registrationText": "Entry is free, but places are limited. Leave your details and we will confirm your place by email.",
     "location": "online",
     "venue": "Online",
-    "address": "Online. The joining link is emailed after you register.",
+    "address": "",
     "slug": "why-does-god-allow-suffering-online-2026",
     "startAt": "2026-04-24T06:30:00.000Z",
     "endAt": "2026-04-24T08:30:00.000Z",

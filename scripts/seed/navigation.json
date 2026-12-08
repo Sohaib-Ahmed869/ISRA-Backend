@@ -1359,6 +1359,17 @@
                 "url": ""
               },
               "children": []
+            },
+            {
+              "label": "Signs and Seasons",
+              "url": "/whats-on/major-event-landing",
+              "description": "",
+              "image": "",
+              "cta": {
+                "label": "",
+                "url": ""
+              },
+              "children": []
             }
           ]
         },
@@ -1419,7 +1430,7 @@
           "children": [
             {
               "label": "Women's Awareness in Reproductive Health ('Aafiya)",
-              "url": "/whats-on/event-detail",
+              "url": "/events/womens-awareness-in-reproductive-health-aafiya",
               "description": "",
               "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
@@ -1430,7 +1441,7 @@
             },
             {
               "label": "Women's Awareness in Reproductive Health ('Aafiya)",
-              "url": "/whats-on/event-detail",
+              "url": "/events/womens-awareness-aafiya-sydney-2027",
               "description": "",
               "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
@@ -1441,7 +1452,7 @@
             },
             {
               "label": "Women's Awareness in Reproductive Health ('Aafiya)",
-              "url": "/whats-on/event-detail",
+              "url": "/events/womens-awareness-aafiya-online-2027",
               "description": "",
               "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
@@ -1452,7 +1463,7 @@
             },
             {
               "label": "Women's Awareness in Reproductive Health ('Aafiya)",
-              "url": "/whats-on/event-detail",
+              "url": "/events/womens-awareness-aafiya-melbourne-june-2027",
               "description": "",
               "image": "/media/f/e68f618f338d7c12.webp",
               "cta": {
