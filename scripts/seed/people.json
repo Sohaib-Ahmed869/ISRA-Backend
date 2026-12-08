@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Dr Amina Yusuf",
+    "group": "research",
+    "role": "Islamic thought",
+    "photo": "/media/f/researcher-sample.webp",
+    "shortBio": "Discrimination reporting, workplace experience and civic participation.",
+    "bio": "<p>Sample researcher profile drawn in the design. Replace it with ISRA's researchers in the CMS (People, group Researchers and academic team).</p>",
+    "teaches": ["Islamic Studies"],
+    "order": 1
+  }
+]
