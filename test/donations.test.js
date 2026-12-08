@@ -227,7 +227,9 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
 
   const paid = await ctx.request.get(`/api/donations/session/${sessionId}`).expect(200);
   assert.deepEqual(Object.keys(paid.body.donation).sort(), [
+    'account',
     'currency',
+    'email',
     'frequency',
     'items',
     'receiptNumber',
@@ -235,6 +237,9 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
     'total',
   ]);
   assert.equal(paid.body.donation.status, 'paid');
+  // A guest with no account for this email: the thank you page offers to create one.
+  assert.equal(paid.body.donation.account, 'none');
+  assert.equal(paid.body.donation.email, 'fatima@test.local');
   assert.equal(paid.body.donation.total, 7550);
   assert.equal(paid.body.donation.currency, 'aud');
   assert.equal(paid.body.donation.frequency, 'one_off');
@@ -254,6 +259,38 @@ test('one off gift: checkout, webhook marks it paid, receipt is sent once', asyn
   assert.deepEqual(stripe.sent[0].to, ['fatima@test.local']);
   assert.match(stripe.sent[0].subject, new RegExp(stored.receiptNumber));
   assert.match(stripe.sent[0].html, /75\.50 AUD/);
+});
+
+test('a gift keeps the country and the in memory name, and the receipt and CSV show them', async (t) => {
+  const stripe = stubStripe(t);
+  const res = await checkout({
+    donor: { ...donor, country: 'Australia' },
+    inMemoryOf: 'Aminah Rahman',
+    items: [{ fund: general.id, amount: 5000 }],
+    frequency: 'one_off',
+  }).expect(200);
+  const sessionId = sessionIdFrom(res.body.url);
+  const pending = await Donation.findOne({ stripeSessionId: sessionId });
+  assert.equal(pending.donor.country, 'Australia');
+  assert.equal(pending.inMemoryOf, 'Aminah Rahman');
+
+  await stripe.webhook('checkout.session.completed', stripe.pay(sessionId)).expect(200);
+  assert.match(stripe.sent.at(-1).html, /In memory of/);
+  assert.match(stripe.sent.at(-1).html, /Aminah Rahman/);
+
+  const csv = await ctx.asEditor.get('/api/admin/donations/export').expect(200);
+  assert.match(csv.text, /Country,In memory of/);
+  assert.match(csv.text, /Australia,Aminah Rahman/);
+
+  // Both are optional, and an over long name is refused.
+  await checkout({
+    donor,
+    inMemoryOf: 'x'.repeat(121),
+    items: [{ fund: general.id, amount: 5000 }],
+    frequency: 'one_off',
+  }).expect(400);
+  // The counts in the later tests do not include this gift.
+  await Donation.deleteOne({ stripeSessionId: sessionId });
 });
 
 test('one off gift: the thank you page records the payment when the webhook is late', async (t) => {
@@ -331,7 +368,10 @@ test('monthly gift: subscription checkout, renewals and cancellation', async (t)
 
   await stripe.webhook('customer.subscription.deleted', { id: session.subscription }).expect(200);
   donation = await Donation.findOne({ stripeSessionId: sessionId });
-  assert.equal(donation.status, 'cancelled');
+  // The monthly gift ends; the payments it made stay paid and keep counting.
+  assert.equal(donation.status, 'paid');
+  assert.equal(donation.subscriptionStatus, 'cancelled');
+  assert.equal(donation.cancelledBy.by, 'stripe');
 });
 
 test('an unpaid or expired session is never recorded as paid; refunds are tracked', async (t) => {
@@ -412,10 +452,11 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   assert.equal(typeof list.body.items[0].id, 'string');
 
   const paid = await ctx.asEditor.get('/api/admin/donations?status=paid').expect(200);
-  assert.equal(paid.body.total, 1);
+  assert.equal(paid.body.total, 2);
   const monthly = await ctx.asEditor.get('/api/admin/donations?frequency=monthly').expect(200);
   assert.equal(monthly.body.total, 1);
-  assert.equal(monthly.body.items[0].status, 'cancelled');
+  assert.equal(monthly.body.items[0].status, 'paid');
+  assert.equal(monthly.body.items[0].subscriptionStatus, 'cancelled');
   const search = await ctx.asEditor.get('/api/admin/donations?search=omar').expect(200);
   assert.equal(search.body.total, 1);
 
@@ -436,12 +477,12 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   const lines = csv.text.trim().split('\r\n');
   assert.equal(
     lines[0],
-    'Date,Receipt,Name,Email,Phone,Funds,Total,Currency,Frequency,Status,Renewals,Receipt email,Mode,Stripe session',
+    'Date,Receipt,Name,Email,Phone,Country,In memory of,Funds,Total,Currency,Frequency,Status,Renewals,Receipt email,Mode,Stripe session',
   );
   assert.equal(lines.length, 2);
   assert.match(
     lines[1],
-    /,Fatima Noor,fatima@test\.local,0400 000 000,General Fund 50\.00; Zakat 25\.50,75\.50,AUD,one_off,refunded,0,sent,test,cs_test_1$/,
+    /,Fatima Noor,fatima@test\.local,0400 000 000,,,General Fund 50\.00; Zakat 25\.50,75\.50,AUD,one_off,refunded,0,sent,test,cs_test_1$/,
   );
 
   // A live key switches the badge off.

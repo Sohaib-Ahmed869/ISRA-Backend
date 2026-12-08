@@ -15,6 +15,25 @@ const eventSchema = new Schema(
     venue: { type: String, trim: true, default: '' },
     address: { type: String, trim: true, default: '' },
     category: { type: Schema.Types.ObjectId, ref: 'EventCategory', default: null },
+    // Who the event is for and who speaks, as short labels ("Women", "Youth"; "Dr Amina Karim").
+    // The site's event list filters offer the labels that published events use.
+    audience: { type: [String], default: [] },
+    speakers: { type: [String], default: [] },
+    // The event page as designed: a line above the speakers, the "Plan your visit" cards that
+    // are not worked out from the dates and place, and the heading and words of the
+    // registration form. An empty one leaves its part out of the page.
+    speakersIntro: { type: String, trim: true, default: '' },
+    // What each speaker does at this event, in the order of speakers (shown on their card in
+    // place of the short bio from People).
+    speakerNotes: { type: [String], default: [] },
+    // The When card in words ("Closes Monday 14 September, 11:55pm"), in place of the dates.
+    whenNote: { type: String, trim: true, default: '' },
+    whoFor: { type: String, trim: true, default: '' },
+    howToTakePart: { type: String, trim: true, default: '' },
+    joiningIn: { type: String, trim: true, default: '' },
+    accessibility: { type: String, trim: true, default: '' },
+    registrationHeading: { type: String, trim: true, default: '' },
+    registrationText: { type: String, trim: true, default: '' },
     image: { type: String, trim: true, default: '' },
     gallery: { type: [String], default: [] },
     priceLabel: { type: String, trim: true, default: '' },

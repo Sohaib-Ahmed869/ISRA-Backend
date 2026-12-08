@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Dr Amina Yusuf",
+    "group": "research",
+    "role": "Islamic thought",
+    "photo": "/media/f/researcher-sample.webp",
+    "shortBio": "Discrimination reporting, workplace experience and civic participation.",
+    "bio": "<p>Amina researches discrimination, workplace experience and civic participation among Australian Muslims. She led the 2026 workplace discrimination survey and teaches on the Bachelor of Islamic Studies.</p>",
+    "teaches": ["Islamic Studies"],
+    "order": 1,
+    "position": "Senior Research Fellow, Islamophobia and social cohesion"
+  }
+]

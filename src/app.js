@@ -7,6 +7,7 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const healthRouter = require('./routes/health');
 const webhooksRouter = require('./routes/webhooks');
 const authRouter = require('./routes/auth');
+const donorRouter = require('./routes/donor');
 const usersRouter = require('./routes/users');
 const pagesRouter = require('./routes/pages');
 const events = require('./routes/events');
@@ -20,6 +21,8 @@ const settings = require('./routes/settings');
 const forms = require('./routes/forms');
 const funds = require('./routes/funds');
 const donations = require('./routes/donations');
+const adminDonors = require('./routes/adminDonors');
+const adminMonthly = require('./routes/adminMonthly');
 const redirects = require('./routes/redirects');
 const searchRouter = require('./routes/search');
 const sitemapRouter = require('./routes/sitemap');
@@ -46,6 +49,7 @@ app.use('/api/health', healthRouter);
 
 // Public and mixed routers
 app.use('/api/auth', authRouter);
+app.use('/api/donor', donorRouter);
 app.use('/api/pages', pagesRouter);
 app.use('/api/events', events.publicRouter);
 app.use('/api/event-categories', eventCategories.publicRouter);
@@ -75,6 +79,8 @@ app.use('/api/admin/forms', forms.adminRouter);
 app.use('/api/admin/submissions', forms.submissionsRouter);
 app.use('/api/admin/funds', funds.adminRouter);
 app.use('/api/admin/donations', donations.adminRouter);
+app.use('/api/admin/donors', adminDonors);
+app.use('/api/admin/monthly', adminMonthly);
 app.use('/api/admin/redirects', redirects.adminRouter);
 
 app.use(notFound);

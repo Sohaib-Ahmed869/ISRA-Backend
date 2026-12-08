@@ -37,6 +37,13 @@ const siteSettingsSchema = new Schema(
     newsletterHeading: text,
     emailFromName: { type: String, trim: true, default: DEFAULT_EMAIL_FROM_NAME },
     defaultNotificationEmail: text,
+    // Printed on donation receipts and statements. Blank fields are not printed.
+    receipts: {
+      legalName: text,
+      abn: text,
+      address: text,
+      taxStatement: text,
+    },
   },
   { timestamps: true },
 );

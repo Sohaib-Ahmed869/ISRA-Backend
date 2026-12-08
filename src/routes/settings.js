@@ -41,10 +41,11 @@ const updateSchema = z.object({
   newsletterHeading: topText,
   emailFromName: topText,
   defaultNotificationEmail: z.union([z.literal(''), z.email('Enter a valid email')]).optional(),
+  receipts: z.object({ legalName: text, abn: text, address: text, taxStatement: text }).optional(),
 });
 
 // Internal fields that the public site never needs.
-const PRIVATE_FIELDS = ['singleton', 'emailFromName', 'defaultNotificationEmail'];
+const PRIVATE_FIELDS = ['singleton', 'emailFromName', 'defaultNotificationEmail', 'receipts'];
 
 function adminSettings(doc) {
   const settings = serialize(doc);

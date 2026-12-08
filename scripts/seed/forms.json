@@ -85,6 +85,13 @@
         "width": "half"
       },
       {
+        "name": "country",
+        "label": "Country",
+        "type": "text",
+        "required": false,
+        "width": "half"
+      },
+      {
         "name": "amount",
         "label": "Pledge amount",
         "type": "text",
@@ -94,6 +101,13 @@
       {
         "name": "funds",
         "label": "Funds",
+        "type": "text",
+        "required": false,
+        "width": "full"
+      },
+      {
+        "name": "in_memory_of",
+        "label": "Give in memory of someone",
         "type": "text",
         "required": false,
         "width": "full"
@@ -1234,6 +1248,33 @@
         ],
         "placeholder": "Select",
         "width": "full"
+      },
+      {
+        "name": "friday_reminder",
+        "label": "Send me the Friday reminder with the running total",
+        "type": "checkbox",
+        "required": false,
+        "options": [],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "future_events",
+        "label": "Email me about future ISRA events",
+        "type": "checkbox",
+        "required": false,
+        "options": [],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "privacy",
+        "label": "I agree to ISRA's privacy policy",
+        "type": "checkbox",
+        "required": true,
+        "options": [],
+        "placeholder": "",
+        "width": "full"
       }
     ],
     "recipients": [],
@@ -1282,6 +1323,33 @@
           "Online"
         ],
         "placeholder": "Select",
+        "width": "full"
+      },
+      {
+        "name": "friday_reminder",
+        "label": "Send me the Friday reminder with the running total",
+        "type": "checkbox",
+        "required": false,
+        "options": [],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "future_events",
+        "label": "Email me about future ISRA events",
+        "type": "checkbox",
+        "required": false,
+        "options": [],
+        "placeholder": "",
+        "width": "full"
+      },
+      {
+        "name": "privacy",
+        "label": "I agree to ISRA's privacy policy",
+        "type": "checkbox",
+        "required": true,
+        "options": [],
+        "placeholder": "",
         "width": "full"
       }
     ],

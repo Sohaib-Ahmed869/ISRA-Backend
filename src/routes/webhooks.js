@@ -5,6 +5,8 @@ const {
   recordPaidSession,
   recordFailedSession,
   recordRenewal,
+  recordPaymentFailed,
+  recordSubscriptionUpdated,
   recordSubscriptionCancelled,
   recordRefund,
 } = require('../services/donations');
@@ -38,8 +40,11 @@ router.post('/stripe', express.raw({ type: 'application/json' }), async (req, re
       await recordRenewal(object);
       break;
     case 'invoice.payment_failed':
-      // Stripe retries the charge and emails the donor; nothing is recorded as paid.
-      console.log(`Stripe invoice payment failed: ${object.id}`);
+      // Stripe retries the charge and emails the donor; the monthly gift shows as past due.
+      await recordPaymentFailed(object);
+      break;
+    case 'customer.subscription.updated':
+      await recordSubscriptionUpdated(object);
       break;
     case 'customer.subscription.deleted':
       await recordSubscriptionCancelled(object);
