@@ -200,6 +200,7 @@ test('events: the event page fields are saved and shown on the event', async () 
     registrationHeading: 'Registration is open.',
     registrationText: 'Leave your details and we will confirm your place.',
     whenNote: 'Closes Monday 14 September, 11:55pm.',
+    reminderOption: 'Send me the Friday reminder.',
   };
   const created = await ctx.asEditor
     .post('/api/admin/events')
@@ -313,6 +314,35 @@ test('articles: types, categories, drafts, pagination and detail', async () => {
 // ---------------------------------------------------------------------------------------------
 // Courses
 // ---------------------------------------------------------------------------------------------
+
+test('publications: the publication page fields are saved and shown', async () => {
+  const fields = {
+    kind: 'Research report',
+    pages: 64,
+    findings: ['Four in ten were passed over.', 'Reporting is rare.'],
+    whyAsked: 'National data says nothing about causes.',
+    whoStudied: '1,200 workers.',
+    limits: 'It cannot show intent.',
+  };
+  const created = await ctx.asEditor
+    .post('/api/admin/articles')
+    .send({ type: 'publication', title: 'Page Fields Report', ...fields })
+    .expect(201);
+  const detail = await ctx.request.get(`/api/articles/${created.body.article.slug}`).expect(200);
+  for (const [key, value] of Object.entries(fields)) {
+    assert.deepEqual(detail.body.article[key], value);
+  }
+  const cleared = await ctx.asEditor
+    .put(`/api/admin/articles/${created.body.article.id}`)
+    .send({ pages: '' })
+    .expect(200);
+  assert.equal(cleared.body.article.pages, null);
+  await ctx.asEditor
+    .post('/api/admin/articles')
+    .send({ title: 'Too Many', findings: Array.from({ length: 13 }, () => 'x') })
+    .expect(400);
+  await ctx.asEditor.delete(`/api/admin/articles/${created.body.article.id}`).expect(200);
+});
 
 test('courses: filters by kind, level, mode and location', async () => {
   const seed = [
