@@ -38,7 +38,7 @@
     "venue": "ISRA Sydney Campus",
     "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
     "category": "lectures-and-talks",
-    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "image": "/media/f/f8deaa503929f3cd.webp",
     "priceLabel": "Free",
     "status": "published",
     "featured": true,
@@ -92,7 +92,8 @@
     "accessibility": "Live captions are on. The recording is shared with registered guests.",
     "gallery": [
       "/media/f/e68f618f338d7c12.webp"
-    ]
+    ],
+    "featured": true
   },
   {
     "title": "Faith, Belonging and Public Life: Muslim Communities in Contemporary Australia",
