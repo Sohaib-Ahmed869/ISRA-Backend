@@ -186,14 +186,15 @@ router.delete('/:id', async (req, res) => {
   }
   await page.deleteOne();
   await PageRevision.deleteMany({ page: page._id });
-  await revalidatePages([page.fullPath]);
+  await revalidatePages([page.fullPath], [TAGS.navigation]);
   res.json({ ok: true });
 });
 
 router.post('/:id/publish', validate(publishSchema), async (req, res) => {
   const page = await loadPage(req.params.id);
   await publishPage(page, { user: req.user, label: req.body.label });
-  await revalidatePages([page.fullPath]);
+  // The menus show a page's links again once it is published (services/navigation.js).
+  await revalidatePages([page.fullPath], [TAGS.navigation]);
   res.json({ page: adminPage(page) });
 });
 
@@ -202,7 +203,8 @@ router.post('/:id/unpublish', async (req, res) => {
   page.status = 'draft';
   page.updatedBy = req.user._id;
   await page.save();
-  await revalidatePages([page.fullPath]);
+  // Hidden: off the site and out of the menus (services/navigation.js).
+  await revalidatePages([page.fullPath], [TAGS.navigation]);
   res.json({ page: adminPage(page) });
 });
 
