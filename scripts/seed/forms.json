@@ -1712,12 +1712,12 @@
           "Melbourne",
           "Online"
         ],
-        "placeholder": "Sydney, Melbourne or online",
+        "placeholder": "Select",
         "width": "full"
       },
       {
-        "name": "areas_of_interest",
-        "label": "Areas of interest",
+        "name": "roles_you_are_interested_in",
+        "label": "Roles you are interested in",
         "type": "select",
         "required": false,
         "options": [
@@ -1727,16 +1727,25 @@
           "Administration",
           "Wherever I am needed"
         ],
-        "placeholder": "Choose any",
+        "placeholder": "Select",
         "width": "full"
       },
       {
-        "name": "a_skill_you_would_like_to_offer",
-        "label": "A skill you would like to offer",
+        "name": "when_you_are_available",
+        "label": "When you are available",
+        "type": "date",
+        "required": false,
+        "options": [],
+        "placeholder": "Choose a date",
+        "width": "full"
+      },
+      {
+        "name": "skills_or_experience",
+        "label": "Skills or experience",
         "type": "textarea",
         "required": false,
         "options": [],
-        "placeholder": "For example design, legal, accounting, first aid",
+        "placeholder": "Write here",
         "width": "full"
       }
     ],
