@@ -18,6 +18,14 @@ const createSchema = z.object({
   authors: z.array(z.string().trim()).optional(),
   cover: optionalText,
   pdf: optionalText,
+  kind: z.string().trim().max(80).optional(),
+  pages: z
+    .preprocess((value) => (value === '' ? null : value), z.coerce.number().int().min(0).nullable())
+    .optional(),
+  findings: z.array(z.string().trim().min(1).max(600)).max(12).optional(),
+  whyAsked: z.string().trim().max(1200).optional(),
+  whoStudied: z.string().trim().max(1200).optional(),
+  limits: z.string().trim().max(1200).optional(),
   // null keeps the record unpublished; a future date schedules it.
   publishedAt: z
     .preprocess((value) => (value === '' ? null : value), z.coerce.date().nullable())

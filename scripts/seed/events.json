@@ -38,7 +38,7 @@
     "venue": "ISRA Sydney Campus",
     "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
     "category": "lectures-and-talks",
-    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "image": "/media/f/f8deaa503929f3cd.webp",
     "priceLabel": "Free",
     "status": "published",
     "featured": true,
@@ -92,7 +92,8 @@
     "accessibility": "Live captions are on. The recording is shared with registered guests.",
     "gallery": [
       "/media/f/e68f618f338d7c12.webp"
-    ]
+    ],
+    "featured": true
   },
   {
     "title": "Faith, Belonging and Public Life: Muslim Communities in Contemporary Australia",
@@ -105,7 +106,7 @@
     "venue": "ISRA Sydney Campus",
     "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
     "category": "conferences",
-    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "image": "/media/f/e68f618f338d7c12.webp",
     "status": "published",
     "audience": [
       "Everyone"
@@ -117,7 +118,8 @@
     "accessibility": "Step-free entry and a quiet room. Tell us in the form if you need anything arranged.",
     "gallery": [
       "/media/f/e68f618f338d7c12.webp"
-    ]
+    ],
+    "cardLabel": "Annual Conference"
   },
   {
     "title": "Salawat Campaign 2026",
@@ -156,7 +158,8 @@
     "joiningIn": "Nothing to join. Recite wherever you are, alone or with others.",
     "accessibility": "Nothing to arrange. Transliteration and translation are on this page.",
     "registrationHeading": "Pledges are open.",
-    "registrationText": "Pledge what you intend to recite. You can update your number any time before the campaign closes."
+    "registrationText": "Pledge what you intend to recite. You can update your number any time before the campaign closes.",
+    "reminderOption": "Send me the Friday reminder with the running total"
   },
   {
     "title": "Why Does God Allow Suffering? — Public Talk",
@@ -504,5 +507,32 @@
     "endAt": "2026-04-24T08:30:00.000Z",
     "image": "/media/f/e68f618f338d7c12.webp",
     "status": "published"
+  },
+  {
+    "title": "Islamic Ethics and Emerging Technology: A Research Symposium",
+    "slug": "islamic-ethics-and-emerging-technology",
+    "summary": "A research symposium on Islamic ethics and emerging technology.",
+    "body": "<p>A research symposium on Islamic ethics and emerging technology.</p>",
+    "startAt": "2026-11-11T22:00:00.000Z",
+    "endAt": "2026-11-13T07:00:00.000Z",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "category": "conferences",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "From $25",
+    "whoFor": "Researchers, students, community leaders and anyone interested in Muslim life in Australia.",
+    "howToTakePart": "Register below for one day or both. Papers are listed in the program.",
+    "joiningIn": "Registration desk opens at 8:30 am each day.",
+    "accessibility": "Step-free entry and a quiet room. Tell us in the form if you need anything arranged.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
+    ],
+    "cardLabel": "Symposium",
+    "featured": false
   }
 ]

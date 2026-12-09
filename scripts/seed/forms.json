@@ -1558,6 +1558,15 @@
         "width": "full"
       },
       {
+        "name": "pledge_amount",
+        "label": "Pledge amount",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter amount",
+        "width": "full"
+      },
+      {
         "name": "campaign",
         "label": "Campaign",
         "type": "select",
@@ -1737,79 +1746,6 @@
         "required": false,
         "options": [],
         "placeholder": "Write here",
-        "width": "full"
-      }
-    ],
-    "recipients": [],
-    "successMessage": "Thank you. We have received your enquiry and will be in touch.",
-    "fromDesign": true
-  },
-  {
-    "key": "volunteer-variant-2",
-    "name": "Volunteer (variant 2): Tell us what you can offer.",
-    "fields": [
-      {
-        "name": "name",
-        "label": "Name",
-        "type": "text",
-        "required": true,
-        "options": [],
-        "placeholder": "Enter your full name",
-        "width": "full"
-      },
-      {
-        "name": "email_address",
-        "label": "Email address",
-        "type": "email",
-        "required": true,
-        "options": [],
-        "placeholder": "Enter your email adress",
-        "width": "full"
-      },
-      {
-        "name": "phone",
-        "label": "Phone",
-        "type": "phone",
-        "required": false,
-        "options": [],
-        "placeholder": "Enter your phone number",
-        "width": "full"
-      },
-      {
-        "name": "location",
-        "label": "Location",
-        "type": "select",
-        "required": false,
-        "options": [
-          "Sydney",
-          "Melbourne",
-          "Online"
-        ],
-        "placeholder": "Sydney, Melbourne or online",
-        "width": "full"
-      },
-      {
-        "name": "areas_of_interest",
-        "label": "Areas of interest",
-        "type": "select",
-        "required": false,
-        "options": [
-          "Events",
-          "Community programs",
-          "Youth programs",
-          "Administration",
-          "Wherever I am needed"
-        ],
-        "placeholder": "Choose any",
-        "width": "full"
-      },
-      {
-        "name": "a_skill_you_would_like_to_offer",
-        "label": "A skill you would like to offer",
-        "type": "textarea",
-        "required": false,
-        "options": [],
-        "placeholder": "For example design, legal, accounting, first aid",
         "width": "full"
       }
     ],

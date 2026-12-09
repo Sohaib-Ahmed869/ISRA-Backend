@@ -41,6 +41,8 @@ const createSchema = z.object({
   speakersIntro: pageText.optional(),
   speakerNotes: z.array(z.string().trim().max(300)).max(20).optional(),
   whenNote: z.string().trim().max(200).optional(),
+  reminderOption: z.string().trim().max(200).optional(),
+  cardLabel: z.string().trim().max(60).optional(),
   whoFor: pageText.optional(),
   howToTakePart: pageText.optional(),
   joiningIn: pageText.optional(),

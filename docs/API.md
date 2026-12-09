@@ -348,6 +348,8 @@ Event fields:
   "speakersIntro": "",
   "speakerNotes": [],
   "whenNote": "",
+  "reminderOption": "",
+  "cardLabel": "",
   "whoFor": "",
   "howToTakePart": "",
   "joiningIn": "",
@@ -373,7 +375,10 @@ The event page fields are plain text (up to 600 characters; `registrationHeading
 The speaker cards show the People records whose names match `speakers`; `speakerNotes` (up to
 20 of 300 characters, in the order of `speakers`) is what each one does at this event and
 replaces their short bio on the card. `whenNote` (up to 200) replaces the dates on the When
-card.
+card. `reminderOption` (up to 200) is the words of an extra tick box on the registration form
+("Send me the Friday reminder with the running total"); empty leaves the box off.
+`cardLabel` (up to 60) is the word on the event's card in lists ("Annual Conference",
+"Symposium"); empty shows the category's name.
 
 ### Public
 
@@ -409,6 +414,12 @@ card.
   "authors": ["Dr A"],
   "cover": "",
   "pdf": "",
+  "kind": "",
+  "pages": null,
+  "findings": [],
+  "whyAsked": "",
+  "whoStudied": "",
+  "limits": "",
   "publishedAt": "2026-12-01T00:00:00.000Z",
   "categories": ["Society"],
   "featured": false,
@@ -419,6 +430,11 @@ card.
 `type`: `article` (default) | `publication` | `journal`. There is no status field: a record is
 public when `publishedAt` is set and not in the future. `publishedAt` defaults to now on create;
 send `null` to keep a draft.
+The publication page fields (all optional; an empty one leaves its part off the page): `kind`
+(up to 80, the pill such as "Research report"), `pages` (whole number or `null`), `findings`
+(up to 12 of 600, the numbered At a glance list), and `whyAsked`, `whoStudied`, `limits` (up
+to 1200 each, the three answers under "Why this work matters"). The page's Read online and
+Download PDF buttons use `pdf`.
 
 - `GET /api/articles?type=&category=&featured=&search=&page=&limit=` (public)
   → `{ items, total, page, pages }` newest first, without `body`. `type` accepts one value or a
