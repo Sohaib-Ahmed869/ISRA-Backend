@@ -33,7 +33,8 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || LOCAL_FRONTEND_URL,
+    // A browser's Origin never ends in '/', so a FRONTEND_URL saved with one must not block it.
+    origin: (process.env.FRONTEND_URL || LOCAL_FRONTEND_URL).replace(/\/+$/, ''),
     allowedHeaders: ['Authorization', 'Content-Type'],
   }),
 );

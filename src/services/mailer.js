@@ -36,7 +36,7 @@ function rowsTable(rows) {
 
 // The one branded template used by every email.
 function renderTemplate({ heading, intro = '', contentHtml = '', footer = '', logoUrl = '' }) {
-  const siteUrl = process.env.FRONTEND_URL || LOCAL_FRONTEND_URL;
+  const siteUrl = (process.env.FRONTEND_URL || LOCAL_FRONTEND_URL).replace(/\/+$/, '');
   const logo = logoUrl
     ? `<img src="${escapeHtml(logoUrl)}" alt="${SITE_NAME}" height="48" style="display:block;height:48px;border:0">`
     : `<span style="font-size:22px;font-weight:700;color:#fff;letter-spacing:.04em">${SITE_NAME}</span>`;
