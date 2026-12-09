@@ -1558,6 +1558,15 @@
         "width": "full"
       },
       {
+        "name": "pledge_amount",
+        "label": "Pledge amount",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Enter amount",
+        "width": "full"
+      },
+      {
         "name": "campaign",
         "label": "Campaign",
         "type": "select",
