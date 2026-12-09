@@ -31,6 +31,9 @@ const eventSchema = new Schema(
     // The extra tick box on the registration form ("Send me the Friday reminder with the running
     // total"): its words. Empty leaves the box off.
     reminderOption: { type: String, trim: true, default: '' },
+    // The word on the event's card in lists ("Annual Conference", "Symposium"); empty shows its
+    // category's name.
+    cardLabel: { type: String, trim: true, default: '' },
     whoFor: { type: String, trim: true, default: '' },
     howToTakePart: { type: String, trim: true, default: '' },
     joiningIn: { type: String, trim: true, default: '' },

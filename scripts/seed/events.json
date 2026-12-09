@@ -106,7 +106,7 @@
     "venue": "ISRA Sydney Campus",
     "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
     "category": "conferences",
-    "image": "/media/f/7cda8fc8ec2fff6a.webp",
+    "image": "/media/f/e68f618f338d7c12.webp",
     "status": "published",
     "audience": [
       "Everyone"
@@ -118,7 +118,8 @@
     "accessibility": "Step-free entry and a quiet room. Tell us in the form if you need anything arranged.",
     "gallery": [
       "/media/f/e68f618f338d7c12.webp"
-    ]
+    ],
+    "cardLabel": "Annual Conference"
   },
   {
     "title": "Salawat Campaign 2026",
@@ -506,5 +507,32 @@
     "endAt": "2026-04-24T08:30:00.000Z",
     "image": "/media/f/e68f618f338d7c12.webp",
     "status": "published"
+  },
+  {
+    "title": "Islamic Ethics and Emerging Technology: A Research Symposium",
+    "slug": "islamic-ethics-and-emerging-technology",
+    "summary": "A research symposium on Islamic ethics and emerging technology.",
+    "body": "<p>A research symposium on Islamic ethics and emerging technology.</p>",
+    "startAt": "2026-11-11T22:00:00.000Z",
+    "endAt": "2026-11-13T07:00:00.000Z",
+    "location": "sydney",
+    "venue": "ISRA Sydney Campus",
+    "address": "Level 3, 128-136 South Pde, Auburn NSW 2144",
+    "category": "conferences",
+    "image": "/media/f/e68f618f338d7c12.webp",
+    "status": "published",
+    "audience": [
+      "Everyone"
+    ],
+    "priceLabel": "From $25",
+    "whoFor": "Researchers, students, community leaders and anyone interested in Muslim life in Australia.",
+    "howToTakePart": "Register below for one day or both. Papers are listed in the program.",
+    "joiningIn": "Registration desk opens at 8:30 am each day.",
+    "accessibility": "Step-free entry and a quiet room. Tell us in the form if you need anything arranged.",
+    "gallery": [
+      "/media/f/e68f618f338d7c12.webp"
+    ],
+    "cardLabel": "Symposium",
+    "featured": false
   }
 ]

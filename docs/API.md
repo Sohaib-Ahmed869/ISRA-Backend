@@ -349,6 +349,7 @@ Event fields:
   "speakerNotes": [],
   "whenNote": "",
   "reminderOption": "",
+  "cardLabel": "",
   "whoFor": "",
   "howToTakePart": "",
   "joiningIn": "",
@@ -376,6 +377,8 @@ The speaker cards show the People records whose names match `speakers`; `speaker
 replaces their short bio on the card. `whenNote` (up to 200) replaces the dates on the When
 card. `reminderOption` (up to 200) is the words of an extra tick box on the registration form
 ("Send me the Friday reminder with the running total"); empty leaves the box off.
+`cardLabel` (up to 60) is the word on the event's card in lists ("Annual Conference",
+"Symposium"); empty shows the category's name.
 
 ### Public
 

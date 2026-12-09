@@ -13,7 +13,8 @@
 //   events.json           [{ title, slug?, startAt, category? (slug), ... }]
 //   articles.json         [{ title, slug?, type?, ... }]
 //   courses.json          [{ title, slug?, kind?, ... }]
-//   people.json           [{ name, group?, role?, ... }]   matched by name + group
+//   people.json           [{ name, group?, order?, role?, ... }]   matched by name + group (+ order
+//                         when given, so two entries of the same name stay two)
 //
 // A file that does not exist is skipped.
 require('dotenv').config({ quiet: true });
@@ -176,7 +177,11 @@ async function seedEvents(records) {
 async function seedPeople(records) {
   for (const record of records) {
     await Person.findOneAndUpdate(
-      { name: record.name, group: record.group || 'staff' },
+      {
+        name: record.name,
+        group: record.group || 'staff',
+        ...(record.order === undefined ? {} : { order: record.order }),
+      },
       { $set: record },
       { upsert: true, runValidators: true, setDefaultsOnInsert: true },
     );

@@ -201,6 +201,7 @@ test('events: the event page fields are saved and shown on the event', async () 
     registrationText: 'Leave your details and we will confirm your place.',
     whenNote: 'Closes Monday 14 September, 11:55pm.',
     reminderOption: 'Send me the Friday reminder.',
+    cardLabel: 'Annual Conference',
   };
   const created = await ctx.asEditor
     .post('/api/admin/events')
