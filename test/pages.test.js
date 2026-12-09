@@ -386,7 +386,8 @@ test('publishing tells the frontend to revalidate the page', async (t) => {
   assert.equal(calls[0].options.method, 'POST');
   assert.equal(calls[0].options.headers['x-revalidate-secret'], 'shh');
   assert.deepEqual(JSON.parse(calls[0].options.body), {
-    tags: ['page:/about', 'pages'],
+    // The menus refresh too: a hidden page's links leave them, a published one's return.
+    tags: ['page:/about', 'pages', 'navigation'],
     paths: ['/about'],
   });
 });
@@ -403,4 +404,57 @@ test('a failing revalidate call never fails the request', async (t) => {
   });
   t.mock.method(console, 'error', () => {});
   await ctx.asEditor.post(`/api/pages/${about.id}/publish`).expect(200);
+});
+
+test('a hidden (unpublished) page drops out of the public menus and comes back when published', async () => {
+  const res = await ctx.asEditor.post('/api/pages').send({ title: 'Menu Test Page' }).expect(201);
+  const page = res.body.page;
+  await ctx.asEditor.post(`/api/pages/${page.id}/publish`).expect(200);
+  await ctx.asAdmin
+    .put('/api/admin/navigation/footer')
+    .send({
+      items: [
+        {
+          label: 'Column',
+          url: page.fullPath,
+          children: [
+            { label: 'The page', url: `${page.fullPath}#top` },
+            { label: 'Outside', url: 'https://example.org' },
+          ],
+        },
+        { label: 'Promo', url: '', cta: { label: 'Go', url: page.fullPath } },
+        { label: 'Alone', url: page.fullPath },
+      ],
+    })
+    .expect(200);
+  const labels = (items) => items.flatMap((item) => [item.label, ...labels(item.children)]);
+  const menu = async () => (await ctx.request.get('/api/navigation/footer').expect(200)).body;
+
+  let body = await menu();
+  assert.deepEqual(labels(body.navigation.items), [
+    'Column',
+    'The page',
+    'Outside',
+    'Promo',
+    'Alone',
+  ]);
+
+  await ctx.asEditor.post(`/api/pages/${page.id}/unpublish`).expect(200);
+  body = await menu();
+  // The column keeps its other link, the promo loses its button, the lone link goes.
+  assert.deepEqual(labels(body.navigation.items), ['Column', 'Outside', 'Promo']);
+  assert.deepEqual(body.navigation.items[1].cta, { label: '', url: '' });
+  // The admin copy of the menu is unchanged.
+  const admin = await ctx.asAdmin.get('/api/admin/navigation/footer').expect(200);
+  assert.equal(labels(admin.body.navigation.items).length, 5);
+
+  await ctx.asEditor.post(`/api/pages/${page.id}/publish`).expect(200);
+  body = await menu();
+  assert.deepEqual(labels(body.navigation.items), [
+    'Column',
+    'The page',
+    'Outside',
+    'Promo',
+    'Alone',
+  ]);
 });

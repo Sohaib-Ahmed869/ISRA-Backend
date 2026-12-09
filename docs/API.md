@@ -543,8 +543,9 @@ Keys: `header`, `footer`, `bottomBar`. Item shape (the same at every level):
 }
 ```
 
-- `GET /api/navigation/:key` (public) → `{ "navigation": { "key": "header", "items": [] } }`.
+- `GET /api/navigation/:key` (public) → `{ "navigation": { "key": "header", "items": [] } }`. Links to hidden (unpublished) pages are left out: a link to one goes with everything under it, a heading keeps its other links, and a promo button to one is dropped. Publishing, unpublishing or deleting a page revalidates `navigation`.
   `items` is empty until the menu is saved. `404` for an unknown key.
+- `GET /api/admin/navigation/:key` (admin) → the whole stored menu for the editor, links to hidden pages included and marked `"hidden": true` (the mark is not saved back).
 - `PUT /api/admin/navigation/:key` (admin) body `{ "items": [item] }` → `{ navigation }`.
   Only `label` is required per item; missing fields are stored as empty values so every item has
   the full shape.
