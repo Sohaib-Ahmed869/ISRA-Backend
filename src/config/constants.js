@@ -86,7 +86,10 @@ module.exports = {
     'video/mp4',
     'video/webm',
   ],
-  PRESIGN_EXPIRES_SECONDS: 300,
+  // How long the presigned link to view a file lasts (routes/mediaFiles.js). The browser and
+  // Next.js cache the file itself for less than that.
+  FILE_LINK_EXPIRES_SECONDS: 3600,
+  FILE_LINK_CACHE_SECONDS: 3000,
   DEFAULT_MEDIA_FOLDER: 'uploads',
 
   // Donations

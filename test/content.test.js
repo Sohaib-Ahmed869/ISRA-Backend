@@ -1,6 +1,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { setup, teardown, stubFetch } = require('./helpers');
+const { setS3Client } = require('../src/config/s3');
 
 let ctx;
 before(async () => {
@@ -709,55 +710,81 @@ test('redirects: admin CRUD, public list and hit counter', async () => {
 // Media
 // ---------------------------------------------------------------------------------------------
 
-test('media: presign is 503 without S3, rejects big images and odd types', async () => {
-  const file = { filename: 'Hero Image.JPG', mimeType: 'image/jpeg', size: 1024 };
-  const res = await ctx.asEditor.post('/api/media/presign').send(file).expect(503);
+const AWS_TEST_ENV = {
+  AWS_ACCESS_KEY_ID: 'AKIATESTONLY',
+  AWS_SECRET_ACCESS_KEY: 'test-only-secret-key',
+  AWS_REGION: 'ap-southeast-2',
+  AWS_S3_BUCKET: 'isra-test-bucket',
+};
+
+function withS3(t, fake = null) {
+  Object.assign(process.env, AWS_TEST_ENV);
+  setS3Client(fake);
+  t.after(() => {
+    setS3Client(null);
+    for (const name of Object.keys(AWS_TEST_ENV)) delete process.env[name];
+  });
+}
+
+const upload = (agent, { type = 'image/jpeg', filename = 'Hero Image.JPG', folder, body }) =>
+  agent
+    .post('/api/media/upload')
+    .query({ filename, ...(folder ? { folder } : {}) })
+    .set('Content-Type', type)
+    .send(body ?? Buffer.from('fake image bytes'));
+
+test('media: upload is 503 without S3, rejects big images, odd types and visitors', async () => {
+  const res = await upload(ctx.asEditor, {}).expect(503);
   assert.equal(res.body.error, 'Media storage is not configured');
 
-  const big = await ctx.asEditor
-    .post('/api/media/presign')
-    .send({ ...file, size: 6 * 1024 * 1024 })
-    .expect(400);
+  const big = await upload(ctx.asEditor, { body: Buffer.alloc(6 * 1024 * 1024) }).expect(400);
   assert.match(big.body.error, /5 MB/);
-  await ctx.asEditor
-    .post('/api/media/presign')
-    .send({ ...file, mimeType: 'application/x-msdownload' })
-    .expect(400);
-  await ctx.request.post('/api/media/presign').send(file).expect(401);
+  await upload(ctx.asEditor, { type: 'application/x-msdownload' }).expect(400);
+  await upload(ctx.asEditor, { body: Buffer.alloc(0) }).expect(400);
+  await upload(ctx.request, {}).expect(401);
 });
 
-test('media: presign returns an upload url when S3 is configured', async (t) => {
-  Object.assign(process.env, {
-    AWS_ACCESS_KEY_ID: 'AKIATESTONLY',
-    AWS_SECRET_ACCESS_KEY: 'test-only-secret-key',
-    AWS_REGION: 'ap-southeast-2',
-    AWS_S3_BUCKET: 'isra-test-bucket',
-  });
-  t.after(() => {
-    for (const name of [
-      'AWS_ACCESS_KEY_ID',
-      'AWS_SECRET_ACCESS_KEY',
-      'AWS_REGION',
-      'AWS_S3_BUCKET',
-    ]) {
-      delete process.env[name];
-    }
-  });
+test('media: upload stores the file in the private bucket through the API', async (t) => {
+  const sent = [];
+  withS3(t, { send: async (command) => sent.push(command.input) });
 
-  // Signing is local: no request reaches AWS.
-  const res = await ctx.asEditor
-    .post('/api/media/presign')
-    .send({ filename: 'Hero Image.JPG', mimeType: 'image/jpeg', size: 1024, folder: 'Pages/Home' })
-    .expect(200);
+  const res = await upload(ctx.asEditor, { folder: 'Pages/Home' }).expect(200);
   assert.match(res.body.key, /^pages\/home\/\d+-[0-9a-f]{8}-hero-image\.jpg$/);
-  assert.equal(
-    res.body.url,
-    `https://isra-test-bucket.s3.ap-southeast-2.amazonaws.com/${res.body.key}`,
-  );
-  assert.ok(
-    res.body.uploadUrl.startsWith('https://isra-test-bucket.s3.ap-southeast-2.amazonaws.com/'),
-  );
-  assert.match(res.body.uploadUrl, /X-Amz-Signature=/);
+  // The permanent address is on this API, never the bucket's.
+  assert.match(res.body.url, new RegExp(`/api/media/file/${res.body.key}$`));
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].Bucket, 'isra-test-bucket');
+  assert.equal(sent[0].Key, res.body.key);
+  assert.equal(sent[0].ContentType, 'image/jpeg');
+  assert.equal(sent[0].Body.toString(), 'fake image bytes');
+});
+
+test('media: a file address redirects to a short lived presigned link, only for library files', async (t) => {
+  withS3(t);
+  const key = 'pages/home/1-abcdef12-hero.jpg';
+  // Not in the library (the bucket may hold other projects' files): never served.
+  await ctx.request.get(`/api/media/file/${key}`).expect(404);
+
+  const created = await ctx.asEditor
+    .post('/api/media')
+    .send({ key, url: `http://api.test/api/media/file/${key}`, mimeType: 'image/jpeg', size: 10 })
+    .expect(201);
+  // Signing is local: no request reaches AWS.
+  const res = await ctx.request.get(`/api/media/file/${key}`).expect(302);
+  const link = new URL(res.headers.location);
+  assert.equal(link.host, 'isra-test-bucket.s3.ap-southeast-2.amazonaws.com');
+  assert.equal(link.pathname, `/${key}`);
+  assert.ok(link.searchParams.get('X-Amz-Signature'));
+  assert.equal(link.searchParams.get('X-Amz-Expires'), '3600');
+  assert.equal(res.headers['cache-control'], 'public, max-age=3000');
+  assert.equal(res.headers['cross-origin-resource-policy'], 'cross-origin');
+
+  // Deleting it removes it from the bucket too (stubbed: no request reaches AWS).
+  const sent = [];
+  setS3Client({ send: async (command) => sent.push(command.input) });
+  await ctx.asEditor.delete(`/api/media/${created.body.media.id}`).expect(200);
+  assert.deepEqual(sent, [{ Bucket: 'isra-test-bucket', Key: key }]);
+  await ctx.request.get(`/api/media/file/${key}`).expect(404);
 });
 
 test('media: record, list, update and delete', async () => {

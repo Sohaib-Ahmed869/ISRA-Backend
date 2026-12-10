@@ -1,10 +1,11 @@
-const { Router } = require('express');
+const express = require('express');
+
+const { Router } = express;
 const crypto = require('node:crypto');
 const path = require('node:path');
 const { PutObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
-const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 const Media = require('../models/Media');
-const { getS3, publicUrl } = require('../config/s3');
+const { getS3, fileUrl } = require('../config/s3');
 const { requireEditor } = require('../middleware/auth');
 const { validate, validateIdParam, optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
@@ -16,7 +17,6 @@ const {
   ALLOWED_UPLOAD_MIME_TYPES,
   MAX_IMAGE_BYTES,
   MAX_FILE_BYTES,
-  PRESIGN_EXPIRES_SECONDS,
   DEFAULT_MEDIA_FOLDER,
 } = require('../config/constants');
 
@@ -31,8 +31,6 @@ const fileFields = {
   size: z.number().int().positive(),
   folder: optionalText,
 };
-
-const presignSchema = z.object({ filename: z.string().trim().min(1), ...fileFields });
 
 const createSchema = z.object({
   key: z.string().trim().min(1),
@@ -76,20 +74,36 @@ async function load(id) {
   return media;
 }
 
-// Step 1: the browser asks for a presigned PUT url, then uploads straight to S3.
-router.post('/presign', validate(presignSchema), async (req, res) => {
-  const { filename, mimeType, size } = req.body;
-  assertSize(mimeType, size);
-  const s3 = getS3();
-  if (!s3) throw createError(503, 'Media storage is not configured');
+// Step 1: the browser sends the file to this API, which stores it in the (private) bucket.
+// The browser never talks to S3, so the bucket needs no CORS rule and no public access.
+// Body: the file itself, with its type as Content-Type. Query: filename, folder.
+router.post(
+  '/upload',
+  express.raw({ type: () => true, limit: MAX_FILE_BYTES }),
+  async (req, res) => {
+    const mimeType = String(req.headers['content-type'] || '')
+      .split(';')[0]
+      .trim()
+      .toLowerCase();
+    const filename = String(req.query.filename || '').trim();
+    if (!filename) throw createError(400, 'The file name is missing');
+    if (!ALLOWED_UPLOAD_MIME_TYPES.includes(mimeType)) {
+      throw createError(400, 'This file type is not allowed');
+    }
+    const body = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+    if (!body.length) throw createError(400, 'The file is empty');
+    assertSize(mimeType, body.length);
+    const s3 = getS3();
+    if (!s3) throw createError(503, 'Media storage is not configured');
 
-  const key = buildKey(cleanFolder(req.body.folder), filename);
-  const command = new PutObjectCommand({ Bucket: s3.bucket, Key: key, ContentType: mimeType });
-  const uploadUrl = await getSignedUrl(s3.client, command, {
-    expiresIn: PRESIGN_EXPIRES_SECONDS,
-  });
-  res.json({ uploadUrl, key, url: publicUrl(s3, key) });
-});
+    const key = buildKey(cleanFolder(req.query.folder), filename);
+    await s3.client.send(
+      new PutObjectCommand({ Bucket: s3.bucket, Key: key, ContentType: mimeType, Body: body }),
+    );
+    const base = `${req.protocol}://${req.get('host')}`;
+    res.json({ key, url: fileUrl(base, key), size: body.length });
+  },
+);
 
 // Step 2: after the upload succeeded, record the Media document.
 router.post('/', validate(createSchema), async (req, res) => {
