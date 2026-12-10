@@ -486,21 +486,23 @@ title, shown in the About the author box of the articles they wrote. `group`: `r
 
 ## Media (editor+)
 
-Uploads go from the browser straight to S3.
+The bucket is private: the browser never talks to S3, so the bucket needs no CORS rule and no
+public access. Files are uploaded through this API and served through it.
 
-1. `POST /api/media/presign`
+1. `POST /api/media/upload?filename=hero.jpg&folder=pages/home` with the file itself as the body
+   and its type as `Content-Type` (for example `image/jpeg`).
 
-   ```json
-   { "filename": "hero.jpg", "mimeType": "image/jpeg", "size": 123456, "folder": "pages/home" }
-   ```
+   → `{ "key": "pages/home/1764-ab12cd34-hero.jpg", "url": "https://<api>/api/media/file/pages/home/1764-ab12cd34-hero.jpg", "size": 123456 }`
 
-   → `{ "uploadUrl": "https://...signed", "key": "pages/home/1764-ab12cd34-hero.jpg", "url": "https://<bucket>.s3.<region>.amazonaws.com/pages/home/..." }`
+   `400` for a missing file name, an empty file, images over 5 MB, other files over 25 MB, or a
+   type that is not allowed (jpeg, png, webp, avif, gif, svg, pdf, mp4, webm). `503 { error }`
+   when the AWS variables are not set.
 
-   `400` for images over 5 MB, other files over 25 MB, or a type that is not allowed (jpeg, png,
-   webp, avif, gif, svg, pdf, mp4, webm). `503 { error }` when the AWS variables are not set.
-
-2. `PUT <uploadUrl>` from the browser with the file as the body and the header
-   `Content-Type: <mimeType>` (the same value that was presigned).
+2. `GET /api/media/file/<key>` (public) is the permanent address of a library file. It answers
+   `302` to a presigned link on the bucket that lasts an hour (`Cache-Control: public,
+   max-age=3000`, `Cross-Origin-Resource-Policy: cross-origin`). `404` for a key that is not in
+   the media library, so other files in the bucket are never reachable. `503` without the AWS
+   variables.
 
 3. `POST /api/media`
 
@@ -929,7 +931,7 @@ fails the admin request.
 
 | Missing                              | Behaviour                                                                                                                                                                                   |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AWS variables                        | `POST /api/media/presign` → `503 { error }`                                                                                                                                                 |
+| AWS variables                        | `POST /api/media/upload` → `503 { error }`                                                                                                                                                 |
 | `SMTP_USER` / `SMTP_PASS`            | emails are logged and skipped, `emailStatus: "skipped"`. On a developer machine (not production, `FRONTEND_URL` unset or localhost) donor verify and reset codes are printed to the console |
 | `STRIPE_SECRET_KEY`                  | checkout → `503 { error }`; session lookup shows stored state                                                                                                                               |
 | `STRIPE_WEBHOOK_SECRET`              | webhook → `503 { error }`                                                                                                                                                                   |

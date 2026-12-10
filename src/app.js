@@ -16,6 +16,7 @@ const articles = require('./routes/articles');
 const courses = require('./routes/courses');
 const people = require('./routes/people');
 const mediaRouter = require('./routes/media');
+const mediaFilesRouter = require('./routes/mediaFiles');
 const navigation = require('./routes/navigation');
 const settings = require('./routes/settings');
 const forms = require('./routes/forms');
@@ -57,6 +58,8 @@ app.use('/api/event-categories', eventCategories.publicRouter);
 app.use('/api/articles', articles.publicRouter);
 app.use('/api/courses', courses.publicRouter);
 app.use('/api/people', people.publicRouter);
+// Public file addresses first: the media router below is editor only.
+app.use('/api/media/file', mediaFilesRouter);
 app.use('/api/media', mediaRouter);
 app.use('/api/navigation', navigation.publicRouter);
 app.use('/api/settings', settings.publicRouter);
