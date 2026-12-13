@@ -12,6 +12,7 @@ const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
 const { createError } = require('../utils/httpError');
 const { slugify } = require('../services/slugify');
+const { toWebp, webpName } = require('../services/webp');
 const {
   ADMIN_PAGE_SIZE,
   ALLOWED_UPLOAD_MIME_TYPES,
@@ -96,12 +97,40 @@ router.post(
     const s3 = getS3();
     if (!s3) throw createError(503, 'Media storage is not configured');
 
-    const key = buildKey(cleanFolder(req.query.folder), filename);
+    // Photos are stored as WebP (services/webp.js); the reply says what was stored.
+    let stored = { body, mimeType, filename };
+    if (mimeType.startsWith('image/')) {
+      let webp;
+      try {
+        webp = await toWebp(body, mimeType);
+      } catch {
+        throw createError(400, 'This image could not be read');
+      }
+      if (webp) {
+        stored = { ...webp, mimeType: 'image/webp', filename: webpName(filename) };
+      }
+    }
+
+    const key = buildKey(cleanFolder(req.query.folder), stored.filename);
     await s3.client.send(
-      new PutObjectCommand({ Bucket: s3.bucket, Key: key, ContentType: mimeType, Body: body }),
+      new PutObjectCommand({
+        Bucket: s3.bucket,
+        Key: key,
+        ContentType: stored.mimeType,
+        Body: stored.body,
+        // Every upload gets a key of its own and is never changed, so it may be kept for a year.
+        CacheControl: 'public, max-age=31536000, immutable',
+      }),
     );
     const base = `${req.protocol}://${req.get('host')}`;
-    res.json({ key, url: fileUrl(base, key), size: body.length });
+    res.json({
+      key,
+      url: fileUrl(base, key),
+      size: stored.body.length,
+      mimeType: stored.mimeType,
+      width: stored.width ?? null,
+      height: stored.height ?? null,
+    });
   },
 );
 

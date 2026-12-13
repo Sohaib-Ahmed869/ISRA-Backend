@@ -62,7 +62,7 @@ router.get('/', async (req, res) => {
       select: { title: 1, slug: 1, type: 1, excerpt: 1 },
     }),
     find(Course, q, {
-      base: {},
+      base: { status: 'published' },
       regexFields: ['title', 'summary', 'discipline'],
       select: { title: 1, slug: 1, summary: 1, pagePath: 1 },
     }),
