@@ -448,9 +448,10 @@ Download PDF buttons use `pdf`.
 {
   "id": "...",
   "kind": "university",
+  "status": "published",
   "title": "...",
   "slug": "...",
-  "level": "",
+  "level": "Undergraduate",
   "discipline": "",
   "studyMode": "",
   "location": "",
@@ -458,19 +459,39 @@ Download PDF buttons use `pdf`.
   "duration": "",
   "summary": "",
   "image": "",
-  "pagePath": "/study/bachelor-of-islamic-studies",
-  "order": 0
+  "hoverImage": "",
+  "pagePath": "/study/undergraduate-courses/<slug>",
+  "order": 0,
+  "eyebrow": "University course",
+  "intakeNote": "Applications open for Session 1",
+  "facts": [{ "label": "Duration", "value": "Minimum 0.5 years
+Maximum 1 year" }],
+  "sections": [{ "title": "Overview", "body": "<h2>...</h2><p>...</p>" }],
+  "faqs": [{ "question": "...", "answer": "<p>...</p>" }]
 }
 ```
 
-`kind`: `university` (default) | `program`. `pagePath` is the CMS page with the full detail.
+`kind`: `university` (default) | `program`. `status`: `published` (default) | `draft`; drafts are
+never returned by the public endpoints. `pagePath` is the address of the course's page; left
+empty, a university course gets one under its level (`/study/undergraduate-courses/<slug>`,
+`/study/postgraduate-courses/<slug>`, `/study/research-degrees/<slug>`, else
+`/study/find-a-course/<slug>`). The frontend draws that page from the record with the course
+template page (`/study/course-detail`): `image` is its banner, `facts` the key facts bar,
+`sections` the side list and its parts, `faqs` the questions. `hoverImage` is the picture
+behind the course's row in Find a Course.
 
-- `GET /api/courses?kind=&level=&mode=&location=&discipline=&audience=&search=` (public)
-  → `{ items, total, page, pages }` ordered by `order` then title. `mode` filters `studyMode`.
-  Text filters match the whole value ignoring case. **Default page size is 100** (the frontend
-  shows them all); `page` and `limit` still work.
-- `GET /api/courses/:slug` (public) → `{ course }`.
-- CRUD on `/api/admin/courses` (editor+) → `{ course }`. `title` required on create.
+`sections[].body` and `faqs[].answer` are HTML, cleaned on save (`services/richText.js`):
+headings, paragraphs, lists, tables, quotes, links and images only. Empty facts, sections and
+questions are dropped. At most 30 of each.
+
+- `GET /api/courses?kind=&level=&mode=&location=&discipline=&audience=&path=&search=` (public)
+  → `{ items, total, page, pages }`, published courses only, ordered by `order` then title.
+  `mode` filters `studyMode`, `path` matches `pagePath` exactly. Text filters match the
+  whole value ignoring case. **Default page size is 100** (the frontend shows them all); `page`
+  and `limit` still work.
+- `GET /api/courses/:slug` (public) → `{ course }`; `404` for a draft.
+- CRUD on `/api/admin/courses` (editor+) → `{ course }`. `title` required on create. The admin
+  list also takes `status`.
 
 ## People
 
@@ -492,15 +513,21 @@ public access. Files are uploaded through this API and served through it.
 1. `POST /api/media/upload?filename=hero.jpg&folder=pages/home` with the file itself as the body
    and its type as `Content-Type` (for example `image/jpeg`).
 
-   → `{ "key": "pages/home/1764-ab12cd34-hero.jpg", "url": "https://<api>/api/media/file/pages/home/1764-ab12cd34-hero.jpg", "size": 123456 }`
+   → `{ "key": "pages/home/1764-ab12cd34-hero.webp", "url": "https://<api>/api/media/file/pages/home/1764-ab12cd34-hero.webp", "size": 123456, "mimeType": "image/webp", "width": 2560, "height": 1707 }`
 
-   `400` for a missing file name, an empty file, images over 5 MB, other files over 25 MB, or a
-   type that is not allowed (jpeg, png, webp, avif, gif, svg, pdf, mp4, webm). `503 { error }`
-   when the AWS variables are not set.
+   Photos (jpeg, png, webp, avif) are stored as WebP at quality 82, turned upright and scaled
+   down to 2560px wide at most, so the key ends in `.webp` and `size`, `mimeType`, `width` and
+   `height` describe the stored file; record those in step 3. GIF, SVG and other files are
+   stored as they are (`width` and `height` are `null`). Every object is stored with
+   `Cache-Control: public, max-age=31536000, immutable` (keys are never reused).
+
+   `400` for a missing file name, an empty file, an image that cannot be read, images over 5 MB,
+   other files over 25 MB, or a type that is not allowed (jpeg, png, webp, avif, gif, svg, pdf,
+   mp4, webm). `503 { error }` when the AWS variables are not set.
 
 2. `GET /api/media/file/<key>` (public) is the permanent address of a library file. It answers
    `302` to a presigned link on the bucket that lasts an hour (`Cache-Control: public,
-   max-age=3000`, `Cross-Origin-Resource-Policy: cross-origin`). `404` for a key that is not in
+max-age=3000`, `Cross-Origin-Resource-Policy: cross-origin`). `404` for a key that is not in
    the media library, so other files in the bucket are never reachable. `503` without the AWS
    variables.
 
@@ -931,7 +958,7 @@ fails the admin request.
 
 | Missing                              | Behaviour                                                                                                                                                                                   |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AWS variables                        | `POST /api/media/upload` → `503 { error }`                                                                                                                                                 |
+| AWS variables                        | `POST /api/media/upload` → `503 { error }`                                                                                                                                                  |
 | `SMTP_USER` / `SMTP_PASS`            | emails are logged and skipped, `emailStatus: "skipped"`. On a developer machine (not production, `FRONTEND_URL` unset or localhost) donor verify and reset codes are printed to the console |
 | `STRIPE_SECRET_KEY`                  | checkout → `503 { error }`; session lookup shows stored state                                                                                                                               |
 | `STRIPE_WEBHOOK_SECRET`              | webhook → `503 { error }`                                                                                                                                                                   |

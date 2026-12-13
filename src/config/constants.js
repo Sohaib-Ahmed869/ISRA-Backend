@@ -57,6 +57,7 @@ module.exports = {
   EVENT_LOCATIONS: ['sydney', 'melbourne', 'online'],
   ARTICLE_TYPES: ['article', 'publication', 'journal'],
   COURSE_KINDS: ['university', 'program'],
+  COURSE_STATUSES: ['published', 'draft'],
   PERSON_GROUPS: ['research', 'board', 'staff'],
   NAVIGATION_KEYS: ['header', 'footer', 'bottomBar'],
   NAVIGATION_MAX_DEPTH: 4,

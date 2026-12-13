@@ -1,9 +1,37 @@
 const { Schema, model } = require('mongoose');
-const { COURSE_KINDS } = require('../config/constants');
+const { COURSE_KINDS, COURSE_STATUSES } = require('../config/constants');
+const { defaultPagePath } = require('../services/coursePath');
+
+// One line of the key facts bar under a course's banner ("Duration", "Minimum 0.5 years ...").
+const factSchema = new Schema(
+  {
+    label: { type: String, trim: true, default: '' },
+    value: { type: String, trim: true, default: '' },
+  },
+  { _id: false },
+);
+
+// One part of the course page: its name in the side list and its rich text (HTML).
+const sectionSchema = new Schema(
+  {
+    title: { type: String, trim: true, default: '' },
+    body: { type: String, default: '' },
+  },
+  { _id: false },
+);
+
+const faqSchema = new Schema(
+  {
+    question: { type: String, trim: true, default: '' },
+    answer: { type: String, default: '' },
+  },
+  { _id: false },
+);
 
 const courseSchema = new Schema(
   {
     kind: { type: String, enum: COURSE_KINDS, default: 'university', index: true },
+    status: { type: String, enum: COURSE_STATUSES, default: 'published', index: true },
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     level: { type: String, trim: true, default: '' },
@@ -13,13 +41,27 @@ const courseSchema = new Schema(
     audience: { type: String, trim: true, default: '' },
     duration: { type: String, trim: true, default: '' },
     summary: { type: String, trim: true, default: '' },
+    // The course's picture: its page banner.
     image: { type: String, trim: true, default: '' },
-    // Path of the CMS page that holds the full course or program detail.
+    // The picture behind its row in Find a Course while the pointer is on it.
+    hoverImage: { type: String, trim: true, default: '' },
+    // Address of the course page. Left empty, it is made from the level and the slug.
     pagePath: { type: String, trim: true, default: '' },
     order: { type: Number, default: 0 },
+    // The course page (drawn with the Undergraduate Certificate design as its template).
+    eyebrow: { type: String, trim: true, default: '' },
+    intakeNote: { type: String, trim: true, default: '' },
+    facts: { type: [factSchema], default: [] },
+    sections: { type: [sectionSchema], default: [] },
+    faqs: { type: [faqSchema], default: [] },
   },
   { timestamps: true },
 );
+
+// A university course without an address of its own gets one under its level.
+courseSchema.pre('validate', function setPagePath() {
+  if (!this.pagePath) this.pagePath = defaultPagePath(this);
+});
 
 courseSchema.index(
   { title: 'text', summary: 'text', discipline: 'text' },

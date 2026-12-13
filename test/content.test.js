@@ -1,6 +1,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { setup, teardown, stubFetch } = require('./helpers');
+const sharp = require('sharp');
 const { setS3Client } = require('../src/config/s3');
 
 let ctx;
@@ -744,19 +745,59 @@ test('media: upload is 503 without S3, rejects big images, odd types and visitor
   await upload(ctx.request, {}).expect(401);
 });
 
-test('media: upload stores the file in the private bucket through the API', async (t) => {
+/** A real JPEG of the given size, made on the spot. */
+const jpeg = (width, height) =>
+  sharp({ create: { width, height, channels: 3, background: { r: 194, g: 32, b: 50 } } })
+    .jpeg({ quality: 95 })
+    .toBuffer();
+
+test('media: a photo is stored in the private bucket as WebP, scaled down, through the API', async (t) => {
   const sent = [];
   withS3(t, { send: async (command) => sent.push(command.input) });
 
-  const res = await upload(ctx.asEditor, { folder: 'Pages/Home' }).expect(200);
-  assert.match(res.body.key, /^pages\/home\/\d+-[0-9a-f]{8}-hero-image\.jpg$/);
+  const body = await jpeg(3000, 2000);
+  const res = await upload(ctx.asEditor, { folder: 'Pages/Home', body }).expect(200);
+  assert.match(res.body.key, /^pages\/home\/\d+-[0-9a-f]{8}-hero-image\.webp$/);
   // The permanent address is on this API, never the bucket's.
   assert.match(res.body.url, new RegExp(`/api/media/file/${res.body.key}$`));
+  assert.equal(res.body.mimeType, 'image/webp');
+  assert.equal(res.body.width, 2560);
+  assert.equal(res.body.height, 1707);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].Bucket, 'isra-test-bucket');
   assert.equal(sent[0].Key, res.body.key);
-  assert.equal(sent[0].ContentType, 'image/jpeg');
-  assert.equal(sent[0].Body.toString(), 'fake image bytes');
+  assert.equal(sent[0].ContentType, 'image/webp');
+  assert.equal(sent[0].CacheControl, 'public, max-age=31536000, immutable');
+  assert.equal(res.body.size, sent[0].Body.length);
+  const stored = await sharp(sent[0].Body).metadata();
+  assert.equal(stored.format, 'webp');
+  assert.equal(stored.width, 2560);
+});
+
+test('media: drawings and other files are stored as they are; an unreadable photo is refused', async (t) => {
+  const sent = [];
+  withS3(t, { send: async (command) => sent.push(command.input) });
+
+  const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
+  const res = await upload(ctx.asEditor, {
+    type: 'image/svg+xml',
+    filename: 'logo.svg',
+    body: svg,
+  }).expect(200);
+  assert.match(res.body.key, /-logo\.svg$/);
+  assert.equal(res.body.mimeType, 'image/svg+xml');
+  assert.equal(sent[0].ContentType, 'image/svg+xml');
+  assert.equal(sent[0].Body.toString(), svg.toString());
+
+  const pdf = await upload(ctx.asEditor, {
+    type: 'application/pdf',
+    filename: 'report.pdf',
+  }).expect(200);
+  assert.match(pdf.body.key, /-report\.pdf$/);
+
+  const bad = await upload(ctx.asEditor, { body: Buffer.from('not a photo') }).expect(400);
+  assert.equal(bad.body.error, 'This image could not be read');
+  assert.equal(sent.length, 2);
 });
 
 test('media: a file address redirects to a short lived presigned link, only for library files', async (t) => {

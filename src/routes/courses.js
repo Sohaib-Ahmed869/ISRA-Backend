@@ -6,10 +6,17 @@ const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter, escapeRegex } = require('../utils/paginate');
 const { createError } = require('../utils/httpError');
 const { revalidate, TAGS } = require('../services/revalidate');
-const { COURSE_KINDS, MAX_PAGE_SIZE } = require('../config/constants');
+const { cleanHtml } = require('../services/richText');
+const { COURSE_KINDS, COURSE_STATUSES, MAX_PAGE_SIZE } = require('../config/constants');
+
+const MAX_PARTS = 30;
+const factSchema = z.object({ label: optionalText, value: optionalText });
+const sectionSchema = z.object({ title: optionalText, body: optionalText });
+const faqSchema = z.object({ question: optionalText, answer: optionalText });
 
 const createSchema = z.object({
   kind: z.enum(COURSE_KINDS).optional(),
+  status: z.enum(COURSE_STATUSES).optional(),
   title: z.string().trim().min(1, 'Title is required'),
   slug: optionalText,
   level: optionalText,
@@ -20,9 +27,37 @@ const createSchema = z.object({
   duration: optionalText,
   summary: optionalText,
   image: optionalText,
+  hoverImage: optionalText,
   pagePath: optionalText,
   order: z.number().int().optional(),
+  eyebrow: optionalText,
+  intakeNote: optionalText,
+  facts: z.array(factSchema).max(MAX_PARTS).optional(),
+  sections: z.array(sectionSchema).max(MAX_PARTS).optional(),
+  faqs: z.array(faqSchema).max(MAX_PARTS).optional(),
 });
+
+/**
+ * Rich text is cleaned before it is stored (services/richText.js), and empty facts, sections
+ * and questions are dropped, so the course page never shows a blank part.
+ */
+function prepare(body) {
+  if (body.facts) body.facts = body.facts.filter((fact) => fact.label || fact.value);
+  if (body.sections) {
+    body.sections = body.sections
+      .map((section) => ({ title: section.title ?? '', body: cleanHtml(section.body) }))
+      .filter((section) => section.title || section.body);
+  }
+  if (body.faqs) {
+    body.faqs = body.faqs
+      .map((faq) => ({ question: faq.question ?? '', answer: cleanHtml(faq.answer) }))
+      .filter((faq) => faq.question);
+  }
+  if (body.pagePath !== undefined) {
+    const path = String(body.pagePath).trim();
+    body.pagePath = path ? `/${path.replace(/^\/+|\/+$/g, '')}` : '';
+  }
+}
 
 const SORT = { order: 1, title: 1 };
 
@@ -38,6 +73,8 @@ const TEXT_FILTERS = {
 function buildFilter(query) {
   const filter = {};
   if (COURSE_KINDS.includes(query.kind)) filter.kind = query.kind;
+  if (COURSE_STATUSES.includes(query.status)) filter.status = query.status;
+  if (typeof query.path === 'string' && query.path.trim()) filter.pagePath = query.path.trim();
   for (const [param, field] of Object.entries(TEXT_FILTERS)) {
     const value = typeof query[param] === 'string' ? query[param].trim() : '';
     if (value) filter[field] = new RegExp(`^${escapeRegex(value)}$`, 'i');
@@ -55,7 +92,8 @@ const publicRouter = Router();
 
 publicRouter.get('/', async (req, res) => {
   const paging = parsePaging(req.query, MAX_PAGE_SIZE);
-  const filter = buildFilter(req.query);
+  // Drafts are never public.
+  const filter = { ...buildFilter(req.query), status: 'published' };
   const [items, total] = await Promise.all([
     Course.find(filter).sort(SORT).skip(paging.skip).limit(paging.limit),
     Course.countDocuments(filter),
@@ -64,7 +102,10 @@ publicRouter.get('/', async (req, res) => {
 });
 
 publicRouter.get('/:slug', async (req, res) => {
-  const course = await Course.findOne({ slug: String(req.params.slug).toLowerCase() });
+  const course = await Course.findOne({
+    slug: String(req.params.slug).toLowerCase(),
+    status: 'published',
+  });
   if (!course) throw createError(404, 'Course not found');
   res.json({ course: serialize(course) });
 });
@@ -79,6 +120,7 @@ const adminRouter = crudRouter({
   createSchema,
   slugFrom: 'title',
   filters: buildFilter,
+  prepare,
   sort: SORT,
   afterChange: (doc, previous) =>
     revalidate({
