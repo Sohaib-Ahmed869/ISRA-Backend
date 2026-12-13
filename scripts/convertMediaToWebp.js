@@ -6,7 +6,9 @@
 //   node scripts/convertMediaToWebp.js --apply   converts and records the new details
 //
 // Uses MONGODB_URI and the AWS variables from .env. Safe to run twice: a file already stored as
-// WebP is skipped.
+// WebP is skipped, and so is a photo that WebP would not make smaller. Before a file is replaced
+// its original is kept in the same private bucket under originals/<key> (never served: the
+// file route only serves keys in the media library), so any picture can be put back.
 require('dotenv').config({ quiet: true });
 
 const { GetObjectCommand, PutObjectCommand } = require('@aws-sdk/client-s3');
@@ -34,8 +36,8 @@ async function main() {
     );
     const body = Buffer.from(await object.Body.transformToByteArray());
     const webp = await toWebp(body, object.ContentType || media.mimeType);
-    // Not a photo, or already WebP and no larger than needed.
-    if (!webp || webp.body === body) continue;
+    // Not a photo, already WebP and no larger than needed, or not smaller as WebP.
+    if (!webp || webp.body === body || webp.body.length >= body.length) continue;
     before += body.length;
     after += webp.body.length;
     changed += 1;
@@ -44,6 +46,14 @@ async function main() {
         `(${webp.width}x${webp.height})`,
     );
     if (!APPLY) continue;
+    await s3.client.send(
+      new PutObjectCommand({
+        Bucket: s3.bucket,
+        Key: `originals/${media.key}`,
+        ContentType: object.ContentType || media.mimeType,
+        Body: body,
+      }),
+    );
     await s3.client.send(
       new PutObjectCommand({
         Bucket: s3.bucket,
