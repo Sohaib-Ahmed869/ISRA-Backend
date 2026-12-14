@@ -88,7 +88,7 @@
     "summary": "Build a strong foundation across classical Islamic disciplines, contemporary Islamic Studies and Arabic. Develop the knowledge and academic skills to engage more deeply with Islam while exploring its place within contemporary society.",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
     "pagePath": "/study/undergraduate-courses/bachelor-of-islamic-studies",
-    "order": 20
+    "order": 40
   },
   {
     "kind": "university",
@@ -140,7 +140,7 @@
     "discipline": "Islamic Studies",
     "location": "Sydney",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
-    "order": 30,
+    "order": 50,
     "closingHeading": "Talk to us before planning your subjects",
     "closingText": "The subjects you choose during your Bachelor can matter for later study. Read the pathway brochure and make an enquiry to discuss your goals and the study planning involved.",
     "closingImage": "/media/f/edb1eb57c78e7685.webp"
@@ -156,7 +156,7 @@
     "summary": "Develop the grammatical foundations needed to understand Arabic structure and engage more confidently with the Quran, Hadith and other Arabic texts.",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
     "pagePath": "/study/undergraduate-courses/undergraduate-certificate-in-arabic-grammar",
-    "order": 40
+    "order": 30
   },
   {
     "kind": "university",
@@ -169,7 +169,7 @@
     "summary": "Develop practical skills in Arabic reading, writing, speaking and listening while building a stronger understanding of the language and its cultural context.",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
     "pagePath": "/study/undergraduate-courses/undergraduate-certificate-in-arabic-language",
-    "order": 50
+    "order": 20
   },
   {
     "kind": "university",
