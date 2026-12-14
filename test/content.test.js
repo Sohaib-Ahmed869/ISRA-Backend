@@ -422,6 +422,36 @@ test('courses: filters by kind, level, mode and location', async () => {
   );
 });
 
+test('courses: the closing section fields are saved, shown and cleared', async () => {
+  const closing = {
+    closingHeading: 'Take time to understand the language more deeply',
+    closingText: 'Talk to us about your Arabic learning.',
+    closingImage: '/media/f/closing.webp',
+  };
+  const created = await ctx.asEditor
+    .post('/api/admin/courses')
+    .send({ title: 'Closing Section Course', status: 'published', ...closing })
+    .expect(201);
+  const detail = await ctx.request.get('/api/courses/closing-section-course').expect(200);
+  for (const [key, value] of Object.entries(closing)) {
+    assert.equal(detail.body.course[key], value);
+  }
+  const cleared = await ctx.asEditor
+    .put(`/api/admin/courses/${created.body.course.id}`)
+    .send({ closingHeading: '' })
+    .expect(200);
+  assert.equal(cleared.body.course.closingHeading, '');
+  assert.equal(cleared.body.course.closingText, closing.closingText);
+  const plain = await ctx.asEditor
+    .post('/api/admin/courses')
+    .send({ title: 'No Closing Course', status: 'published' })
+    .expect(201);
+  assert.equal(plain.body.course.closingHeading, '');
+  for (const course of [created, plain]) {
+    await ctx.asEditor.delete(`/api/admin/courses/${course.body.course.id}`).expect(200);
+  }
+});
+
 // ---------------------------------------------------------------------------------------------
 // People
 // ---------------------------------------------------------------------------------------------

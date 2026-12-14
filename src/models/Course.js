@@ -54,6 +54,11 @@ const courseSchema = new Schema(
     facts: { type: [factSchema], default: [] },
     sections: { type: [sectionSchema], default: [] },
     faqs: { type: [faqSchema], default: [] },
+    // The closing section near the end of the course page (heading, text and picture beside
+    // the Enquire and Apply buttons). Left without a heading, the section is not shown.
+    closingHeading: { type: String, trim: true, default: '' },
+    closingText: { type: String, trim: true, default: '' },
+    closingImage: { type: String, trim: true, default: '' },
   },
   { timestamps: true },
 );

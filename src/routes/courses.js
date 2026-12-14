@@ -35,6 +35,9 @@ const createSchema = z.object({
   facts: z.array(factSchema).max(MAX_PARTS).optional(),
   sections: z.array(sectionSchema).max(MAX_PARTS).optional(),
   faqs: z.array(faqSchema).max(MAX_PARTS).optional(),
+  closingHeading: optionalText,
+  closingText: optionalText,
+  closingImage: optionalText,
 });
 
 /**

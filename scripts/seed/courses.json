@@ -140,7 +140,10 @@
     "discipline": "Islamic Studies",
     "location": "Sydney",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
-    "order": 30
+    "order": 30,
+    "closingHeading": "Talk to us before planning your subjects",
+    "closingText": "The subjects you choose during your Bachelor can matter for later study. Read the pathway brochure and make an enquiry to discuss your goals and the study planning involved.",
+    "closingImage": "/media/f/edb1eb57c78e7685.webp"
   },
   {
     "kind": "university",
@@ -322,7 +325,10 @@
     ],
     "slug": "graduate-diploma-of-classical-arabic",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
-    "order": 120
+    "order": 120,
+    "closingHeading": "Take time to understand the language more deeply",
+    "closingText": "Talk to us about your Arabic learning, or begin your application through Charles Sturt University.",
+    "closingImage": "/media/f/edb1eb57c78e7685.webp"
   },
   {
     "kind": "university",
@@ -404,6 +410,9 @@
     ],
     "slug": "graduate-diploma-of-islamic-studies",
     "hoverImage": "/media/f/e68f618f338d7c12.webp",
-    "order": 130
+    "order": 130,
+    "closingHeading": "Make room for deeper Islamic learning",
+    "closingText": "Ask us about the diploma, discuss your study goals or begin your application through Charles Sturt University.",
+    "closingImage": "/media/f/edb1eb57c78e7685.webp"
   }
 ]

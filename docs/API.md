@@ -467,7 +467,10 @@ Download PDF buttons use `pdf`.
   "facts": [{ "label": "Duration", "value": "Minimum 0.5 years
 Maximum 1 year" }],
   "sections": [{ "title": "Overview", "body": "<h2>...</h2><p>...</p>" }],
-  "faqs": [{ "question": "...", "answer": "<p>...</p>" }]
+  "faqs": [{ "question": "...", "answer": "<p>...</p>" }],
+  "closingHeading": "",
+  "closingText": "",
+  "closingImage": ""
 }
 ```
 
@@ -478,7 +481,8 @@ empty, a university course gets one under its level (`/study/undergraduate-cours
 `/study/find-a-course/<slug>`). The frontend draws that page from the record with the course
 template page (`/study/course-detail`): `image` is its banner, `facts` the key facts bar,
 `sections` the side list and its parts, `faqs` the questions. `hoverImage` is the picture
-behind the course's row in Find a Course.
+behind the course's row in Find a Course. `closingHeading`, `closingText` and `closingImage` fill
+the closing section near the end of the page; a course without a `closingHeading` has none.
 
 `sections[].body` and `faqs[].answer` are HTML, cleaned on save (`services/richText.js`):
 headings, paragraphs, lists, tables, quotes, links and images only. Empty facts, sections and
