@@ -311,7 +311,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -452,7 +452,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -631,7 +631,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -759,7 +759,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -831,7 +831,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -903,7 +903,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -1067,7 +1067,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "full"
       },
       {
@@ -1224,7 +1224,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -1300,7 +1300,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -1367,7 +1367,7 @@
         "type": "text",
         "required": true,
         "options": [],
-        "placeholder": "Sarah Mansour",
+        "placeholder": "Your name",
         "width": "half"
       },
       {
@@ -1443,7 +1443,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -1545,7 +1545,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -1630,7 +1630,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
@@ -1690,7 +1690,7 @@
         "type": "email",
         "required": true,
         "options": [],
-        "placeholder": "Enter your email adress",
+        "placeholder": "Enter your email address",
         "width": "full"
       },
       {
