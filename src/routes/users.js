@@ -32,6 +32,9 @@ const createSchema = z.object({
 });
 
 const updateSchema = createSchema.partial();
+const revokeSchema = z.object({ reason: z.string().trim().max(200).optional() });
+
+const isSelf = (req, user) => String(user._id) === String(req.user._id);
 
 async function load(id) {
   const user = await User.findById(id);
@@ -46,10 +49,15 @@ async function checkRole(key) {
   return role.key;
 }
 
-async function assertNotLastAdmin(user) {
+// Someone must always be able to manage users: another super admin whose access is not revoked.
+async function assertNotLastAdmin(user, action = 'removed or demoted') {
   if (!isSuperAdmin(user.role)) return;
-  const otherAdmins = await User.countDocuments({ role: SUPER_ADMIN_ROLE, _id: { $ne: user._id } });
-  if (!otherAdmins) throw createError(409, 'The last super admin cannot be removed or demoted');
+  const otherAdmins = await User.countDocuments({
+    role: SUPER_ADMIN_ROLE,
+    revokedAt: null,
+    _id: { $ne: user._id },
+  });
+  if (!otherAdmins) throw createError(409, `The last super admin cannot be ${action}`);
 }
 
 // Stored role keys that mean the role asked for (content-manager also finds legacy editors).
@@ -74,6 +82,7 @@ async function withRoles(users) {
       ...serialize(user),
       role: currentKey(user.role),
       roleName: role ? role.name : 'No role',
+      status: user.revokedAt ? 'revoked' : 'active',
     };
   });
   return Array.isArray(users) ? out : out[0];
@@ -83,15 +92,23 @@ router.get('/', async (req, res) => {
   const paging = parsePaging(req.query, ADMIN_PAGE_SIZE);
   const filter = searchFilter(req.query.search, ['name', 'email']) || {};
   if (req.query.role) filter.role = roleFilter(String(req.query.role));
+  if (req.query.status === 'revoked') filter.revokedAt = { $ne: null };
+  if (req.query.status === 'active') filter.revokedAt = null;
   const [items, total] = await Promise.all([
-    User.find(filter).sort({ name: 1 }).skip(paging.skip).limit(paging.limit),
+    User.find(filter)
+      .populate('revokedBy', 'name')
+      .sort({ name: 1 })
+      .skip(paging.skip)
+      .limit(paging.limit),
     User.countDocuments(filter),
   ]);
   res.json(paged(await withRoles(items), total, paging));
 });
 
 router.get('/:id', async (req, res) => {
-  res.json({ user: await withRoles(await load(req.params.id)) });
+  const user = await load(req.params.id);
+  await user.populate('revokedBy', 'name');
+  res.json({ user: await withRoles(user) });
 });
 
 router.post('/', validate(createSchema), async (req, res) => {
@@ -112,16 +129,42 @@ router.put('/:id', validate(updateSchema), async (req, res) => {
     if (rest.role !== SUPER_ADMIN_ROLE) await assertNotLastAdmin(user);
   }
   user.set(rest);
-  if (plain) user.passwordHash = await bcrypt.hash(plain, BCRYPT_ROUNDS);
+  if (plain) {
+    user.passwordHash = await bcrypt.hash(plain, BCRYPT_ROUNDS);
+    // A password set for someone else signs them out everywhere; your own session stays.
+    if (!isSelf(req, user)) user.passwordChangedAt = new Date();
+  }
+  await user.save();
+  res.json({ user: await withRoles(user) });
+});
+
+// Takes away CMS access without deleting the account: sign in is refused and every open
+// session ends on its next request. Restoring gives it back.
+router.post('/:id/revoke', validate(revokeSchema), async (req, res) => {
+  const user = await load(req.params.id);
+  if (isSelf(req, user)) throw createError(409, 'You cannot revoke your own access');
+  if (user.revokedAt) throw createError(409, 'This account is already revoked');
+  await assertNotLastAdmin(user, 'revoked');
+  user.revokedAt = new Date();
+  user.revokedBy = req.user._id;
+  user.revokeReason = req.body.reason || '';
+  await user.save();
+  await user.populate('revokedBy', 'name');
+  res.json({ user: await withRoles(user) });
+});
+
+router.post('/:id/restore', async (req, res) => {
+  const user = await load(req.params.id);
+  user.revokedAt = null;
+  user.revokedBy = null;
+  user.revokeReason = '';
   await user.save();
   res.json({ user: await withRoles(user) });
 });
 
 router.delete('/:id', async (req, res) => {
   const user = await load(req.params.id);
-  if (String(user._id) === String(req.user._id)) {
-    throw createError(409, 'You cannot delete your own account');
-  }
+  if (isSelf(req, user)) throw createError(409, 'You cannot delete your own account');
   await assertNotLastAdmin(user);
   await user.deleteOne();
   res.json({ ok: true });
