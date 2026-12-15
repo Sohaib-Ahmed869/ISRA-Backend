@@ -140,6 +140,23 @@ module.exports = {
   ARTICLE_TYPES: ['article', 'publication', 'journal'],
   COURSE_KINDS: ['university', 'program'],
   COURSE_STATUSES: ['published', 'draft'],
+  // The designs a part of a course page section can take, each drawn once in the Figma course
+  // template (Study > Course detail): text, a ticked feature list, the subject table, the key
+  // dates table, questions that open, numbered steps, people, grey cards, a quote, the dark
+  // picture card with a button, and a row of buttons.
+  COURSE_PART_DESIGNS: [
+    'text',
+    'features',
+    'table',
+    'dates',
+    'accordion',
+    'steps',
+    'people',
+    'cards',
+    'quote',
+    'card',
+    'buttons',
+  ],
   PERSON_GROUPS: ['research', 'board', 'staff'],
   NAVIGATION_KEYS: ['header', 'footer', 'bottomBar'],
   NAVIGATION_MAX_DEPTH: 4,

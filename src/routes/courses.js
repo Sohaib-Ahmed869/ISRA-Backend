@@ -9,11 +9,35 @@ const { createError } = require('../utils/httpError');
 const { revalidate, TAGS } = require('../services/revalidate');
 const { addPathRedirect } = require('../services/redirects');
 const { cleanHtml } = require('../services/richText');
-const { COURSE_KINDS, COURSE_STATUSES, MAX_PAGE_SIZE } = require('../config/constants');
+const {
+  COURSE_KINDS,
+  COURSE_STATUSES,
+  COURSE_PART_DESIGNS,
+  MAX_PAGE_SIZE,
+} = require('../config/constants');
 
 const MAX_PARTS = 30;
 const factSchema = z.object({ label: optionalText, value: optionalText });
-const sectionSchema = z.object({ title: optionalText, body: optionalText });
+const itemSchema = z.object({ title: optionalText, text: optionalText, image: optionalText });
+const buttonSchema = z.object({ label: optionalText, url: optionalText });
+const partSchema = z.object({
+  design: z.enum(COURSE_PART_DESIGNS).optional(),
+  heading: optionalText,
+  text: optionalText,
+  image: optionalText,
+  caption: optionalText,
+  items: z.array(itemSchema).max(MAX_PARTS).optional(),
+  buttons: z.array(buttonSchema).max(MAX_PARTS).optional(),
+});
+const sectionSchema = z.object({
+  title: optionalText,
+  label: optionalText,
+  heading: optionalText,
+  intro: optionalText,
+  image: optionalText,
+  parts: z.array(partSchema).max(MAX_PARTS).optional(),
+  body: optionalText,
+});
 const faqSchema = z.object({ question: optionalText, answer: optionalText });
 
 const createSchema = z.object({
@@ -42,6 +66,45 @@ const createSchema = z.object({
   closingImage: optionalText,
 });
 
+/** A part with its rich text cleaned and its empty list entries and buttons dropped. */
+function preparePart(part) {
+  return {
+    design: part.design ?? 'text',
+    heading: part.heading ?? '',
+    text: cleanHtml(part.text),
+    image: part.image ?? '',
+    caption: part.caption ?? '',
+    items: (part.items ?? [])
+      .map((item) => ({
+        title: item.title ?? '',
+        text: cleanHtml(item.text),
+        image: item.image ?? '',
+      }))
+      .filter((item) => item.title || item.text || item.image),
+    buttons: (part.buttons ?? [])
+      .map((button) => ({ label: button.label ?? '', url: button.url ?? '' }))
+      .filter((button) => button.label),
+  };
+}
+
+const partHasContent = (part) =>
+  Boolean(part.heading || part.text || part.image || part.items.length || part.buttons.length);
+
+function prepareSection(section) {
+  return {
+    title: section.title ?? '',
+    label: section.label ?? '',
+    heading: section.heading ?? '',
+    intro: cleanHtml(section.intro),
+    image: section.image ?? '',
+    parts: (section.parts ?? []).map(preparePart).filter(partHasContent),
+    body: cleanHtml(section.body),
+  };
+}
+
+const sectionHasContent = (section) =>
+  Boolean(section.title || section.heading || section.parts.length || section.body);
+
 /**
  * Rich text is cleaned before it is stored (services/richText.js), and empty facts, sections
  * and questions are dropped, so the course page never shows a blank part.
@@ -49,9 +112,7 @@ const createSchema = z.object({
 function prepare(body) {
   if (body.facts) body.facts = body.facts.filter((fact) => fact.label || fact.value);
   if (body.sections) {
-    body.sections = body.sections
-      .map((section) => ({ title: section.title ?? '', body: cleanHtml(section.body) }))
-      .filter((section) => section.title || section.body);
+    body.sections = body.sections.map(prepareSection).filter(sectionHasContent);
   }
   if (body.faqs) {
     body.faqs = body.faqs

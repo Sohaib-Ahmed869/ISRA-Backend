@@ -527,7 +527,27 @@ Download PDF buttons use `pdf`.
   "intakeNote": "Applications open for Session 1",
   "facts": [{ "label": "Duration", "value": "Minimum 0.5 years
 Maximum 1 year" }],
-  "sections": [{ "title": "Overview", "body": "<h2>...</h2><p>...</p>" }],
+  "sections": [
+    {
+      "title": "Overview",
+      "label": "Why this course",
+      "heading": "Build the foundations before deciding how far you want to take them.",
+      "intro": "<p>...</p>",
+      "image": "/media/f/....webp",
+      "parts": [
+        {
+          "design": "features",
+          "heading": "",
+          "text": "",
+          "image": "",
+          "caption": "",
+          "items": [{ "title": "Broad foundation", "text": "<p>...</p>", "image": "" }],
+          "buttons": [{ "label": "Explore Scholarships", "url": "/donate/scholarships" }]
+        }
+      ],
+      "body": ""
+    }
+  ],
   "faqs": [{ "question": "...", "answer": "<p>...</p>" }],
   "closingHeading": "",
   "closingText": "",
@@ -545,9 +565,22 @@ template page (`/study/course-detail`): `image` is its banner, `facts` the key f
 behind the course's row in Find a Course. `closingHeading`, `closingText` and `closingImage` fill
 the closing section near the end of the page; a course without a `closingHeading` has none.
 
-`sections[].body` and `faqs[].answer` are HTML, cleaned on save (`services/richText.js`):
-headings, paragraphs, lists, tables, quotes, links and images only. Empty facts, sections and
-questions are dropped. At most 30 of each.
+A section is a name in the side list (`title`), the small red label over its heading (`label`,
+the name when empty), `heading`, `intro`, a picture beside them (`image`) and its `parts`. Each
+part is drawn in one of the Figma course template's designs (`design`, constants
+`COURSE_PART_DESIGNS`): `text` (heading and rich text), `features` (ticked list, two columns),
+`table` (the subject table, from the HTML table in `text`), `dates` (the key dates table, same),
+`accordion` (questions that open: `items[].title` and `.text`), `steps` (numbered steps),
+`people` (`items[].title` name, `.text` role, `.image` photo), `cards` (grey cards with an
+icon), `quote` (`text` the quote, `heading` the name, `caption` the role, `image` the photo),
+`card` (the dark picture card: `heading`, `text`, `image`, `buttons`) and `buttons` (a row of
+outline buttons). A section saved before parts existed keeps its rich text in `body` and is
+drawn as before.
+
+`intro`, `body`, part `text`, item `text` and `faqs[].answer` are HTML, cleaned on save
+(`services/richText.js`): headings, paragraphs, lists, tables, quotes, links and images only.
+Empty facts, sections, parts, list entries, buttons and questions are dropped. At most 30 of
+each.
 
 - `GET /api/courses?kind=&level=&mode=&location=&discipline=&audience=&path=&search=` (public)
   → `{ items, total, page, pages }`, published courses only, ordered by `order` then title.

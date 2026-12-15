@@ -1,5 +1,5 @@
 const { Schema, model } = require('mongoose');
-const { COURSE_KINDS, COURSE_STATUSES } = require('../config/constants');
+const { COURSE_KINDS, COURSE_STATUSES, COURSE_PART_DESIGNS } = require('../config/constants');
 const { defaultPagePath } = require('../services/coursePath');
 
 // One line of the key facts bar under a course's banner ("Duration", "Minimum 0.5 years ...").
@@ -11,10 +11,50 @@ const factSchema = new Schema(
   { _id: false },
 );
 
-// One part of the course page: its name in the side list and its rich text (HTML).
+// One entry of a part's list: a feature, a question, a step, a person, a card.
+const itemSchema = new Schema(
+  {
+    title: { type: String, trim: true, default: '' },
+    text: { type: String, default: '' },
+    image: { type: String, trim: true, default: '' },
+  },
+  { _id: false },
+);
+
+const buttonSchema = new Schema(
+  {
+    label: { type: String, trim: true, default: '' },
+    url: { type: String, trim: true, default: '' },
+  },
+  { _id: false },
+);
+
+// One part of a section, drawn in one of the Figma designs (COURSE_PART_DESIGNS): its heading,
+// text (rich text, or a table for the two table designs), picture, caption, list and buttons.
+const partSchema = new Schema(
+  {
+    design: { type: String, enum: COURSE_PART_DESIGNS, default: 'text' },
+    heading: { type: String, trim: true, default: '' },
+    text: { type: String, default: '' },
+    image: { type: String, trim: true, default: '' },
+    caption: { type: String, trim: true, default: '' },
+    items: { type: [itemSchema], default: [] },
+    buttons: { type: [buttonSchema], default: [] },
+  },
+  { _id: false },
+);
+
+// One part of the course page: its name in the side list, the small red label over its heading
+// (the name when left empty), heading, intro, picture beside them and its parts. A section
+// written before parts existed keeps its rich text (body), shown as before.
 const sectionSchema = new Schema(
   {
     title: { type: String, trim: true, default: '' },
+    label: { type: String, trim: true, default: '' },
+    heading: { type: String, trim: true, default: '' },
+    intro: { type: String, default: '' },
+    image: { type: String, trim: true, default: '' },
+    parts: { type: [partSchema], default: [] },
     body: { type: String, default: '' },
   },
   { _id: false },

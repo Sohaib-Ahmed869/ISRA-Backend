@@ -452,6 +452,50 @@ test('courses: the closing section fields are saved, shown and cleared', async (
   }
 });
 
+test('courses: a section keeps its label, heading, picture and designed parts', async () => {
+  const section = {
+    title: 'Overview',
+    label: 'Why this course',
+    heading: 'Build the foundations.',
+    intro: '<p>A first step.</p><script>alert(1)</script>',
+    image: '/media/f/overview.webp',
+    parts: [
+      {
+        design: 'features',
+        items: [
+          { title: 'Broad foundation', text: 'An overview.' },
+          { title: '', text: '', image: '' },
+        ],
+      },
+      { design: 'buttons', buttons: [{ label: 'Apply', url: '/apply' }, { label: '' }] },
+      { design: 'text', heading: '', text: '' },
+    ],
+  };
+  const created = await ctx.asEditor
+    .post('/api/admin/courses')
+    .send({ title: 'Parts Course', status: 'published', sections: [section] })
+    .expect(201);
+  const [saved] = (await ctx.request.get('/api/courses/parts-course').expect(200)).body.course
+    .sections;
+  assert.equal(saved.label, 'Why this course');
+  assert.equal(saved.heading, 'Build the foundations.');
+  assert.equal(saved.image, '/media/f/overview.webp');
+  assert.ok(!saved.intro.includes('script'));
+  // Empty parts, list entries and buttons are dropped.
+  assert.deepEqual(
+    saved.parts.map((part) => [part.design, part.items.length, part.buttons.length]),
+    [
+      ['features', 1, 0],
+      ['buttons', 0, 1],
+    ],
+  );
+  await ctx.asEditor
+    .put(`/api/admin/courses/${created.body.course.id}`)
+    .send({ sections: [{ ...section, parts: [{ design: 'banner' }] }] })
+    .expect(400);
+  await ctx.asEditor.delete(`/api/admin/courses/${created.body.course.id}`).expect(200);
+});
+
 // ---------------------------------------------------------------------------------------------
 // People
 // ---------------------------------------------------------------------------------------------
