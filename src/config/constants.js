@@ -121,7 +121,8 @@ module.exports = {
     ArticleList: ['articles'],
     CourseFinder: ['courses'],
     CourseRows: ['courses'],
-    DesignSection: ['forms', 'feeds', 'record'],
+    // groups is read from the layout tree; a real change of card counts changes the tree itself.
+    DesignSection: ['forms', 'feeds', 'record', 'groups'],
     Donate: ['funds'],
     EventCalendar: ['events', 'start'],
     EventList: ['events'],
