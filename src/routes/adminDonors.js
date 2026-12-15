@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const Donor = require('../models/Donor');
-const { requireEditor } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/auth');
 const { z } = require('../middleware/validate');
 const {
   donorRows,
@@ -20,7 +20,7 @@ const { ADMIN_PAGE_SIZE } = require('../config/constants');
 // /api/admin/donors (editor+): one row per donor email, so guests appear next to accounts.
 // Staff never see a donor's password or codes.
 const router = Router();
-router.use(requireEditor);
+router.use(requirePermission('donors'));
 
 const emailParam = z.email().trim().toLowerCase();
 

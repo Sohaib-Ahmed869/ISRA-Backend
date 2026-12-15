@@ -92,15 +92,15 @@ let zakat;
 let closed;
 
 test('funds: admin CRUD; the public list shows active funds in order', async () => {
-  const a = await ctx.asEditor
+  const a = await ctx.asFinance
     .post('/api/admin/funds')
     .send({ name: 'Zakat', order: 2 })
     .expect(201);
-  const b = await ctx.asEditor
+  const b = await ctx.asFinance
     .post('/api/admin/funds')
     .send({ name: 'General Fund', order: 1, description: 'Where needed most' })
     .expect(201);
-  const c = await ctx.asEditor
+  const c = await ctx.asFinance
     .post('/api/admin/funds')
     .send({ name: 'Closed Appeal', order: 0, active: false })
     .expect(201);
@@ -117,17 +117,17 @@ test('funds: admin CRUD; the public list shows active funds in order', async () 
   );
   assert.equal(pub.body.items[0].id, general.id);
 
-  const admin = await ctx.asEditor.get('/api/admin/funds').expect(200);
+  const admin = await ctx.asFinance.get('/api/admin/funds').expect(200);
   assert.equal(admin.body.total, 3);
-  const inactive = await ctx.asEditor.get('/api/admin/funds?active=false').expect(200);
+  const inactive = await ctx.asFinance.get('/api/admin/funds?active=false').expect(200);
   assert.equal(inactive.body.items[0].id, closed.id);
 
-  const updated = await ctx.asEditor
+  const updated = await ctx.asFinance
     .put(`/api/admin/funds/${zakat.id}`)
     .send({ description: 'Zakat eligible' })
     .expect(200);
   assert.equal(updated.body.fund.description, 'Zakat eligible');
-  await ctx.asEditor.post('/api/admin/funds').send({}).expect(400);
+  await ctx.asFinance.post('/api/admin/funds').send({}).expect(400);
   await ctx.request.get('/api/admin/funds').expect(401);
 });
 
@@ -278,7 +278,7 @@ test('a gift keeps the country and the in memory name, and the receipt and CSV s
   assert.match(stripe.sent.at(-1).html, /In memory of/);
   assert.match(stripe.sent.at(-1).html, /Aminah Rahman/);
 
-  const csv = await ctx.asEditor.get('/api/admin/donations/export').expect(200);
+  const csv = await ctx.asFinance.get('/api/admin/donations/export').expect(200);
   assert.match(csv.text, /Country,In memory of/);
   assert.match(csv.text, /Australia,Aminah Rahman/);
 
@@ -443,7 +443,7 @@ test('a Stripe failure during checkout leaves no donation behind', async (t) => 
 });
 
 test('admin donations: list with testMode, filters and CSV export', async (t) => {
-  const list = await ctx.asEditor.get('/api/admin/donations').expect(200);
+  const list = await ctx.asFinance.get('/api/admin/donations').expect(200);
   assert.equal(list.body.total, 4);
   assert.equal(list.body.page, 1);
   assert.equal(list.body.pages, 1);
@@ -451,28 +451,28 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   assert.equal(list.body.items[0].donor.email, 'fatima@test.local');
   assert.equal(typeof list.body.items[0].id, 'string');
 
-  const paid = await ctx.asEditor.get('/api/admin/donations?status=paid').expect(200);
+  const paid = await ctx.asFinance.get('/api/admin/donations?status=paid').expect(200);
   assert.equal(paid.body.total, 2);
-  const monthly = await ctx.asEditor.get('/api/admin/donations?frequency=monthly').expect(200);
+  const monthly = await ctx.asFinance.get('/api/admin/donations?frequency=monthly').expect(200);
   assert.equal(monthly.body.total, 1);
   assert.equal(monthly.body.items[0].status, 'paid');
   assert.equal(monthly.body.items[0].subscriptionStatus, 'cancelled');
-  const search = await ctx.asEditor.get('/api/admin/donations?search=omar').expect(200);
+  const search = await ctx.asFinance.get('/api/admin/donations?search=omar').expect(200);
   assert.equal(search.body.total, 1);
 
   const today = new Date().toISOString().slice(0, 10);
-  const inRange = await ctx.asEditor
+  const inRange = await ctx.asFinance
     .get(`/api/admin/donations?from=${today}&to=${today}`)
     .expect(200);
   assert.equal(inRange.body.total, 4);
-  const future = await ctx.asEditor.get('/api/admin/donations?from=2999-01-01').expect(200);
+  const future = await ctx.asFinance.get('/api/admin/donations?from=2999-01-01').expect(200);
   assert.equal(future.body.total, 0);
-  await ctx.asEditor.get('/api/admin/donations?from=yesterday').expect(400);
+  await ctx.asFinance.get('/api/admin/donations?from=yesterday').expect(400);
 
-  const one = await ctx.asEditor.get(`/api/admin/donations/${list.body.items[0].id}`).expect(200);
+  const one = await ctx.asFinance.get(`/api/admin/donations/${list.body.items[0].id}`).expect(200);
   assert.equal(one.body.donation.id, list.body.items[0].id);
 
-  const csv = await ctx.asEditor.get('/api/admin/donations/export?status=refunded').expect(200);
+  const csv = await ctx.asFinance.get('/api/admin/donations/export?status=refunded').expect(200);
   assert.match(csv.headers['content-type'], /^text\/csv/);
   const lines = csv.text.trim().split('\r\n');
   assert.equal(
@@ -488,7 +488,7 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
   // A live key switches the badge off.
   process.env.STRIPE_SECRET_KEY = 'sk_live_not_real';
   t.after(() => delete process.env.STRIPE_SECRET_KEY);
-  const live = await ctx.asEditor.get('/api/admin/donations').expect(200);
+  const live = await ctx.asFinance.get('/api/admin/donations').expect(200);
   assert.equal(live.body.testMode, false);
 
   await ctx.request.get('/api/admin/donations').expect(401);

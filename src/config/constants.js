@@ -11,7 +11,61 @@ module.exports = {
   JWT_EXPIRES_IN: '7d',
   BCRYPT_ROUNDS: 12,
   MIN_PASSWORD_LENGTH: 8,
-  ROLES: ['admin', 'editor'],
+  // CMS access. Each permission opens one area of the CMS (one or more sidebar tabs). A role is
+  // a list of permissions; the super admin ('admin') has them all and is the only role that can
+  // manage users and roles. Built-in roles live here; custom roles are Role documents.
+  SUPER_ADMIN_ROLE: 'admin',
+  PERMISSIONS: [
+    'pages',
+    'events',
+    'articles',
+    'courses',
+    'people',
+    'media',
+    'forms',
+    'donations',
+    'donors',
+    'funds',
+    'navigation',
+    'settings',
+  ],
+  BUILT_IN_ROLES: [
+    {
+      key: 'admin',
+      name: 'Super admin',
+      description: 'Everything, including CMS users and roles.',
+      permissions: 'all',
+    },
+    {
+      key: 'content-manager',
+      name: 'Content manager',
+      description: 'Pages, records, media, forms and the menus.',
+      permissions: [
+        'pages',
+        'events',
+        'articles',
+        'courses',
+        'people',
+        'media',
+        'forms',
+        'navigation',
+      ],
+    },
+    {
+      key: 'moderator',
+      name: 'Moderator',
+      description: 'Events, forms and their submissions.',
+      permissions: ['events', 'forms', 'media'],
+    },
+    {
+      key: 'finance-manager',
+      name: 'Finance manager',
+      description: 'Donations, monthly gifts, donors and funds.',
+      permissions: ['donations', 'donors', 'funds'],
+    },
+  ],
+  // Roles from before custom roles, read as the role that replaced them.
+  LEGACY_ROLES: { editor: 'content-manager' },
 
   // Donor accounts (a separate collection from staff users)
   DONOR_JWT_EXPIRES_IN: '30d',
@@ -50,6 +104,33 @@ module.exports = {
   HEADER_STYLES: ['transparent', 'solid'],
   HOME_SLUG: 'home',
   MAX_REVISIONS_PER_PAGE: 20,
+  // Copies of a draft kept before a restore or a revert replaces it.
+  MAX_BACKUPS_PER_PAGE: 10,
+  REVISION_KINDS: ['published', 'backup'],
+  // Pages that are the layout of every record page of a kind (ISRA-Frontend lib/recordPage.tsx).
+  // They cannot be deleted, hidden or moved: every course, event or article page would go with them.
+  RECORD_TEMPLATES: {
+    '/study/course-detail': 'course',
+    '/whats-on/event-detail-variant-2': 'event',
+    '/research/article-detail': 'article',
+    '/research/publication-detail': 'publication',
+  },
+  // Block props filled in from CMS records when a page is drawn (resolveData in the frontend).
+  // They are left out when telling whether a draft differs from the live page.
+  RESOLVED_PROPS: {
+    ArticleList: ['articles'],
+    CourseFinder: ['courses'],
+    CourseRows: ['courses'],
+    DesignSection: ['forms', 'feeds', 'record'],
+    Donate: ['funds'],
+    EventCalendar: ['events', 'start'],
+    EventList: ['events'],
+    Faq: ['ld'],
+    FeaturedEvent: ['event'],
+    FormBlock: ['definition'],
+    PeopleGrid: ['people'],
+    PublicationList: ['publications'],
+  },
   MAX_SEARCH_TEXT_LENGTH: 100000,
 
   // Records

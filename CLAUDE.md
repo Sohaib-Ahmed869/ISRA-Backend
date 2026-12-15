@@ -31,10 +31,10 @@ src/
   server.js          loads env, connects to Mongo, listens
   app.js             express app: middleware, Stripe webhook (before express.json), routes, error handler
   config/            db.js, constants.js (all non secret settings), s3.js, email.js, stripe.js
-  middleware/        errorHandler.js, auth.js (requireAuth, requireAdmin, requireEditor), validate.js (zod), rateLimit.js
+  middleware/        errorHandler.js, auth.js (requireAuth, requirePermission, allow, requireStaff, requireAdmin), validate.js (zod), rateLimit.js
   models/            one file per model (Page, PageRevision, Event, ...), seo.js shared sub-schema
   routes/            one router per model, plus auth, users, media, donations, webhooks, search, sitemap; crud.js is the shared admin CRUD factory
-  services/          pages.js (paths, publish, revisions), redirects.js, slugify.js, puckText.js, revalidate.js, sitemap.js, mailer.js, recaptcha.js, donations.js
+  services/          pages.js (paths, publish, revisions), roles.js, references.js (where pages use records), redirects.js, slugify.js, puckText.js, revalidate.js, sitemap.js, mailer.js, recaptcha.js, donations.js
   utils/             httpError.js (createError), serialize.js, paginate.js, csv.js
 scripts/             seedAdmin.js, seedContent.js, devMemory.js, seed/*.json
 test/                *.test.js plus helpers.js

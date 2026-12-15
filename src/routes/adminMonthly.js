@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const Donation = require('../models/Donation');
-const { requireEditor, requireAdmin } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/auth');
 const { validateIdParam } = require('../middleware/validate');
 const { monthlyGifts } = require('../services/giving');
 const { cancelGift } = require('../services/monthlyActions');
@@ -13,7 +13,7 @@ const { ADMIN_PAGE_SIZE, SUBSCRIPTION_STATUSES } = require('../config/constants'
 // /api/admin/monthly: every monthly gift that was paid at least once. Editors and admins view;
 // only admins cancel.
 const router = Router();
-router.use(requireEditor);
+router.use(requirePermission('donations'));
 router.param('id', validateIdParam);
 
 function row({ gift, totalPaid, payments, lastPaidAt }) {
@@ -46,7 +46,7 @@ router.get('/', async (req, res) => {
 });
 
 // Cancel on a donor's request. Records which staff member did it.
-router.post('/:id/cancel', requireAdmin, async (req, res) => {
+router.post('/:id/cancel', async (req, res) => {
   const gift = await Donation.findById(req.params.id);
   if (!gift) throw createError(404, 'Monthly gift not found');
   const cancelled = await cancelGift(gift, {

@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const Article = require('../models/Article');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { optionalText, seoSchema, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter, escapeRegex } = require('../utils/paginate');
@@ -86,6 +87,7 @@ publicRouter.get('/:slug', async (req, res) => {
 
 const adminRouter = crudRouter({
   Model: Article,
+  guard: requirePermission('articles'),
   name: 'article',
   createSchema,
   slugFrom: 'title',

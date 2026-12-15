@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const Form = require('../models/Form');
 const FormSubmission = require('../models/FormSubmission');
 const { crudRouter } = require('./crud');
-const { requireEditor } = require('../middleware/auth');
+const { requirePermission, allow } = require('../middleware/auth');
 const { validate, validateIdParam, optionalText, z } = require('../middleware/validate');
 const { formSubmitLimiter } = require('../middleware/rateLimit');
 const { serialize } = require('../utils/serialize');
@@ -13,7 +13,8 @@ const { createError } = require('../utils/httpError');
 const { slugify } = require('../services/slugify');
 const { verifyRecaptcha } = require('../services/recaptcha');
 const { sendFormNotification, sendFormConfirmation } = require('../services/mailer');
-const { revalidate, TAGS } = require('../services/revalidate');
+const { revalidate, revalidatePages, TAGS } = require('../services/revalidate');
+const { pagesUsingForm } = require('../services/references');
 const { FORM_FIELD_TYPES, FORM_FIELD_WIDTHS, ADMIN_PAGE_SIZE } = require('../config/constants');
 
 const MAX_VALUE_LENGTH = 5000;
@@ -129,16 +130,73 @@ publicRouter.post('/:key/submit', formSubmitLimiter, validate(submitSchema), asy
 // Admin: /api/admin/forms
 // ---------------------------------------------------------------------------------------------
 
+function pageList(pages) {
+  const names = pages.slice(0, 5).map((page) => `${page.title} (${page.fullPath})`);
+  const more = pages.length > 5 ? ` and ${pages.length - 5} more` : '';
+  return `${names.join(', ')}${more}`;
+}
+
+// A form's key is how pages find it, so it stays fixed while any page uses the form.
+async function lockKeyInUse(body, doc) {
+  if (!doc || body.key === undefined) return;
+  const wanted = slugify(body.key);
+  if (!wanted || wanted === doc.key) return;
+  const pages = await pagesUsingForm(doc.key);
+  if (pages.length) {
+    throw createError(
+      409,
+      `The key cannot change while pages use this form: ${pageList(pages)}. Remove the form from those pages first.`,
+    );
+  }
+}
+
+async function refuseDeleteInUse(doc) {
+  const pages = await pagesUsingForm(doc.key);
+  if (pages.length) {
+    throw createError(
+      409,
+      `This form is used on ${pageList(pages)}. Remove it from those pages before deleting it.`,
+    );
+  }
+}
+
 const adminRouter = crudRouter({
   Model: Form,
+  // The page editor lists forms for its Form block, so page editors may read the options.
+  guard: requirePermission('forms', 'pages'),
   name: 'form',
   createSchema,
   slugField: 'key',
   slugFrom: 'name',
   searchFields: ['name', 'key'],
   sort: { name: 1 },
+  prepare: lockKeyInUse,
+  beforeDelete: refuseDeleteInUse,
   afterDelete: (previous) => FormSubmission.deleteMany({ form: previous._id }),
-  afterChange: () => revalidate({ tags: [TAGS.forms] }),
+  // Pages using the form are regenerated through the forms tag; their paths are sent too so a
+  // page whose cache entry missed the tag still updates.
+  afterChange: async (doc, previous) => {
+    const pages = await pagesUsingForm((doc || previous).key);
+    const live = pages.filter((page) => page.live).map((page) => page.fullPath);
+    if (live.length) await revalidatePages(live, [TAGS.forms]);
+    else await revalidate({ tags: [TAGS.forms] });
+  },
+  extend: (router) => {
+    // Name and key of every form, for the Form block picker in the page editor.
+    router.get('/options', async (req, res) => {
+      const forms = await Form.find().select('key name').sort({ name: 1 }).lean();
+      res.json({
+        items: forms.map((form) => ({ id: String(form._id), key: form.key, name: form.name })),
+      });
+    });
+    // Everything else on this router is for the forms permission only.
+    router.use(allow('forms'));
+    router.get('/:id/usage', async (req, res) => {
+      const form = await Form.findById(req.params.id).select('key').lean();
+      if (!form) throw createError(404, 'form not found');
+      res.json({ pages: await pagesUsingForm(form.key) });
+    });
+  },
 });
 
 // ---------------------------------------------------------------------------------------------
@@ -146,7 +204,7 @@ const adminRouter = crudRouter({
 // ---------------------------------------------------------------------------------------------
 
 const submissionsRouter = Router();
-submissionsRouter.use(requireEditor);
+submissionsRouter.use(requirePermission('forms'));
 submissionsRouter.param('id', validateIdParam);
 
 // ?form= accepts a form key or id.

@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const Person = require('../models/Person');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
@@ -45,6 +46,7 @@ publicRouter.get('/', async (req, res) => {
 // Admin: /api/admin/people
 const adminRouter = crudRouter({
   Model: Person,
+  guard: requirePermission('people'),
   name: 'person',
   createSchema,
   filters: buildFilter,

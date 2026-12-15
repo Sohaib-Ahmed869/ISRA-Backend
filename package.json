@@ -14,6 +14,7 @@
     "seed:admin": "node scripts/seedAdmin.js",
     "seed:content": "node scripts/seedContent.js",
     "migrate:donor-portal": "node scripts/migrateDonorPortal.js",
+    "migrate:roles": "node scripts/migrateRoles.js",
     "push:pages": "node scripts/pushPages.js",
     "media:webp": "node scripts/convertMediaToWebp.js"
   },

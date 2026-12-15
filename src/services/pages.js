@@ -4,7 +4,14 @@ const { firstFreeSlug } = require('./slugify');
 const { addPathRedirect } = require('./redirects');
 const { extractPuckText } = require('./puckText');
 const { createError } = require('../utils/httpError');
-const { HOME_SLUG, MAX_REVISIONS_PER_PAGE } = require('../config/constants');
+const { eachBlock } = require('./references');
+const {
+  HOME_SLUG,
+  MAX_REVISIONS_PER_PAGE,
+  MAX_BACKUPS_PER_PAGE,
+  RECORD_TEMPLATES,
+  RESOLVED_PROPS,
+} = require('../config/constants');
 
 // A root page with slug "home" is "/". Everything else is parent.fullPath + "/" + slug.
 function buildFullPath(parent, slug) {
@@ -110,6 +117,28 @@ async function buildBreadcrumbs(page) {
   return crumbs;
 }
 
+// Puck data as JSON without the props blocks fill in from CMS records when drawn, so a changed
+// course list or form definition alone never counts as an edit of the page.
+function comparable(data) {
+  if (!data) return '';
+  const copy = JSON.parse(JSON.stringify(data));
+  eachBlock(copy, (block) => {
+    for (const name of RESOLVED_PROPS[block.type] || []) delete block.props[name];
+  });
+  return JSON.stringify(copy);
+}
+
+// True when the draft would change the live page on publish (always true for a hidden page).
+function draftDiffers(page) {
+  if (page.status !== 'published' || !page.publishedData) return true;
+  return comparable(page.draftData) !== comparable(page.publishedData);
+}
+
+// Which record kind the page is the layout for, or null.
+const templateKind = (page) => RECORD_TEMPLATES[page.fullPath] || null;
+
+const stamp = (date) => date.toISOString().slice(0, 16).replace('T', ' ');
+
 // Copies draft -> published, stamps the page and records a revision (keeping the last 20).
 async function publishPage(page, { user = null, label = '' } = {}) {
   const now = new Date();
@@ -117,6 +146,7 @@ async function publishPage(page, { user = null, label = '' } = {}) {
   page.markModified('publishedData');
   page.status = 'published';
   page.publishedAt = now;
+  page.draftChanged = false;
   page.searchText = extractPuckText(page.publishedData);
   if (user) page.updatedBy = user._id;
   await page.save();
@@ -124,18 +154,54 @@ async function publishPage(page, { user = null, label = '' } = {}) {
   await PageRevision.create({
     page: page._id,
     data: page.publishedData,
-    label: label || `Published ${now.toISOString().slice(0, 16).replace('T', ' ')}`,
+    kind: 'published',
+    label: label || `Published ${stamp(now)}`,
     createdBy: user ? user._id : null,
   });
   await pruneRevisions(page._id);
   return page;
 }
 
+// Keeps the current draft as a backup revision before something replaces it, so a restore or
+// revert can itself be undone. Skipped when the draft is the same as the live page.
+async function backupDraft(page, { user = null, label }) {
+  if (!draftDiffers(page) && page.status === 'published') return null;
+  const backup = await PageRevision.create({
+    page: page._id,
+    data: page.draftData,
+    kind: 'backup',
+    label: label || `Draft kept ${stamp(new Date())}`,
+    createdBy: user ? user._id : null,
+  });
+  await pruneRevisions(page._id);
+  return backup;
+}
+
+// Replaces the draft (restore or revert): backup first, then the new draft.
+async function replaceDraft(page, data, { user = null, label } = {}) {
+  await backupDraft(page, { user, label });
+  page.draftData = data;
+  page.markModified('draftData');
+  page.draftChanged = draftDiffers(page);
+  if (user) page.updatedBy = user._id;
+  await page.save();
+  return page;
+}
+
 async function pruneRevisions(pageId) {
-  const stale = await PageRevision.find({ page: pageId })
-    .sort({ createdAt: -1, _id: -1 })
-    .skip(MAX_REVISIONS_PER_PAGE)
-    .select('_id');
+  const stale = [];
+  for (const [kind, keep] of [
+    ['published', MAX_REVISIONS_PER_PAGE],
+    ['backup', MAX_BACKUPS_PER_PAGE],
+  ]) {
+    // Revisions from before kinds existed are publish revisions.
+    const filter = kind === 'published' ? { kind: { $ne: 'backup' } } : { kind };
+    const old = await PageRevision.find({ page: pageId, ...filter })
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(keep)
+      .select('_id');
+    stale.push(...old);
+  }
   if (stale.length) await PageRevision.deleteMany({ _id: { $in: stale.map((r) => r._id) } });
 }
 
@@ -147,4 +213,7 @@ module.exports = {
   buildBreadcrumbs,
   publishPage,
   pruneRevisions,
+  draftDiffers,
+  replaceDraft,
+  templateKind,
 };

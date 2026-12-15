@@ -6,7 +6,7 @@ const path = require('node:path');
 const { PutObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
 const Media = require('../models/Media');
 const { getS3, fileUrl } = require('../config/s3');
-const { requireEditor } = require('../middleware/auth');
+const { requireStaff, allow } = require('../middleware/auth');
 const { validate, validateIdParam, optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
@@ -22,7 +22,9 @@ const {
 } = require('../config/constants');
 
 const router = Router();
-router.use(requireEditor);
+// Every editing screen picks and uploads pictures, so any staff member can list and add media.
+// Changing or deleting library entries needs the media permission.
+router.use(requireStaff);
 router.param('id', validateIdParam);
 
 const MB = 1024 * 1024;
@@ -164,7 +166,7 @@ router.get('/:id', async (req, res) => {
   res.json({ media: serialize(await load(req.params.id)) });
 });
 
-router.put('/:id', validate(updateSchema), async (req, res) => {
+router.put('/:id', allow('media'), validate(updateSchema), async (req, res) => {
   const media = await load(req.params.id);
   if (req.body.alt !== undefined) media.alt = req.body.alt;
   if (req.body.folder !== undefined) media.folder = cleanFolder(req.body.folder);
@@ -172,7 +174,7 @@ router.put('/:id', validate(updateSchema), async (req, res) => {
   res.json({ media: serialize(media) });
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', allow('media'), async (req, res) => {
   const media = await load(req.params.id);
   const s3 = getS3();
   if (s3) {

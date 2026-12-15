@@ -9,6 +9,7 @@ const webhooksRouter = require('./routes/webhooks');
 const authRouter = require('./routes/auth');
 const donorRouter = require('./routes/donor');
 const usersRouter = require('./routes/users');
+const rolesRouter = require('./routes/roles');
 const pagesRouter = require('./routes/pages');
 const events = require('./routes/events');
 const eventCategories = require('./routes/eventCategories');
@@ -72,6 +73,7 @@ app.use('/api/sitemap', sitemapRouter);
 
 // Admin routers (JWT)
 app.use('/api/admin/users', usersRouter);
+app.use('/api/admin/roles', rolesRouter);
 app.use('/api/admin/events', events.adminRouter);
 app.use('/api/admin/event-categories', eventCategories.adminRouter);
 app.use('/api/admin/articles', articles.adminRouter);

@@ -5,14 +5,23 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 ## Conventions
 
 - **Auth**: admin endpoints need `Authorization: Bearer <jwt>`. Tokens last 7 days.
-  - _editor+_ means role `editor` or `admin`. _admin_ means `admin` only.
-  - Editors cannot manage users, settings, navigation or redirects.
+  - Each admin endpoint needs one **permission**, named in its heading (for example
+    _permission `events`_). Permissions: `pages`, `events`, `articles`, `courses`, `people`,
+    `media`, `forms`, `donations`, `donors`, `funds`, `navigation`, `settings`.
+  - A user has one **role**, which is a list of permissions. Built-in roles: `admin` (Super
+    admin: every permission, plus users and roles), `content-manager` (pages, events, articles,
+    courses, people, media, forms, navigation), `moderator` (events, forms, media) and
+    `finance-manager` (donations, donors, funds). The super admin can add custom roles.
+  - The legacy role `editor` is read as `content-manager` (`npm run migrate:roles` rewrites it).
+  - Permissions are read from the database on every request, never from the token, so a changed
+    role applies at once. _super admin_ means role `admin` only.
   - _donor_ endpoints need a donor token from `/api/donor/login` or `/api/donor/verify`
     (30 days). A donor token gets `401` on every staff route, and a staff token gets `401` on
     every donor route. Tokens never go in a URL.
 - **Errors**: always `{ "error": "message" }` with the right status code.
-  `400` validation, `401` no or bad token, `403` wrong role, `404` not found, `409` conflict
-  (duplicate, page has children), `429` rate limited, `503` a service is not configured.
+  `400` validation, `401` no or bad token, `403` missing permission, `404` not found, `409`
+  conflict (duplicate, page has children, record still in use), `429` rate limited, `503` a
+  service is not configured. A few `409`s carry extra fields beside `error` (noted below).
 - **Documents**: every document has `id` (string). `_id`, `__v`, `passwordHash` and the donor
   code fields (`codeHash`, `codePurpose`, `codeExpiresAt`, `codeAttempts`) never leave the API.
   Dates are ISO strings. Every document has `createdAt` and `updatedAt`.
@@ -51,14 +60,28 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 → `200`
 
 ```json
-{ "token": "<jwt>", "user": { "id": "...", "name": "Ada", "email": "ada@x.org", "role": "admin" } }
+{
+  "token": "<jwt>",
+  "user": {
+    "id": "...",
+    "name": "Ada",
+    "email": "ada@x.org",
+    "role": "admin",
+    "roleName": "Super admin",
+    "superAdmin": true,
+    "permissions": ["pages", "events", "..."]
+  }
+}
 ```
+
+The CMS uses `permissions` to show only the screens the user may open. The API checks every
+request on its own.
 
 `401 { "error": "Invalid email or password" }` on a wrong login.
 
 ### `GET /api/auth/me` (any logged in user)
 
-→ `{ "user": { "id", "name", "email", "role" } }`
+→ `{ "user": { "id", "name", "email", "role", "roleName", "superAdmin", "permissions" } }`
 
 ## Donor accounts
 
@@ -201,7 +224,7 @@ never paid is never listed.
   the file; a token never goes in a URL. Refunded payments have no receipt (`404`) and are left
   out of statements. Financial years run 1 July to 30 June in Sydney time.
 
-## Users (admin)
+## Users (super admin)
 
 | Method | Path                   | Body                                       | Response                        |
 | ------ | ---------------------- | ------------------------------------------ | ------------------------------- |
@@ -211,9 +234,28 @@ never paid is never listed.
 | PUT    | `/api/admin/users/:id` | any of `name`, `email`, `password`, `role` | `{ user }`                      |
 | DELETE | `/api/admin/users/:id` |                                            | `{ ok: true }`                  |
 
-`user`: `{ id, name, email, role: "admin"|"editor", lastLoginAt, createdAt, updatedAt }`.
-`role` defaults to `editor`. Passwords need 8 or more characters. `409` when the email is taken,
-when deleting yourself, or when removing or demoting the last admin.
+`user`: `{ id, name, email, role, roleName, lastLoginAt, createdAt, updatedAt }`. `role` is a
+role key (built in or custom) and defaults to `content-manager`; `400` for a role that does not
+exist. `?role=content-manager` also finds legacy `editor` users. Passwords need 8 or more
+characters. `409` when the email is taken, when deleting yourself, or when removing or demoting
+the last super admin.
+
+## Roles (super admin)
+
+| Method | Path                   | Body                                        | Response                 |
+| ------ | ---------------------- | ------------------------------------------- | ------------------------ |
+| GET    | `/api/admin/roles`     |                                             | `{ items, permissions }` |
+| POST   | `/api/admin/roles`     | `{ name, description?, permissions }`       | `201 { role }`           |
+| PUT    | `/api/admin/roles/:id` | any of `name`, `description`, `permissions` | `{ role }`               |
+| DELETE | `/api/admin/roles/:id` |                                             | `{ ok: true }`           |
+
+- `items`: the four built-in roles first (`builtIn: true`, no `id`, read only), then custom roles
+  by name. Each: `{ id?, key, name, description, permissions, builtIn, users }` where `users` is
+  how many users hold it. `permissions` (top level) lists every permission name.
+- A custom role's `key` is made from its name and never clashes with a built-in key
+  (`moderator-2`). `permissions` needs at least one valid permission; users and roles can never
+  be granted.
+- **DELETE** answers `409` while users hold the role.
 
 ## Pages
 
@@ -239,6 +281,7 @@ Page fields:
   },
   "headerStyle": "solid",
   "publishedAt": null,
+  "draftChanged": false,
   "updatedBy": "<user id>",
   "createdAt": "...",
   "updatedAt": "..."
@@ -252,6 +295,11 @@ Page fields:
 - `fullPath` always starts with `/`. A root page with slug `home` is `/`. Every other page is
   `parent.fullPath + "/" + slug`.
 - `publishedData` is `null` until the first publish.
+- `draftChanged` is `true` when the saved draft would change the live page. Props blocks fill in
+  from CMS records (course lists, form definitions, ...) are not counted.
+- Admin responses also carry `template` (`course`, `event`, `article`, `publication` or `null`:
+  the page is the layout of every record page of that kind) and `shownByCourse`
+  (`{ id, title }` or `null`: a published course is drawn at this address instead of the page).
 
 ### `GET /api/pages/by-path?path=/about/our-story` (public)
 
@@ -287,7 +335,7 @@ Published pages only. A missing leading slash or a trailing slash is tolerated.
 `data` is `publishedData`. `breadcrumbs` run from the top level ancestor down to the page itself
 (no "Home" entry is added). `404 { error }` when the page does not exist or is not published.
 
-### Admin (editor+)
+### Admin (permission `pages`; the list and tree also `navigation` or `courses`)
 
 | Method | Path                                    | Body / query                                                       | Response                        |
 | ------ | --------------------------------------- | ------------------------------------------------------------------ | ------------------------------- |
@@ -295,13 +343,15 @@ Published pages only. A missing leading slash or a trailing slash is tolerated.
 | GET    | `/api/pages/tree`                       |                                                                    | `{ items }` (nested)            |
 | GET    | `/api/pages/:id`                        |                                                                    | `{ page }`                      |
 | POST   | `/api/pages`                            | `{ title, slug?, parent?, area?, draftData?, seo?, headerStyle? }` | `201 { page }`                  |
-| PUT    | `/api/pages/:id`                        | same fields, all optional                                          | `{ page }`                      |
+| PUT    | `/api/pages/:id`                        | same fields, all optional, plus `baseUpdatedAt?`, `force?`         | `{ page }`                      |
 | DELETE | `/api/pages/:id`                        |                                                                    | `{ ok: true }`                  |
 | POST   | `/api/pages/:id/publish`                | optional `{ label }`                                               | `{ page }`                      |
 | POST   | `/api/pages/:id/unpublish`              |                                                                    | `{ page }`                      |
 | POST   | `/api/pages/:id/duplicate`              |                                                                    | `201 { page }`                  |
 | GET    | `/api/pages/:id/revisions`              |                                                                    | `{ items }`                     |
+| GET    | `/api/pages/:id/revisions/:rev`         |                                                                    | `{ revision }` (with `data`)    |
 | POST   | `/api/pages/:id/revisions/:rev/restore` |                                                                    | `{ page }`                      |
+| POST   | `/api/pages/:id/revert`                 |                                                                    | `{ page }`                      |
 
 - **List** items have no `draftData` / `publishedData`, and `updatedBy` is `{ id, name }` (or
   `null`). Sorted by `fullPath`. `parent=<id>` lists children; `parent=root` lists top level pages.
@@ -310,18 +360,27 @@ Published pages only. A missing leading slash or a trailing slash is tolerated.
 - **`GET /:id`** returns the full page with `draftData` and `publishedData`.
 - **PUT** saves the draft and settings. It never publishes and creates no revision. Title, seo and
   header style of an already published page are live straight away; its content is not.
+- **Conflicts**: send `baseUpdatedAt` (the page's `updatedAt` when the editor loaded or last saved
+  it). When the page was saved since, the answer is
+  `409 { error, conflict: { updatedAt, updatedBy } }`; send `force: true` to save anyway.
 - **Slug or parent change**: `fullPath` is rebuilt for the page and every descendant. For each of
   those pages that is published, a `301` redirect from the old path to the new path is created.
   Redirect chains are collapsed. `400` when a page is moved under itself or one of its descendants.
 - **DELETE** answers `409` when the page has children.
+- **Record layouts** (`template` set) answer `409` to delete, unpublish and any slug or parent
+  change. Their content saves and publishes as usual.
 - **Publish** copies `draftData` to `publishedData`, sets `status: "published"` and `publishedAt`,
   and records a revision. The last 20 revisions per page are kept.
 - **Unpublish** sets `status: "draft"`; `publishedData` is kept for the next publish.
 - **Duplicate** creates a draft with title `"<title> (copy)"`, slug `<slug>-copy`, same parent,
   area, seo, header style and draft content.
-- **Revisions**: `{ items: [{ id, page, label, createdBy: { id, name } | null, createdAt }] }`,
-  newest first, without the data.
-- **Restore** copies the revision into `draftData` only. Publish to make it live.
+- **Revisions**: `{ items: [{ id, page, kind, label, createdBy: { id, name } | null, createdAt }] }`,
+  newest first, without the data. `kind` is `published` (recorded on publish, last 20 kept) or
+  `backup` (a draft kept before a restore or revert replaced it, last 10 kept).
+- **Restore** copies the revision into `draftData` only, after keeping the current draft as a
+  `backup` revision. Publish to make it live.
+- **Revert** replaces the draft with the live page (after the same backup). `409` for a page that
+  was never published.
 
 ## Events
 
@@ -394,10 +453,12 @@ card. `reminderOption` (up to 200) is the words of an extra tick box on the regi
 - `GET /api/events/:slug` → `{ event }` (with `body`). `404` if missing or not published.
 - `GET /api/event-categories` → `{ items: [{ id, name, slug, order }] }` ordered by `order`.
 
-### Admin (editor+)
+### Admin (permission `events`)
 
 - CRUD on `/api/admin/events` → `{ event }`. Body: the fields above; `title` and `startAt` are
   required on create. The list takes the public filters plus `status`.
+- A new `slug` on a published event adds a `301` from `/events/<old>` to `/events/<new>`, and
+  every Featured event block pointing at the old slug (drafts and live pages) follows it.
 - CRUD on `/api/admin/event-categories` → `{ category }`. Body `{ name, slug?, order? }`.
   Deleting a category clears it from its events.
 
@@ -440,7 +501,7 @@ Download PDF buttons use `pdf`.
   → `{ items, total, page, pages }` newest first, without `body`. `type` accepts one value or a
   comma list (`type=publication,journal`). `category` matches ignoring case.
 - `GET /api/articles/:slug` (public) → `{ article }`.
-- CRUD on `/api/admin/articles` (editor+) → `{ article }`. `title` required on create.
+- CRUD on `/api/admin/articles` (permission `articles`) → `{ article }`. `title` required on create.
 
 ## Courses
 
@@ -494,8 +555,9 @@ questions are dropped. At most 30 of each.
   whole value ignoring case. **Default page size is 100** (the frontend shows them all); `page`
   and `limit` still work.
 - `GET /api/courses/:slug` (public) → `{ course }`; `404` for a draft.
-- CRUD on `/api/admin/courses` (editor+) → `{ course }`. `title` required on create. The admin
-  list also takes `status`.
+- CRUD on `/api/admin/courses` (permission `courses`) → `{ course }`. `title` required on create. The admin
+  list also takes `status`. A published course whose `pagePath` changes keeps its old address
+  working with a `301` to the new one.
 
 ## People
 
@@ -507,9 +569,9 @@ title, shown in the About the author box of the articles they wrote. `group`: `r
 
 - `GET /api/people?group=&search=` (public) → `{ items, total, page, pages }` ordered by `order`
   then name. **Default page size is 100.**
-- CRUD on `/api/admin/people` (editor+) → `{ person }`. `name` required on create.
+- CRUD on `/api/admin/people` (permission `people`) → `{ person }`. `name` required on create.
 
-## Media (editor+)
+## Media (any staff member; `PUT` and `DELETE` need permission `media`)
 
 The bucket is private: the browser never talks to S3, so the bucket needs no CORS rule and no
 public access. Files are uploaded through this API and served through it.
@@ -578,16 +640,16 @@ Keys: `header`, `footer`, `bottomBar`. Item shape (the same at every level):
 
 - `GET /api/navigation/:key` (public) → `{ "navigation": { "key": "header", "items": [] } }`. Links to hidden (unpublished) pages are left out: a link to one goes with everything under it, a heading keeps its other links, and a promo button to one is dropped. Publishing, unpublishing or deleting a page revalidates `navigation`.
   `items` is empty until the menu is saved. `404` for an unknown key.
-- `GET /api/admin/navigation/:key` (admin) → the whole stored menu for the editor, links to hidden pages included and marked `"hidden": true` (the mark is not saved back).
-- `PUT /api/admin/navigation/:key` (admin) body `{ "items": [item] }` → `{ navigation }`.
+- `GET /api/admin/navigation/:key` (permission `navigation`) → the whole stored menu for the editor, links to hidden pages included and marked `"hidden": true` (the mark is not saved back).
+- `PUT /api/admin/navigation/:key` (permission `navigation`) body `{ "items": [item] }` → `{ navigation }`.
   Only `label` is required per item; missing fields are stored as empty values so every item has
   the full shape.
 
 ## Settings
 
 - `GET /api/settings` (public) → `{ settings }`. Created with defaults on first read.
-- `GET /api/admin/settings` (admin) → `{ settings }` including the two internal fields.
-- `PUT /api/admin/settings` (admin) → `{ settings }`. Send only the fields to change.
+- `GET /api/admin/settings` (permission `settings`) → `{ settings }` including the two internal fields.
+- `PUT /api/admin/settings` (permission `settings`) → `{ settings }`. Send only the fields to change.
 
 ```json
 {
@@ -660,12 +722,18 @@ Field shape:
   Settings `defaultNotificationEmail` when the form has none. A failed email never fails the
   request; the result is stored as `emailStatus` on the submission.
 
-### Admin (editor+)
+### Admin (permission `forms`)
 
 - CRUD on `/api/admin/forms` → `{ form }`.
   Body `{ key?, name, fields?, recipients?, successMessage?, sendConfirmation? }`.
   `key` is generated from `name` when not sent. `sendConfirmation: true` also emails the person
   who submitted (needs an `email` field). Deleting a form deletes its submissions.
+- While a page uses a form (a Form block, or a design section's layout, in the draft or the live
+  version), its `key` cannot change and it cannot be deleted: `409` naming the pages.
+- `GET /api/admin/forms/:id/usage` → `{ pages: [{ id, title, fullPath, status, draft, live }] }`.
+- `GET /api/admin/forms/options` (permission `forms` or `pages`) → `{ items: [{ id, key, name }] }`
+  for the Form block picker in the page editor.
+- Saving a form regenerates the `forms` tag and the live pages that use it.
 - `GET /api/admin/submissions?form=&search=&read=&page=&limit=`
   → `{ items, total, page, pages, unread }`. `form` is a form key or id. `read=true|false`.
 
@@ -697,7 +765,7 @@ Field shape:
 `{ id, name, slug, description, image, active, order }`
 
 - `GET /api/funds` (public) → `{ items }` active funds ordered by `order` then name (no paging).
-- CRUD on `/api/admin/funds` (editor+) → `{ fund }`. Body `{ name, slug?, description?, image?, active?, order? }`.
+- CRUD on `/api/admin/funds` (permission `funds`) → `{ fund }`. Body `{ name, slug?, description?, image?, active?, order? }`.
   List query `search`, `active=true|false`.
 
 ### `POST /api/donations/checkout` (public)
@@ -780,7 +848,7 @@ order; only the call that changes the status sends email. A failed PDF or email 
 payment (it is recorded in `emailStatus`). A monthly gift that was never paid never becomes
 active. Cancelled is final.
 
-### Admin (editor+)
+### Admin (permission `donations`)
 
 - `GET /api/admin/donations?status=&frequency=&account=&from=&to=&search=&page=&limit=`
   → `{ items, total, page, pages, paid: { total, payments }, testMode }`. `from` / `to` are
@@ -835,7 +903,8 @@ Donor portal fields:
 - `renewals[]`: each monthly payment after the first, with its own `receiptNumber`,
   `emailStatus`, `stripePaymentIntentId` and `refundedAt` (set when refunded).
 
-More admin endpoints (editor+ unless marked):
+More admin endpoints. Donations, stats and monthly gifts need `donations`, donors need `donors`,
+and the two receipt endpoints accept either:
 
 | Method | Path                                       | Response                                                  |
 | ------ | ------------------------------------------ | --------------------------------------------------------- |
@@ -847,7 +916,7 @@ More admin endpoints (editor+ unless marked):
 | GET    | `/api/admin/donors/:email`                 | `{ donor }`                                               |
 | GET    | `/api/admin/donors/:email/statements/:fy`  | statement PDF                                             |
 | GET    | `/api/admin/monthly?status=&search=&page=` | `{ items, total, page, pages, counts, testMode }`         |
-| POST   | `/api/admin/monthly/:id/cancel` (admin)    | `{ gift }`                                                |
+| POST   | `/api/admin/monthly/:id/cancel`            | `{ gift }`                                                |
 
 - **stats**: `from` / `to` are Sydney days, both optional (all time). Only paid money counts,
   refunds are out, and each renewal counts in the month it was paid.
@@ -883,7 +952,7 @@ More admin endpoints (editor+ unless marked):
 - **monthly**: every monthly gift paid at least once. `status` filters by `subscriptionStatus`;
   `search` matches name or email. Rows are donations plus `totalPaid`, `paymentsCount` and
   `lastPaidAt`. `counts` is `{ all, active, paused, past_due, cancelled }` for the tabs.
-- **monthly/:id/cancel** (admin only, `403` for editors): ends the Stripe subscription, records
+- **monthly/:id/cancel**: ends the Stripe subscription, records
   `cancelledBy: { by: "staff", userId, name }` and emails the donor. `409` if already cancelled.
 
 ## Redirects
@@ -892,7 +961,7 @@ More admin endpoints (editor+ unless marked):
   (the whole list, no paging).
 - `POST /api/redirects/hit` (public, optional) `{ "from": "/old" }` → `{ ok: true }`. Adds one to
   the redirect's `hits` so the admin can see which redirects are still used.
-- CRUD on `/api/admin/redirects` (admin) → `{ redirect }`. Body `{ from, to, statusCode? }`.
+- CRUD on `/api/admin/redirects` (permission `settings`) → `{ redirect }`. Body `{ from, to, statusCode? }`.
   `redirect`: `{ id, from, to, statusCode: 301|302, hits }`. `from` is a path; `to` is a path or
   a full URL. `statusCode` defaults to `301`. `409` when `from` already exists. List query `search`.
 

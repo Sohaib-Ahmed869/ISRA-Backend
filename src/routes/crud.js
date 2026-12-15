@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const { requireEditor } = require('../middleware/auth');
+const { requireAdmin } = require('../middleware/auth');
 const { validate, validateIdParam } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
@@ -11,19 +11,21 @@ const { ADMIN_PAGE_SIZE } = require('../config/constants');
 //
 //   Model, name          mongoose model and the response wrapper key ({ event }, { fund }, ...)
 //   createSchema         zod schema for POST; PUT uses updateSchema or createSchema.partial()
-//   guard                auth middleware (requireEditor by default)
+//   guard                auth middleware, usually requirePermission('<area>'); the super admin
+//                        only when left out
 //   searchFields         fields matched by ?search=
 //   filters(query)       extra mongo filter built from the query string
 //   sort, populate       list ordering and populated refs
 //   slugField/slugFrom   slug is generated from body[slugFrom] and kept unique in the collection
 //   prepare(body, doc)   last chance to adjust the validated body (may throw)
+//   beforeDelete(doc, req)      may throw to refuse a delete (a record still in use)
 //   afterChange(doc, previous)  called after create/update/delete, usually to revalidate
 function crudRouter({
   Model,
   name,
   createSchema,
   updateSchema = createSchema.partial(),
-  guard = requireEditor,
+  guard = requireAdmin,
   searchFields = [],
   filters = () => ({}),
   sort = { createdAt: -1 },
@@ -32,11 +34,15 @@ function crudRouter({
   slugFrom = null,
   prepare = null,
   afterChange = null,
+  beforeDelete = null,
   afterDelete = null,
+  extend = null,
 }) {
   const router = Router();
   router.use(guard);
   router.param('id', validateIdParam);
+  // Extra routes that must come before /:id (for example /options).
+  if (extend) extend(router);
 
   const withPopulate = (query) => (populate ? query.populate(populate) : query);
 
@@ -106,6 +112,7 @@ function crudRouter({
 
   router.delete('/:id', async (req, res) => {
     const doc = await load(req.params.id);
+    if (beforeDelete) await beforeDelete(doc, req);
     const previous = doc.toObject();
     await doc.deleteOne();
     if (afterDelete) await afterDelete(previous, req);

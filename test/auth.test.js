@@ -1,5 +1,6 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const { PERMISSIONS } = require('../src/config/constants');
 const { setup, teardown } = require('./helpers');
 
 let ctx;
@@ -47,6 +48,9 @@ test('login returns a token and the user, me returns the user', async () => {
     name: 'Ada Admin',
     email: 'admin@test.local',
     role: 'admin',
+    roleName: 'Super admin',
+    superAdmin: true,
+    permissions: PERMISSIONS,
   });
 
   const me = await ctx.request
@@ -89,17 +93,21 @@ test('admin routes need a token', async () => {
   }
 });
 
-test('editors cannot manage users, settings, navigation or redirects', async () => {
+test('a legacy editor is a content manager: content yes, users, settings and money no', async () => {
   await ctx.asEditor.get('/api/admin/users').expect(403);
+  await ctx.asEditor.get('/api/admin/roles').expect(403);
   await ctx.asEditor.put('/api/admin/settings').send({ footerNote: 'x' }).expect(403);
-  await ctx.asEditor.put('/api/admin/navigation/header').send({ items: [] }).expect(403);
   await ctx.asEditor.get('/api/admin/redirects').expect(403);
   await ctx.asEditor.post('/api/admin/redirects').send({ from: '/a', to: '/b' }).expect(403);
+  await ctx.asEditor.get('/api/admin/donations').expect(403);
+  await ctx.asEditor.get('/api/admin/donors').expect(403);
+  await ctx.asEditor.get('/api/admin/funds').expect(403);
 
-  // ...but they do manage content.
+  // ...but they do manage content and the menus.
   await ctx.asEditor.get('/api/pages').expect(200);
   await ctx.asEditor.get('/api/admin/events').expect(200);
   await ctx.asEditor.get('/api/admin/forms').expect(200);
+  await ctx.asEditor.get('/api/admin/navigation/header').expect(200);
 });
 
 test('admin manages users; passwordHash never leaves the API', async () => {
@@ -109,7 +117,8 @@ test('admin manages users; passwordHash never leaves the API', async () => {
     .expect(201);
   const user = created.body.user;
   assert.equal(user.email, 'new@test.local');
-  assert.equal(user.role, 'editor');
+  assert.equal(user.role, 'content-manager');
+  assert.equal(user.roleName, 'Content manager');
   assert.equal(typeof user.id, 'string');
   assert.equal(user._id, undefined);
   assert.equal(user.__v, undefined);
@@ -155,9 +164,9 @@ test('an admin cannot delete themselves or demote the last admin', async () => {
   await ctx.asAdmin.delete(`/api/admin/users/${ctx.admin._id}`).expect(409);
   const res = await ctx.asAdmin
     .put(`/api/admin/users/${ctx.admin._id}`)
-    .send({ role: 'editor' })
+    .send({ role: 'content-manager' })
     .expect(409);
-  assert.match(res.body.error, /last admin/);
+  assert.match(res.body.error, /last super admin/);
 });
 
 test('a token for a deleted user stops working', async () => {

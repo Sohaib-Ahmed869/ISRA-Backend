@@ -1,4 +1,5 @@
-// Single error handler: every error leaves the API as { error } with the right status code.
+// Single error handler: every error leaves the API as { error } with the right status code, plus
+// the details a deliberate HttpError carries.
 function notFound(req, res) {
   res.status(404).json({ error: 'Not found' });
 }
@@ -40,7 +41,8 @@ function errorHandler(err, req, res, _next) {
   }
   // Deliberate 5xx errors (for example 503 when a service is not configured) keep their message.
   const safe = status < 500 || err.name === 'HttpError';
-  res.status(status).json({ error: safe ? message : 'Something went wrong' });
+  const details = err.name === 'HttpError' && err.details ? err.details : {};
+  res.status(status).json({ ...details, error: safe ? message : 'Something went wrong' });
 }
 
 module.exports = { notFound, errorHandler };

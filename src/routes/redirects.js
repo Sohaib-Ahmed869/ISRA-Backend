@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const Redirect = require('../models/Redirect');
 const { crudRouter } = require('./crud');
-const { requireAdmin } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/auth');
 const { validate, z } = require('../middleware/validate');
 const { createError } = require('../utils/httpError');
 const { normalizePath } = require('../services/redirects');
@@ -48,7 +48,7 @@ const adminRouter = crudRouter({
   Model: Redirect,
   name: 'redirect',
   createSchema,
-  guard: requireAdmin,
+  guard: requirePermission('settings'),
   searchFields: ['from', 'to'],
   sort: { from: 1 },
   prepare: (body, existing) => {

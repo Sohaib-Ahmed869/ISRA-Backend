@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Donor = require('../models/Donor');
 const { createError } = require('../utils/httpError');
+const { findRole, isSuperAdmin } = require('../services/roles');
 const { JWT_EXPIRES_IN, DONOR_JWT_EXPIRES_IN, DONOR_TOKEN_TYPE } = require('../config/constants');
 
 function jwtSecret() {
@@ -44,6 +45,11 @@ async function requireAuth(req, res, next) {
   const user = await User.findById(payload.sub);
   if (!user) throw createError(401, 'Invalid or expired token');
   req.user = user;
+  // The role and its permissions come from the database on every request, never from the
+  // token or the browser, so a changed or removed role applies at once.
+  req.role = await findRole(user.role);
+  req.permissions = new Set(req.role ? req.role.permissions : []);
+  req.isSuperAdmin = isSuperAdmin(user.role);
   next();
 }
 
@@ -81,26 +87,47 @@ async function optionalDonor(req) {
   }
 }
 
-function requireRole(...roles) {
-  return [
-    requireAuth,
-    (req, res, next) => {
-      if (!roles.includes(req.user.role)) throw createError(403, 'You do not have permission');
-      next();
-    },
-  ];
+// After requireAuth: lets through staff holding at least one of the permissions (the super
+// admin holds them all). For a route that needs less or more than the rest of its router.
+function allow(...names) {
+  return (req, res, next) => {
+    if (req.isSuperAdmin || names.some((name) => req.permissions.has(name))) return next();
+    throw createError(403, 'You do not have permission');
+  };
 }
 
-// Editors manage content; only admins manage users, settings, navigation and redirects.
-const requireAdmin = requireRole('admin');
-const requireEditor = requireRole('admin', 'editor');
+// Staff who hold at least one of the permissions.
+function requirePermission(...names) {
+  return [requireAuth, allow(...names)];
+}
+
+// Any staff member with access to some part of the CMS. Used where every editing screen needs
+// the same helper (the media picker and uploads inside every record form).
+const requireStaff = [
+  requireAuth,
+  (req, res, next) => {
+    if (req.isSuperAdmin || req.permissions.size) return next();
+    throw createError(403, 'You do not have permission');
+  },
+];
+
+// Users and roles: the super admin only. No permission can be granted for this.
+const requireAdmin = [
+  requireAuth,
+  (req, res, next) => {
+    if (!req.isSuperAdmin) throw createError(403, 'You do not have permission');
+    next();
+  },
+];
 
 module.exports = {
   signToken,
   signDonorToken,
   requireAuth,
   requireAdmin,
-  requireEditor,
+  requirePermission,
+  requireStaff,
+  allow,
   requireDonor,
   optionalDonor,
 };

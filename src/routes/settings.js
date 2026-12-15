@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const SiteSettings = require('../models/SiteSettings');
-const { requireAdmin } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/auth');
 const { validate, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { revalidate, TAGS } = require('../services/revalidate');
@@ -68,7 +68,7 @@ publicRouter.get('/', async (req, res) => {
 
 // Admin only: /api/admin/settings
 const adminRouter = Router();
-adminRouter.use(requireAdmin);
+adminRouter.use(requirePermission('settings'));
 
 adminRouter.get('/', async (req, res) => {
   res.json({ settings: adminSettings(await SiteSettings.getSingleton()) });

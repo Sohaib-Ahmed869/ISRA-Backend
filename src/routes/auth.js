@@ -5,6 +5,7 @@ const { signToken, requireAuth } = require('../middleware/auth');
 const { validate, z } = require('../middleware/validate');
 const { loginLimiter } = require('../middleware/rateLimit');
 const { createError } = require('../utils/httpError');
+const { findRole, currentKey, isSuperAdmin } = require('../services/roles');
 
 const router = Router();
 
@@ -13,8 +14,19 @@ const loginSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
-function publicUser(user) {
-  return { id: String(user._id), name: user.name, email: user.email, role: user.role };
+// The signed in user with what their role opens. The CMS uses it to show only those screens;
+// the API checks every request on its own (middleware/auth.js).
+async function publicUser(user) {
+  const role = await findRole(user.role);
+  return {
+    id: String(user._id),
+    name: user.name,
+    email: user.email,
+    role: currentKey(user.role),
+    roleName: role ? role.name : 'No role',
+    superAdmin: isSuperAdmin(user.role),
+    permissions: role ? role.permissions : [],
+  };
 }
 
 router.post('/login', loginLimiter, validate(loginSchema), async (req, res) => {
@@ -26,11 +38,11 @@ router.post('/login', loginLimiter, validate(loginSchema), async (req, res) => {
   const token = signToken(user);
   user.lastLoginAt = new Date();
   await user.save();
-  res.json({ token, user: publicUser(user) });
+  res.json({ token, user: await publicUser(user) });
 });
 
-router.get('/me', requireAuth, (req, res) => {
-  res.json({ user: publicUser(req.user) });
+router.get('/me', requireAuth, async (req, res) => {
+  res.json({ user: await publicUser(req.user) });
 });
 
 module.exports = router;

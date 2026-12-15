@@ -3,11 +3,14 @@ const mongoose = require('mongoose');
 const Event = require('../models/Event');
 const EventCategory = require('../models/EventCategory');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { objectId, optionalText, seoSchema, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
 const { createError } = require('../utils/httpError');
 const { revalidate, TAGS } = require('../services/revalidate');
+const { addPathRedirect } = require('../services/redirects');
+const { replaceEventSlug } = require('../services/references');
 const {
   EVENT_LOCATIONS,
   RECORD_STATUSES,
@@ -151,6 +154,7 @@ function eventPaths(...docs) {
 
 const adminRouter = crudRouter({
   Model: Event,
+  guard: requirePermission('events'),
   name: 'event',
   createSchema,
   slugFrom: 'title',
@@ -162,8 +166,20 @@ const adminRouter = crudRouter({
       throw createError(400, 'Event category not found');
     }
   },
-  afterChange: (doc, previous) =>
-    revalidate({ tags: [TAGS.events], paths: eventPaths(doc, previous) }),
+  afterChange: async (doc, previous) => {
+    const paths = eventPaths(doc, previous);
+    const tags = [TAGS.events];
+    // A new address: the old link keeps working (301) and Featured event blocks follow it.
+    if (doc && previous && doc.slug !== previous.slug) {
+      if (previous.status === 'published') {
+        await addPathRedirect(PUBLIC_PATHS.event(previous.slug), PUBLIC_PATHS.event(doc.slug));
+        tags.push(TAGS.redirects);
+      }
+      paths.push(...(await replaceEventSlug(previous.slug, doc.slug)));
+      tags.push(TAGS.pages);
+    }
+    await revalidate({ tags, paths });
+  },
 });
 
 module.exports = { publicRouter, adminRouter };

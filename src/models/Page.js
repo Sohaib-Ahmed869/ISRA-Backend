@@ -17,6 +17,8 @@ const pageSchema = new Schema(
     seo: { type: seoSchema, default: () => ({}) },
     headerStyle: { type: String, enum: HEADER_STYLES, default: 'solid' },
     publishedAt: { type: Date, default: null },
+    // True when the saved draft holds changes the live page does not have yet.
+    draftChanged: { type: Boolean, default: false },
     updatedBy: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     // Plain text pulled out of the published Puck data, used by site search.
     searchText: { type: String, default: '' },

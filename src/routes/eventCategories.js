@@ -2,6 +2,7 @@ const { Router } = require('express');
 const Event = require('../models/Event');
 const EventCategory = require('../models/EventCategory');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { revalidate, TAGS } = require('../services/revalidate');
@@ -24,6 +25,7 @@ publicRouter.get('/', async (req, res) => {
 // Admin: /api/admin/event-categories
 const adminRouter = crudRouter({
   Model: EventCategory,
+  guard: requirePermission('events'),
   name: 'category',
   createSchema,
   slugFrom: 'name',

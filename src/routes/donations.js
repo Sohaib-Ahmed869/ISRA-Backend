@@ -4,7 +4,7 @@ const Donation = require('../models/Donation');
 const Fund = require('../models/Fund');
 const Donor = require('../models/Donor');
 const { getStripe, isTestMode } = require('../config/stripe');
-const { requireEditor, optionalDonor } = require('../middleware/auth');
+const { requirePermission, allow, optionalDonor } = require('../middleware/auth');
 const { validate, validateIdParam, objectId, z } = require('../middleware/validate');
 const { donationCheckoutLimiter } = require('../middleware/rateLimit');
 const { serialize } = require('../utils/serialize');
@@ -227,7 +227,8 @@ publicRouter.get('/session/:id', async (req, res) => {
 // ---------------------------------------------------------------------------------------------
 
 const adminRouter = Router();
-adminRouter.use(requireEditor);
+// The donor screen opens and resends a gift's receipt, so donors reach those two as well.
+adminRouter.use(requirePermission('donations', 'donors'));
 adminRouter.param('id', validateIdParam);
 
 function parseDate(value, name) {
@@ -265,7 +266,7 @@ function donationFilter(query) {
   return filter;
 }
 
-adminRouter.get('/', async (req, res) => {
+adminRouter.get('/', allow('donations'), async (req, res) => {
   const paging = parsePaging(req.query, ADMIN_PAGE_SIZE);
   const filter = donationFilter(req.query);
   const [items, total, paid] = await Promise.all([
@@ -282,7 +283,7 @@ adminRouter.get('/', async (req, res) => {
   });
 });
 
-adminRouter.get('/export', async (req, res) => {
+adminRouter.get('/export', allow('donations'), async (req, res) => {
   const donations = await Donation.find(donationFilter(req.query)).sort({ createdAt: -1 }).lean();
   const money = (cents) => (cents / 100).toFixed(2);
   const rows = donations.map((donation) => [
@@ -340,7 +341,7 @@ function rangeBound(value, name, { endOfDay = false } = {}) {
 
 // Everything the CMS donations dashboard shows, for payments paid from `from` up to and
 // including the day `to`. Both optional (all time). Only paid money counts; refunds are out.
-adminRouter.get('/stats', async (req, res) => {
+adminRouter.get('/stats', allow('donations'), async (req, res) => {
   const { from, to } = dateRange(req.query);
   if (from && to && from >= to) throw createError(400, 'from must be before to');
   const stats = await dashboardStats({
@@ -392,7 +393,7 @@ adminRouter.post('/:id/resend-receipt', async (req, res) => {
   res.json({ emailStatus });
 });
 
-adminRouter.get('/:id', async (req, res) => {
+adminRouter.get('/:id', allow('donations'), async (req, res) => {
   const donation = await Donation.findById(req.params.id);
   if (!donation) throw createError(404, 'donation not found');
   res.json({ donation: serialize(donation) });

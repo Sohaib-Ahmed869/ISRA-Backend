@@ -1,11 +1,13 @@
 const { Router } = require('express');
 const Course = require('../models/Course');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter, escapeRegex } = require('../utils/paginate');
 const { createError } = require('../utils/httpError');
 const { revalidate, TAGS } = require('../services/revalidate');
+const { addPathRedirect } = require('../services/redirects');
 const { cleanHtml } = require('../services/richText');
 const { COURSE_KINDS, COURSE_STATUSES, MAX_PAGE_SIZE } = require('../config/constants');
 
@@ -119,17 +121,32 @@ publicRouter.get('/:slug', async (req, res) => {
 
 const adminRouter = crudRouter({
   Model: Course,
+  guard: requirePermission('courses'),
   name: 'course',
   createSchema,
   slugFrom: 'title',
   filters: buildFilter,
   prepare,
   sort: SORT,
-  afterChange: (doc, previous) =>
-    revalidate({
-      tags: [TAGS.courses],
+  afterChange: async (doc, previous) => {
+    const tags = [TAGS.courses];
+    // A published course that moved keeps its old link working (301).
+    if (
+      doc &&
+      previous &&
+      previous.status === 'published' &&
+      previous.pagePath &&
+      doc.pagePath &&
+      doc.pagePath !== previous.pagePath
+    ) {
+      await addPathRedirect(previous.pagePath, doc.pagePath);
+      tags.push(TAGS.redirects);
+    }
+    await revalidate({
+      tags,
       paths: [doc, previous].filter(Boolean).map((course) => course.pagePath),
-    }),
+    });
+  },
 });
 
 module.exports = { publicRouter, adminRouter };

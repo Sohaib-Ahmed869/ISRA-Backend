@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const Fund = require('../models/Fund');
 const { crudRouter } = require('./crud');
+const { requirePermission } = require('../middleware/auth');
 const { optionalText, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { revalidate, TAGS } = require('../services/revalidate');
@@ -26,6 +27,7 @@ publicRouter.get('/', async (req, res) => {
 // Admin: /api/admin/funds
 const adminRouter = crudRouter({
   Model: Fund,
+  guard: requirePermission('funds'),
   name: 'fund',
   createSchema,
   slugFrom: 'name',

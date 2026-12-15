@@ -2,7 +2,8 @@ const { Router } = require('express');
 const mongoose = require('mongoose');
 const Page = require('../models/Page');
 const PageRevision = require('../models/PageRevision');
-const { requireEditor } = require('../middleware/auth');
+const Course = require('../models/Course');
+const { requirePermission, allow } = require('../middleware/auth');
 const { validate, validateIdParam, objectId, seoSchema, z } = require('../middleware/validate');
 const { serialize } = require('../utils/serialize');
 const { parsePaging, paged, searchFilter } = require('../utils/paginate');
@@ -17,6 +18,9 @@ const {
   movePage,
   buildBreadcrumbs,
   publishPage,
+  draftDiffers,
+  replaceDraft,
+  templateKind,
 } = require('../services/pages');
 const {
   PAGE_AREAS,
@@ -41,7 +45,12 @@ const createSchema = z.object({
   seo: seoSchema,
   headerStyle: z.enum(HEADER_STYLES).optional(),
 });
-const updateSchema = createSchema.partial();
+const updateSchema = createSchema.partial().extend({
+  // When the editor opened (or last saved) the page. A later save by someone else is a conflict.
+  baseUpdatedAt: z.string().optional(),
+  // Save anyway, over a newer version.
+  force: z.boolean().optional(),
+});
 const publishSchema = z.object({ label: z.string().trim().max(120).optional() });
 
 const LIST_FIELDS = '-draftData -publishedData -searchText';
@@ -52,11 +61,47 @@ async function loadPage(id) {
   return page;
 }
 
+const TEMPLATE_NAMES = {
+  course: 'every course page',
+  event: 'every event page',
+  article: 'every article page',
+  publication: 'every publication page',
+};
+
+// A course drawn at this address hides the page there (ISRA-Frontend app/(site)/[[...slug]]).
+async function coursesByPath() {
+  const courses = await Course.find({ kind: 'university', status: 'published' })
+    .select('title pagePath')
+    .lean();
+  return new Map(
+    courses.map((course) => [course.pagePath, { id: String(course._id), title: course.title }]),
+  );
+}
+
+// How a page relates to the records drawn with it: the layout of a record kind, or an address
+// a course page has taken over.
+function links(page, courses) {
+  return {
+    template: templateKind(page),
+    shownByCourse: courses.get(page.fullPath) || null,
+  };
+}
+
 // Full admin shape: draftData and publishedData included, search text left out.
-function adminPage(page) {
+async function adminPage(page) {
   const out = serialize(page);
   delete out.searchText;
-  return out;
+  return { ...out, ...links(page, await coursesByPath()) };
+}
+
+function assertNotTemplate(page, action) {
+  const kind = templateKind(page);
+  if (kind) {
+    throw createError(
+      409,
+      `This page is the layout of ${TEMPLATE_NAMES[kind]}, so it cannot be ${action}.`,
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -86,10 +131,11 @@ router.get('/by-path', async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// Admin (editor or admin)
+// Admin. The page list and tree also feed the link pickers of the menu editor and course
+// screens; everything else needs the pages permission.
 // ---------------------------------------------------------------------------------------------
 
-router.use(requireEditor);
+router.use(requirePermission('pages', 'navigation', 'courses'));
 
 router.get('/', async (req, res) => {
   const paging = parsePaging(req.query, ADMIN_PAGE_SIZE);
@@ -103,7 +149,7 @@ router.get('/', async (req, res) => {
     filter.parent = parent;
   }
 
-  const [items, total] = await Promise.all([
+  const [items, total, courses] = await Promise.all([
     Page.find(filter)
       .select(LIST_FIELDS)
       .populate('updatedBy', 'name')
@@ -111,8 +157,10 @@ router.get('/', async (req, res) => {
       .skip(paging.skip)
       .limit(paging.limit),
     Page.countDocuments(filter),
+    coursesByPath(),
   ]);
-  res.json(paged(serialize(items), total, paging));
+  const rows = items.map((page) => ({ ...serialize(page), ...links(page, courses) }));
+  res.json(paged(rows, total, paging));
 });
 
 router.get('/tree', async (req, res) => {
@@ -141,11 +189,11 @@ router.get('/tree', async (req, res) => {
   res.json({ items: roots.sort(byPath) });
 });
 
-router.get('/:id', async (req, res) => {
-  res.json({ page: adminPage(await loadPage(req.params.id)) });
+router.get('/:id', allow('pages'), async (req, res) => {
+  res.json({ page: await adminPage(await loadPage(req.params.id)) });
 });
 
-router.post('/', validate(createSchema), async (req, res) => {
+router.post('/', allow('pages'), validate(createSchema), async (req, res) => {
   const { slug, parent: parentId, ...fields } = req.body;
   const parent = await loadParent(parentId);
   const finalSlug = await uniquePageSlug(slug || fields.title, parent);
@@ -157,30 +205,51 @@ router.post('/', validate(createSchema), async (req, res) => {
     updatedBy: req.user._id,
   });
   await revalidatePages([]);
-  res.status(201).json({ page: adminPage(page) });
+  res.status(201).json({ page: await adminPage(page) });
 });
 
 // Saves the draft and page settings. Creates no revision; publishing is a separate call.
-router.put('/:id', validate(updateSchema), async (req, res) => {
+router.put('/:id', allow('pages'), validate(updateSchema), async (req, res) => {
   const page = await loadPage(req.params.id);
-  const { slug, parent: parentId, ...fields } = req.body;
+  const { slug, parent: parentId, baseUpdatedAt, force, ...fields } = req.body;
+
+  // Two people (or two tabs) editing the same page: the later save must not silently undo the
+  // earlier one. The editor sends when its copy was loaded; a newer copy is a conflict.
+  const base = baseUpdatedAt ? new Date(baseUpdatedAt).getTime() : null;
+  if (base !== null && !force && page.updatedAt.getTime() !== base) {
+    await page.populate('updatedBy', 'name');
+    throw createError(409, 'Someone saved this page after you opened it.', {
+      conflict: {
+        updatedAt: page.updatedAt,
+        updatedBy: page.updatedBy ? page.updatedBy.name : null,
+      },
+    });
+  }
 
   page.set(fields);
-  if (fields.draftData) page.markModified('draftData');
+  if (fields.draftData) {
+    page.markModified('draftData');
+    page.draftChanged = draftDiffers(page);
+  }
   page.updatedBy = req.user._id;
 
   const wantedSlug = slug !== undefined ? slugify(slug) : undefined;
+  const moving =
+    (wantedSlug && wantedSlug !== page.slug) ||
+    (parentId !== undefined && String(parentId || '') !== String(page.parent || ''));
+  if (moving) assertNotTemplate(page, 'moved');
   const moved = await movePage(page, { slug: wantedSlug || undefined, parentId });
   await page.save();
 
   const paths = moved.flatMap((move) => [move.from, move.to]);
   if (page.status === 'published') paths.push(page.fullPath);
   await revalidatePages(paths, moved.some((move) => move.published) ? [TAGS.redirects] : []);
-  res.json({ page: adminPage(page) });
+  res.json({ page: await adminPage(page) });
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', allow('pages'), async (req, res) => {
   const page = await loadPage(req.params.id);
+  assertNotTemplate(page, 'deleted');
   if (await Page.exists({ parent: page._id })) {
     throw createError(409, 'This page has child pages. Move or delete them first.');
   }
@@ -190,25 +259,26 @@ router.delete('/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
-router.post('/:id/publish', validate(publishSchema), async (req, res) => {
+router.post('/:id/publish', allow('pages'), validate(publishSchema), async (req, res) => {
   const page = await loadPage(req.params.id);
   await publishPage(page, { user: req.user, label: req.body.label });
   // The menus show a page's links again once it is published (services/navigation.js).
   await revalidatePages([page.fullPath], [TAGS.navigation]);
-  res.json({ page: adminPage(page) });
+  res.json({ page: await adminPage(page) });
 });
 
-router.post('/:id/unpublish', async (req, res) => {
+router.post('/:id/unpublish', allow('pages'), async (req, res) => {
   const page = await loadPage(req.params.id);
+  assertNotTemplate(page, 'hidden');
   page.status = 'draft';
   page.updatedBy = req.user._id;
   await page.save();
   // Hidden: off the site and out of the menus (services/navigation.js).
   await revalidatePages([page.fullPath], [TAGS.navigation]);
-  res.json({ page: adminPage(page) });
+  res.json({ page: await adminPage(page) });
 });
 
-router.post('/:id/duplicate', async (req, res) => {
+router.post('/:id/duplicate', allow('pages'), async (req, res) => {
   const source = await loadPage(req.params.id);
   const parent = await loadParent(source.parent);
   const slug = await uniquePageSlug(`${source.slug}-copy`, parent);
@@ -225,28 +295,60 @@ router.post('/:id/duplicate', async (req, res) => {
     updatedBy: req.user._id,
   });
   await revalidatePages([]);
-  res.status(201).json({ page: adminPage(copy) });
+  res.status(201).json({ page: await adminPage(copy) });
 });
 
-router.get('/:id/revisions', async (req, res) => {
+router.get('/:id/revisions', allow('pages'), async (req, res) => {
   const page = await loadPage(req.params.id);
   const items = await PageRevision.find({ page: page._id })
     .select('-data')
     .populate('createdBy', 'name')
     .sort({ createdAt: -1, _id: -1 });
-  res.json({ items: serialize(items) });
+  // Revisions from before kinds existed are publish revisions.
+  res.json({
+    items: serialize(items).map((item) => ({ ...item, kind: item.kind || 'published' })),
+  });
 });
 
-// Copies the revision into draftData. The live page changes only on the next publish.
-router.post('/:id/revisions/:rev/restore', async (req, res) => {
-  const page = await loadPage(req.params.id);
-  const revision = await PageRevision.findOne({ _id: req.params.rev, page: page._id });
+async function loadRevision(page, id) {
+  const revision = await PageRevision.findOne({ _id: id, page: page._id });
   if (!revision) throw createError(404, 'revision not found');
-  page.draftData = revision.data;
-  page.markModified('draftData');
-  page.updatedBy = req.user._id;
-  await page.save();
-  res.json({ page: adminPage(page) });
+  return revision;
+}
+
+// One revision with its data, to look at in the editor before restoring it.
+router.get('/:id/revisions/:rev', allow('pages'), async (req, res) => {
+  const page = await loadPage(req.params.id);
+  const revision = await loadRevision(page, req.params.rev);
+  await revision.populate('createdBy', 'name');
+  const out = serialize(revision);
+  res.json({ revision: { ...out, kind: out.kind || 'published' } });
+});
+
+// Copies the revision into draftData, keeping the draft it replaces as a backup revision.
+// The live page changes only on the next publish.
+router.post('/:id/revisions/:rev/restore', allow('pages'), async (req, res) => {
+  const page = await loadPage(req.params.id);
+  const revision = await loadRevision(page, req.params.rev);
+  const when = revision.createdAt.toISOString().slice(0, 16).replace('T', ' ');
+  await replaceDraft(page, revision.data, {
+    user: req.user,
+    label: `Draft before restoring ${revision.label || when}`,
+  });
+  res.json({ page: await adminPage(page) });
+});
+
+// Throws the draft away and starts again from the live page (the draft is kept as a backup).
+router.post('/:id/revert', allow('pages'), async (req, res) => {
+  const page = await loadPage(req.params.id);
+  if (page.status !== 'published' || !page.publishedData) {
+    throw createError(409, 'This page has no live version to go back to.');
+  }
+  await replaceDraft(page, page.publishedData, {
+    user: req.user,
+    label: 'Draft before going back to the live page',
+  });
+  res.json({ page: await adminPage(page) });
 });
 
 module.exports = router;

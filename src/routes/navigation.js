@@ -1,6 +1,6 @@
 const { Router } = require('express');
 const Navigation = require('../models/Navigation');
-const { requireAdmin } = require('../middleware/auth');
+const { requirePermission } = require('../middleware/auth');
 const { validate, z } = require('../middleware/validate');
 const { createError } = require('../utils/httpError');
 const { revalidate, TAGS } = require('../services/revalidate');
@@ -53,9 +53,9 @@ publicRouter.get('/:key', async (req, res) => {
   res.json({ navigation: { key: req.params.key, items } });
 });
 
-// Admin only: /api/admin/navigation/:key
+// Staff with the navigation permission: /api/admin/navigation/:key
 const adminRouter = Router();
-adminRouter.use(requireAdmin);
+adminRouter.use(requirePermission('navigation'));
 adminRouter.param('key', assertKey);
 
 // The whole stored menu for the menu editor, hidden links included, each marked so the editor

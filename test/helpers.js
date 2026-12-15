@@ -1,4 +1,5 @@
-// Shared test setup: an in-memory MongoDB, the express app, one admin and one editor.
+// Shared test setup: an in-memory MongoDB, the express app, a super admin, a legacy editor (read
+// as a content manager) and a finance manager.
 // Every credential style variable is cleared so the tests never touch a real service.
 for (const name of [
   'MONGODB_URI',
@@ -48,6 +49,12 @@ async function setup() {
     passwordHash,
     role: 'editor',
   });
+  const finance = await User.create({
+    name: 'Fay Finance',
+    email: 'finance@test.local',
+    passwordHash,
+    role: 'finance-manager',
+  });
 
   const request = supertest(app);
   const as = (user) => {
@@ -62,7 +69,17 @@ async function setup() {
     };
   };
 
-  return { request, admin, editor, asAdmin: as(admin), asEditor: as(editor), PASSWORD };
+  return {
+    request,
+    admin,
+    editor,
+    finance,
+    asAdmin: as(admin),
+    asEditor: as(editor),
+    asFinance: as(finance),
+    as,
+    PASSWORD,
+  };
 }
 
 async function teardown() {
