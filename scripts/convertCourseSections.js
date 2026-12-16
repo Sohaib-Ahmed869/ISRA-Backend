@@ -266,14 +266,15 @@ function takePart(spec, reader) {
         // The heading is the step's title, the other line its text, in either order.
         const title = lines.find((line) => line.tag === 'h3') ?? lines[0];
         const text = lines.find((line) => line !== title);
-        part.items.push({ title: title?.text ?? '', text: text?.html ?? '', image: '' });
+        part.items.push({ title: title?.text ?? '', text: text?.text ?? '', image: '' });
       }
       break;
     }
     case 'people':
       if (reader.is('h3')) part.heading = reader.next().text;
       part.text = reader.paragraphs();
-      part.items = reader.pairs();
+      // A person's role is one plain line.
+      part.items = reader.pairs().map((item) => ({ ...item, text: plain(item.text) }));
       break;
     case 'quote':
       part.text = reader.paragraphs();
