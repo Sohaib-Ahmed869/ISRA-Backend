@@ -10,6 +10,7 @@
 //                                                    dev:memory stack)
 //   node scripts/convertCourseSections.js --push --live   to the live backend: asks for its
 //                                                    address, the admin email and the password
+//   ... --only <course-slug>                         only that course (to check one first)
 //
 // Environment (read at run time only, never stored): API_URL, PUSH_EMAIL, PUSH_PASSWORD, as for
 // scripts/pushPages.js.
@@ -377,7 +378,11 @@ async function push() {
   if (!EMAIL || !PASSWORD) throw new Error('Set PUSH_EMAIL and PUSH_PASSWORD for a non local API');
   token = (await api('POST', '/api/auth/login', { email: EMAIL, password: PASSWORD })).token;
   const { items } = await api('GET', '/api/admin/courses?limit=100');
-  for (const slug of Object.keys(RECIPES)) {
+  const only = process.argv.includes('--only')
+    ? process.argv[process.argv.indexOf('--only') + 1]
+    : '';
+  if (only && !RECIPES[only]) throw new Error(`--only: no recipe for "${only}"`);
+  for (const slug of only ? [only] : Object.keys(RECIPES)) {
     const course = items.find((item) => item.slug === slug);
     if (!course) {
       console.log(`  not found: ${slug}`);
@@ -386,7 +391,17 @@ async function push() {
     const converted = convertCourse(course);
     if (converted === course) continue;
     await api('PUT', `/api/admin/courses/${course.id}`, { sections: converted.sections });
-    console.log(`  saved ${slug}`);
+    // A backend from before course parts (ISRA-130) drops them, which would leave a section with
+    // less text than before: read the course back and put the old sections back if so.
+    const { items: after } = await api('GET', '/api/admin/courses?limit=100');
+    const saved = after.find((item) => item.id === course.id);
+    const kept = (saved?.sections ?? []).filter((section) => section.parts?.length).length;
+    const wanted = converted.sections.filter((section) => section.parts?.length).length;
+    if (kept < wanted) {
+      await api('PUT', `/api/admin/courses/${course.id}`, { sections: course.sections });
+      throw new Error(`${slug}: the backend did not keep the parts; old sections put back`);
+    }
+    console.log(`  saved ${slug} (${kept} sections with design parts)`);
   }
 }
 
