@@ -28,6 +28,7 @@ const adminMonthly = require('./routes/adminMonthly');
 const redirects = require('./routes/redirects');
 const searchRouter = require('./routes/search');
 const sitemapRouter = require('./routes/sitemap');
+const analytics = require('./routes/analytics');
 
 const app = express();
 
@@ -70,6 +71,7 @@ app.use('/api/donations', donations.publicRouter);
 app.use('/api/redirects', redirects.publicRouter);
 app.use('/api/search', searchRouter);
 app.use('/api/sitemap', sitemapRouter);
+app.use('/api/track', analytics.publicRouter);
 
 // Admin routers (JWT)
 app.use('/api/admin/users', usersRouter);
@@ -88,6 +90,7 @@ app.use('/api/admin/donations', donations.adminRouter);
 app.use('/api/admin/donors', adminDonors);
 app.use('/api/admin/monthly', adminMonthly);
 app.use('/api/admin/redirects', redirects.adminRouter);
+app.use('/api/admin/analytics', analytics.adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -28,6 +28,7 @@ module.exports = {
     'funds',
     'navigation',
     'settings',
+    'analytics',
   ],
   BUILT_IN_ROLES: [
     {
@@ -214,6 +215,8 @@ module.exports = {
     login: { windowMs: 15 * 60 * 1000, limit: 20 },
     formSubmit: { windowMs: 10 * 60 * 1000, limit: 20 },
     donationCheckout: { windowMs: 10 * 60 * 1000, limit: 20 },
+    // The site's own engagement tracker: page views and clicks from one browser.
+    track: { windowMs: 60 * 1000, limit: 120 },
     // Donor accounts. Login counts failed attempts only, like the staff login.
     donorRegister: { windowMs: 60 * 60 * 1000, limit: 10 },
     donorLogin: { windowMs: 15 * 60 * 1000, limit: 20 },
@@ -221,6 +224,54 @@ module.exports = {
     donorResendCode: { windowMs: 15 * 60 * 1000, limit: 5 },
     donorForgotPassword: { windowMs: 15 * 60 * 1000, limit: 5 },
     donorResetPassword: { windowMs: 15 * 60 * 1000, limit: 20 },
+  },
+
+  // Engagement tracker (routes/analytics.js). No cookies: a visitor is a hash of the address,
+  // the browser and the Sydney day, so the same person counts once a day. Raw events expire
+  // after about 13 months.
+  ANALYTICS_EVENT_TYPES: ['pageview', 'cta', 'download', 'outbound'],
+  ANALYTICS_DEVICES: ['mobile', 'tablet', 'desktop'],
+  ANALYTICS_RETENTION_DAYS: 400,
+  ANALYTICS_TOP: 10,
+  // Never tracked: the CMS, the donor portal, editor previews and the API.
+  ANALYTICS_SKIP_PATHS: /^\/(admin|donor|cms-preview|api)(\/|$)/,
+  ANALYTICS_BOT_AGENTS:
+    /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|curl|wget|python|axios|node-fetch|httpclient/i,
+  // Pages that count as the donate page in the giving funnel.
+  ANALYTICS_DONATE_PATH: /(^|\/)donate($|[/-])/,
+  // What a form's submissions count as on the analytics dashboard. A form with no group of its
+  // own uses FORM_GROUP_DEFAULTS by key, and any other form counts as a general enquiry.
+  FORM_GROUPS: [
+    'study',
+    'program',
+    'school',
+    'event',
+    'giving',
+    'volunteer',
+    'newsletter',
+    'general',
+  ],
+  FORM_GROUP_DEFAULTS: {
+    'find-a-course': 'study',
+    'undergraduate-courses': 'study',
+    'community-programs': 'program',
+    'new-to-islam-support': 'program',
+    'community-talks': 'program',
+    'book-a-community-talk': 'program',
+    'society-and-culture': 'school',
+    'student-workshops': 'school',
+    'speaker-requests': 'school',
+    'teacher-in-service': 'school',
+    'islamic-education-services': 'school',
+    'school-services-enquiry': 'school',
+    'event-detail': 'event',
+    'event-detail-variant-2': 'event',
+    pledge: 'giving',
+    'make-a-pledge': 'giving',
+    'sponsor-a-program': 'giving',
+    volunteer: 'volunteer',
+    'isra-childrens-library': 'volunteer',
+    newsletter: 'newsletter',
   },
 
   // Integrations

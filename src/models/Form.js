@@ -1,5 +1,5 @@
 const { Schema, model } = require('mongoose');
-const { FORM_FIELD_TYPES, FORM_FIELD_WIDTHS } = require('../config/constants');
+const { FORM_FIELD_TYPES, FORM_FIELD_WIDTHS, FORM_GROUPS } = require('../config/constants');
 
 const fieldSchema = new Schema(
   {
@@ -28,6 +28,9 @@ const formSchema = new Schema(
     },
     // Optional confirmation email to the person who submitted (needs an email field).
     sendConfirmation: { type: Boolean, default: false },
+    // What its submissions count as on the analytics dashboard; empty uses the default for its
+    // key (FORM_GROUP_DEFAULTS).
+    group: { type: String, enum: [...FORM_GROUPS, ''], default: '' },
   },
   { timestamps: true },
 );

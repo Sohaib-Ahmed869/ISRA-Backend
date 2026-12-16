@@ -15,7 +15,12 @@ const { verifyRecaptcha } = require('../services/recaptcha');
 const { sendFormNotification, sendFormConfirmation } = require('../services/mailer');
 const { revalidate, revalidatePages, TAGS } = require('../services/revalidate');
 const { pagesUsingForm } = require('../services/references');
-const { FORM_FIELD_TYPES, FORM_FIELD_WIDTHS, ADMIN_PAGE_SIZE } = require('../config/constants');
+const {
+  FORM_FIELD_TYPES,
+  FORM_FIELD_WIDTHS,
+  FORM_GROUPS,
+  ADMIN_PAGE_SIZE,
+} = require('../config/constants');
 
 const MAX_VALUE_LENGTH = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,6 +50,7 @@ const createSchema = z.object({
   recipients: z.array(z.email('Enter valid recipient emails')).optional(),
   successMessage: optionalText,
   sendConfirmation: z.boolean().optional(),
+  group: z.enum([...FORM_GROUPS, '']).optional(),
 });
 
 const submitSchema = z.object({

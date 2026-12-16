@@ -7,7 +7,8 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 - **Auth**: admin endpoints need `Authorization: Bearer <jwt>`. Tokens last 7 days.
   - Each admin endpoint needs one **permission**, named in its heading (for example
     _permission `events`_). Permissions: `pages`, `events`, `articles`, `courses`, `people`,
-    `media`, `forms`, `donations`, `donors`, `funds`, `navigation`, `settings`.
+    `media`, `forms`, `donations`, `donors`, `funds`, `navigation`, `settings`,
+    `analytics`.
   - A user has one **role**, which is a list of permissions. Built-in roles: `admin` (Super
     admin: every permission, plus users and roles), `content-manager` (pages, events, articles,
     courses, people, media, forms, navigation), `moderator` (events, forms, media) and
@@ -741,6 +742,11 @@ Field shape:
 `type`: `text` | `email` | `phone` | `select` | `checkbox` | `textarea` | `date`.
 `width`: `full` | `half`. `name` uses letters, numbers and underscores and is unique in the form.
 
+A form also has `group`, what its submissions count as on the analytics dashboard: `study` |
+`program` | `school` | `event` | `giving` | `volunteer` | `newsletter` | `general`, or `""` to use
+the default for its key (`FORM_GROUP_DEFAULTS` in `src/config/constants.js`; any other key counts
+as `general`).
+
 ### Public
 
 - `GET /api/forms/:key` → `{ "form": { "key", "name", "fields", "successMessage" } }` (no recipients).
@@ -995,6 +1001,77 @@ and the two receipt endpoints accept either:
   `lastPaidAt`. `counts` is `{ all, active, paused, past_due, cancelled }` for the tabs.
 - **monthly/:id/cancel**: ends the Stripe subscription, records
   `cancelledBy: { by: "staff", userId, name }` and emails the donor. `409` if already cancelled.
+
+## Analytics (engagement tracker)
+
+The site's own tracker, without cookies or personal data. A visitor is a one way hash of the
+address, the browser and the Sydney day, so a person counts once a day and cannot be followed
+from day to day. Only the path is kept (no query string), and only the host of a referring site.
+Events expire after 400 days.
+
+### `POST /api/track` (public, rate limited)
+
+Sent by the public site with `navigator.sendBeacon` as `text/plain` (JSON also accepted):
+
+```json
+{ "type": "pageview", "path": "/support/donate", "referrer": "https://www.google.com/" }
+{ "type": "cta", "path": "/", "label": "Enrol now", "target": "/university-courses" }
+```
+
+`type`: `pageview` | `cta` (an apply, enrol, register, book or donate link) | `download` (a file)
+| `outbound` (a link to another site). Answers `204`. Nothing is stored for robots, for browsers
+sending `DNT: 1` or `Sec-GPC: 1`, for `/admin`, `/donor`, `/cms-preview` and `/api` paths, or
+for an `Origin` other than `FRONTEND_URL`. `400` for a body that is not a known event.
+
+### `GET /api/admin/analytics/stats?from=&to=` (permission `analytics`)
+
+`from` / `to` are Sydney days, both optional (all time), as on the donations dashboard.
+
+```json
+{
+  "stats": {
+    "traffic": {
+      "visitors": 0,
+      "pageviews": 0,
+      "perDay": [{ "day": "2026-12-16", "visitors": 0, "pageviews": 0 }],
+      "topPages": [{ "path": "/", "pageviews": 0, "visitors": 0 }],
+      "referrers": [{ "host": "google.com", "visitors": 0 }],
+      "devices": { "mobile": 0, "tablet": 0, "desktop": 0 }
+    },
+    "clicks": {
+      "cta": 0,
+      "download": 0,
+      "outbound": 0,
+      "top": [{ "type": "cta", "label": "", "target": "", "count": 0 }]
+    },
+    "giving": {
+      "donatePageVisitors": 0,
+      "checkouts": 0,
+      "completed": 0,
+      "raised": 0,
+      "payments": 0,
+      "donors": 0,
+      "activeMonthlyDonors": 0
+    },
+    "enquiries": {
+      "total": 0,
+      "byGroup": { "study": 0 },
+      "byForm": [{ "id": "", "key": "", "name": "", "group": "study", "count": 0 }],
+      "eventPages": [{ "path": "/events/x", "count": 0 }],
+      "unread": 0
+    }
+  },
+  "range": { "from": null, "to": null },
+  "testMode": true
+}
+```
+
+- **giving**: `checkouts` are Stripe checkouts started in the range, `completed` those of them
+  that were paid. `raised` is paid money in the range in cents (refunds out), as on the donations
+  dashboard. `activeMonthlyDonors` is donors with an active monthly gift now.
+- **enquiries**: submissions in the range by form and by form group. `eventPages` are event
+  registrations through the site's own forms, per page. `unread` is unread submissions now,
+  leaving out newsletter sign ups.
 
 ## Redirects
 

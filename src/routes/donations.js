@@ -15,7 +15,7 @@ const { recordPaidSession } = require('../services/donations');
 const { dashboardStats, paymentRows, sumPayments } = require('../services/giving');
 const { receiptPdf, receiptFilename, sendPdf } = require('../services/receiptPdf');
 const { sendDonationReceipt } = require('../services/mailer');
-const { zonedMidnight } = require('../utils/financialYear');
+const { dateRange } = require('../utils/dateRange');
 const {
   CURRENCY,
   DONATION_FREQUENCIES,
@@ -231,18 +231,6 @@ const adminRouter = Router();
 adminRouter.use(requirePermission('donations', 'donors'));
 adminRouter.param('id', validateIdParam);
 
-function parseDate(value, name) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) throw createError(400, `${name} must be a date`);
-  return date;
-}
-
-function dateRange(query) {
-  const from = query.from ? rangeBound(query.from, 'from') : undefined;
-  const to = query.to ? rangeBound(query.to, 'to', { endOfDay: true }) : undefined;
-  return { from, to };
-}
-
 // Filters on the gift itself (search, frequency, account). Dates and status are added by the
 // callers that need them.
 function giftFilter(query) {
@@ -328,16 +316,6 @@ adminRouter.get('/export', allow('donations'), async (req, res) => {
     rows,
   );
 });
-
-// A plain day (2026-07-01) is a Sydney day; anything else is read as an exact time.
-function rangeBound(value, name, { endOfDay = false } = {}) {
-  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
-  if (day) {
-    const [year, month, date] = day.slice(1).map(Number);
-    return zonedMidnight(year, month, date + (endOfDay ? 1 : 0));
-  }
-  return parseDate(value, name);
-}
 
 // Everything the CMS donations dashboard shows, for payments paid from `from` up to and
 // including the day `to`. Both optional (all time). Only paid money counts; refunds are out.

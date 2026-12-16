@@ -20,6 +20,7 @@ module.exports = {
   loginLimiter: limiter(RATE_LIMITS.login, { skipSuccessfulRequests: true }),
   formSubmitLimiter: limiter(RATE_LIMITS.formSubmit),
   donationCheckoutLimiter: limiter(RATE_LIMITS.donationCheckout),
+  trackLimiter: limiter(RATE_LIMITS.track),
 
   // Donor accounts: separate counters from the staff login.
   donorRegisterLimiter: limiter(RATE_LIMITS.donorRegister),
