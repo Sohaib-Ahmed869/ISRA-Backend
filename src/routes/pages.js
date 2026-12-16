@@ -153,7 +153,8 @@ router.get('/', async (req, res) => {
     Page.find(filter)
       .select(LIST_FIELDS)
       .populate('updatedBy', 'name')
-      .sort({ fullPath: 1 })
+      // ?sort=updated: the most recently saved first (the CMS dashboard); otherwise by address.
+      .sort(req.query.sort === 'updated' ? { updatedAt: -1, _id: -1 } : { fullPath: 1 })
       .skip(paging.skip)
       .limit(paging.limit),
     Page.countDocuments(filter),

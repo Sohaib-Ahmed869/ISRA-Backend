@@ -12,7 +12,7 @@ const { trackLimiter } = require('../middleware/rateLimit');
 const { createError } = require('../utils/httpError');
 const { dateRange } = require('../utils/dateRange');
 const { zonedParts } = require('../utils/financialYear');
-const { ACTIVE_MONTHLY, sumPayments } = require('../services/giving');
+const { ACTIVE_MONTHLY, paymentPipeline, sumPayments } = require('../services/giving');
 const {
   ANALYTICS_EVENT_TYPES,
   ANALYTICS_SKIP_PATHS,
@@ -288,13 +288,25 @@ async function enquiryStats(match) {
 
 async function givingStats(from, to) {
   const created = range('createdAt', { from, to });
-  const [checkouts, completed, payments, monthlyDonors] = await Promise.all([
+  const [checkouts, completed, payments, monthlyDonors, perDay] = await Promise.all([
     Donation.countDocuments(created),
     Donation.countDocuments({ ...created, status: { $in: ['paid', 'refunded'] } }),
     sumPayments({}, { from, to }),
     Donation.distinct('donor.email', ACTIVE_MONTHLY),
+    // Paid money per Sydney day, for the trend beside the total.
+    Donation.aggregate([
+      ...paymentPipeline({}, { from, to }),
+      {
+        $group: {
+          _id: { $dateToString: { date: '$paidAt', format: '%Y-%m-%d', timezone: TIME_ZONE } },
+          amount: { $sum: '$amount' },
+        },
+      },
+    ]),
   ]);
   return {
+    perDayRows: perDay,
+    firstPaidAt: payments.firstAt,
     checkouts,
     completed,
     raised: payments.total,
@@ -320,7 +332,10 @@ adminRouter.get('/stats', async (req, res) => {
 
   const totals = traffic.totals[0] || { pageviews: 0, visitors: 0 };
   const perDay = new Map(traffic.perDay.map((row) => [row._id, row]));
-  const firstDay = from || (traffic.first[0] && traffic.first[0].at);
+  const raisedPerDay = new Map(giving.perDayRows.map((row) => [row._id, row.amount]));
+  const firstVisit = traffic.first[0] && traffic.first[0].at;
+  const firstDay =
+    from || [firstVisit, giving.firstPaidAt].filter(Boolean).sort((a, b) => a - b)[0] || undefined;
   const lastDay = new Date(Math.min(Date.now(), to ? to.getTime() - 1 : Date.now()));
   const days = firstDay ? dayKeys(firstDay, lastDay) : [];
 
@@ -348,7 +363,16 @@ adminRouter.get('/stats', async (req, res) => {
         ),
       },
       clicks,
-      giving: { ...giving, donatePageVisitors: traffic.donate[0]?.visitors || 0 },
+      giving: {
+        checkouts: giving.checkouts,
+        completed: giving.completed,
+        raised: giving.raised,
+        payments: giving.payments,
+        donors: giving.donors,
+        activeMonthlyDonors: giving.activeMonthlyDonors,
+        donatePageVisitors: traffic.donate[0]?.visitors || 0,
+        perDay: days.map((day) => ({ day, amount: raisedPerDay.get(day) || 0 })),
+      },
       enquiries,
     },
     range: { from: from || null, to: to || null },

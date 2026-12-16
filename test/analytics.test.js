@@ -159,6 +159,9 @@ test('analytics stats: visitors, giving funnel and enquiries by group', async ()
   assert.equal(giving.checkouts, 3);
   assert.equal(giving.completed, 1);
   assert.equal(giving.raised, 5000);
+  // Paid money per day, today's payment on the last day.
+  assert.equal(giving.perDay.at(-1).amount, 5000);
+  assert.equal(giving.perDay.length, traffic.perDay.length);
 
   assert.equal(enquiries.total, 5);
   assert.equal(enquiries.byGroup.study, 2);
@@ -178,4 +181,22 @@ test('analytics stats: visitors, giving funnel and enquiries by group', async ()
   assert.equal(empty.stats.enquiries.total, 0);
 
   await ctx.asAdmin.get('/api/admin/analytics/stats?from=2026-02-01&to=2026-01-01').expect(400);
+});
+
+test('pages list: ?sort=updated puts the most recently saved first', async () => {
+  const Page = require('../src/models/Page');
+  await Page.deleteMany({});
+  // By address "a-older" comes first; by last save "b-newer" does.
+  const older = await Page.create({ title: 'Older', slug: 'a-older', fullPath: '/a-older' });
+  await Page.create({ title: 'Newer', slug: 'b-newer', fullPath: '/b-newer' });
+  await Page.updateOne(
+    { _id: older._id },
+    { $set: { updatedAt: new Date(Date.now() - 86400000) } },
+    { timestamps: false },
+  );
+  const titles = (body) => body.items.map((page) => page.title);
+  const recent = await ctx.asAdmin.get('/api/pages?sort=updated&limit=2').expect(200);
+  assert.deepEqual(titles(recent.body), ['Newer', 'Older']);
+  const byPath = await ctx.asAdmin.get('/api/pages?limit=2').expect(200);
+  assert.deepEqual(titles(byPath.body), ['Older', 'Newer']);
 });
