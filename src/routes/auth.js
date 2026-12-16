@@ -34,6 +34,10 @@ router.post('/login', loginLimiter, validate(loginSchema), async (req, res) => {
   const user = await User.findOne({ email });
   const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
   if (!ok) throw createError(401, 'Invalid email or password');
+  // Said only after a correct password, so it tells nothing to someone guessing.
+  if (user.revokedAt) {
+    throw createError(403, 'This account no longer has access to the CMS. Ask a super admin.');
+  }
 
   const token = signToken(user);
   user.lastLoginAt = new Date();

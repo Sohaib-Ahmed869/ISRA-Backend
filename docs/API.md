@@ -226,19 +226,27 @@ never paid is never listed.
 
 ## Users (super admin)
 
-| Method | Path                   | Body                                       | Response                        |
-| ------ | ---------------------- | ------------------------------------------ | ------------------------------- |
-| GET    | `/api/admin/users`     | query `search`, `role`, `page`, `limit`    | `{ items, total, page, pages }` |
-| GET    | `/api/admin/users/:id` |                                            | `{ user }`                      |
-| POST   | `/api/admin/users`     | `{ name, email, password, role? }`         | `201 { user }`                  |
-| PUT    | `/api/admin/users/:id` | any of `name`, `email`, `password`, `role` | `{ user }`                      |
-| DELETE | `/api/admin/users/:id` |                                            | `{ ok: true }`                  |
+| Method | Path                           | Body                                       | Response                        |
+| ------ | ------------------------------ | ------------------------------------------ | ------------------------------- |
+| GET    | `/api/admin/users`             | query `search`, `role`, `page`, `limit`    | `{ items, total, page, pages }` |
+| GET    | `/api/admin/users/:id`         |                                            | `{ user }`                      |
+| POST   | `/api/admin/users`             | `{ name, email, password, role? }`         | `201 { user }`                  |
+| PUT    | `/api/admin/users/:id`         | any of `name`, `email`, `password`, `role` | `{ user }`                      |
+| DELETE | `/api/admin/users/:id`         |                                            | `{ ok: true }`                  |
+| POST   | `/api/admin/users/:id/revoke`  | `{ reason? }`                              | `{ user }`                      |
+| POST   | `/api/admin/users/:id/restore` |                                            | `{ user }`                      |
 
-`user`: `{ id, name, email, role, roleName, lastLoginAt, createdAt, updatedAt }`. `role` is a
+`user`: `{ id, name, email, role, roleName, status, revokedAt, revokedBy: { id, name } | null, revokeReason, lastLoginAt, createdAt, updatedAt }`. `status` is `active` or `revoked`; the list takes `?status=`. `role` is a
 role key (built in or custom) and defaults to `content-manager`; `400` for a role that does not
 exist. `?role=content-manager` also finds legacy `editor` users. Passwords need 8 or more
 characters. `409` when the email is taken, when deleting yourself, or when removing or demoting
 the last super admin.
+
+- **Revoke** takes CMS access away without deleting the account: login answers `403` ("no longer
+  has access") after a correct password, and every open session gets `401` on its next request.
+  `409` when revoking yourself, an account already revoked, or the last super admin with access.
+  **Restore** gives access back.
+- A password set by the super admin for someone else ends that person's open sessions.
 
 ## Roles (super admin)
 

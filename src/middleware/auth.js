@@ -44,6 +44,11 @@ async function requireAuth(req, res, next) {
 
   const user = await User.findById(payload.sub);
   if (!user) throw createError(401, 'Invalid or expired token');
+  // A revoked account, or a session from before its password was reset, is signed out.
+  if (user.revokedAt) throw createError(401, 'This account no longer has access to the CMS');
+  if (user.passwordChangedAt && payload.iat < Math.floor(user.passwordChangedAt / 1000)) {
+    throw createError(401, 'Invalid or expired token');
+  }
   req.user = user;
   // The role and its permissions come from the database on every request, never from the
   // token or the browser, so a changed or removed role applies at once.

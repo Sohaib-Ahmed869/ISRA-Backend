@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const HIDDEN_KEYS = new Set([
   '__v',
   'passwordHash',
+  'passwordChangedAt',
   'codeHash',
   'codePurpose',
   'codeExpiresAt',

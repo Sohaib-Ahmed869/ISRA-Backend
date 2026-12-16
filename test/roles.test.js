@@ -126,3 +126,97 @@ test('a user whose custom role is gone has no access', async () => {
   await asGhost.get('/api/media').expect(403);
   await asGhost.get('/api/admin/events').expect(403);
 });
+
+test('the super admin revokes and restores a user; a revoked user is signed out at once', async () => {
+  const created = await ctx.asAdmin
+    .post('/api/admin/users')
+    .send({ name: 'Rae', email: 'rae@test.local', password: 'long-enough-pw' })
+    .expect(201);
+  const id = created.body.user.id;
+  assert.equal(created.body.user.status, 'active');
+  const login = await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'rae@test.local', password: 'long-enough-pw' })
+    .expect(200);
+  const session = (req) => req.set('Authorization', `Bearer ${login.body.token}`);
+  await session(ctx.request.get('/api/admin/events')).expect(200);
+
+  // Only the super admin revokes.
+  await ctx.asEditor.post(`/api/admin/users/${id}/revoke`).send({}).expect(403);
+  const revoked = await ctx.asAdmin
+    .post(`/api/admin/users/${id}/revoke`)
+    .send({ reason: 'Left the team' })
+    .expect(200);
+  assert.equal(revoked.body.user.status, 'revoked');
+  assert.equal(revoked.body.user.revokedBy.name, 'Ada Admin');
+  assert.equal(revoked.body.user.revokeReason, 'Left the team');
+  await ctx.asAdmin.post(`/api/admin/users/${id}/revoke`).send({}).expect(409);
+
+  // The open session ends, and signing in again is refused with a clear message.
+  const gone = await session(ctx.request.get('/api/admin/events')).expect(401);
+  assert.match(gone.body.error, /no longer has access/);
+  const refused = await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'rae@test.local', password: 'long-enough-pw' })
+    .expect(403);
+  assert.match(refused.body.error, /no longer has access/);
+  // A wrong password still says only that.
+  await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'rae@test.local', password: 'wrong-password' })
+    .expect(401);
+
+  const list = await ctx.asAdmin.get('/api/admin/users?status=revoked').expect(200);
+  assert.deepEqual(
+    list.body.items.map((item) => item.email),
+    ['rae@test.local'],
+  );
+
+  await ctx.asAdmin.post(`/api/admin/users/${id}/restore`).expect(200);
+  await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'rae@test.local', password: 'long-enough-pw' })
+    .expect(200);
+});
+
+test('nobody revokes themselves or the last super admin; a reset password ends old sessions', async () => {
+  await ctx.asAdmin.post(`/api/admin/users/${ctx.admin._id}/revoke`).send({}).expect(409);
+
+  const second = await ctx.asAdmin
+    .post('/api/admin/users')
+    .send({ name: 'Sam', email: 'sam@test.local', password: 'long-enough-pw', role: 'admin' })
+    .expect(201);
+  const sam = await User.findById(second.body.user.id);
+  // Sam revokes Ada: allowed while Sam is a super admin with access.
+  await ctx.as(sam).post(`/api/admin/users/${ctx.admin._id}/revoke`).send({}).expect(200);
+  // Now Sam is the last super admin with access and cannot be revoked or demoted.
+  await ctx.asAdmin.get('/api/admin/users').expect(401);
+  await ctx.as(sam).post(`/api/admin/users/${ctx.admin._id}/restore`).expect(200);
+  const blocked = await ctx.asAdmin.post(`/api/admin/users/${sam._id}/revoke`).send({}).expect(200);
+  assert.equal(blocked.body.user.status, 'revoked');
+  const last = await ctx.as(sam).get('/api/admin/users').expect(401);
+  assert.match(last.body.error, /no longer has access/);
+  await ctx.asAdmin.post(`/api/admin/users/${sam._id}/restore`).expect(200);
+  await ctx.asAdmin.delete(`/api/admin/users/${sam._id}`).expect(200);
+  const lastAdmin = await ctx.asAdmin.post(`/api/admin/users/${ctx.admin._id}/revoke`).send({});
+  assert.equal(lastAdmin.status, 409);
+
+  // A password set by the super admin signs that person out; a fresh sign in works.
+  const login = await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'finance@test.local', password: ctx.PASSWORD })
+    .expect(200);
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  await ctx.asAdmin
+    .put(`/api/admin/users/${ctx.finance._id}`)
+    .send({ password: 'brand-new-password' })
+    .expect(200);
+  await ctx.request
+    .get('/api/auth/me')
+    .set('Authorization', `Bearer ${login.body.token}`)
+    .expect(401);
+  await ctx.request
+    .post('/api/auth/login')
+    .send({ email: 'finance@test.local', password: 'brand-new-password' })
+    .expect(200);
+});
