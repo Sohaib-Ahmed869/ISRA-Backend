@@ -30,31 +30,361 @@
     "sections": [
       {
         "title": "Overview",
-        "body": "<h2>Build the foundations before deciding how far you want to take them.</h2><p>This is a useful first step for students who want structured university study without beginning with the commitment of a full bachelor degree.</p><h3>Broad foundation</h3><p>An overview of the Islamic worldview, theology and spirituality, with the critical skills university study asks for.</p><h3>Flexible study options</h3><p>Study part time around work and family, with the option of extra subjects to finish sooner.</p><h3>A connected community</h3><p>Taught through the collaboration between ISRA and Charles Sturt University, with optional lectures in Sydney and Melbourne.</p><h3>A pathway onwards</h3><p>Every subject credits into the longer qualification if you decide to continue.</p>"
+        "label": "Why this course",
+        "heading": "Build the foundations before deciding how far you want to take them.",
+        "intro": "<p>This is a useful first step for students who want structured university study without beginning with the commitment of a full bachelor degree.</p>",
+        "image": "/media/f/12d3e1d8e8121cac.webp",
+        "parts": [
+          {
+            "design": "features",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Broad foundation",
+                "text": "<p>An overview of the Islamic worldview, theology and spirituality, with the critical skills university study asks for.</p>",
+                "image": ""
+              },
+              {
+                "title": "Flexible study options",
+                "text": "<p>Study part time around work and family, with the option of extra subjects to finish sooner.</p>",
+                "image": ""
+              },
+              {
+                "title": "A connected community",
+                "text": "<p>Taught through the collaboration between ISRA and Charles Sturt University, with optional lectures in Sydney and Melbourne.</p>",
+                "image": ""
+              },
+              {
+                "title": "A pathway onwards",
+                "text": "<p>Every subject credits into the longer qualification if you decide to continue.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Course structure",
-        "body": "<h2>Start with the foundations, then see how they connect.</h2><p>The course brings foundational Islamic Studies into a university sequence, helping you see how belief, practice, scripture and contemporary questions relate while developing the reading and writing habits needed for further study.</p><table><thead><tr><th>Code</th><th>Subjects</th><th>Points</th><th>Typically Taken</th></tr></thead><tbody><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 1</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 1</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 2</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 2</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 3</td></tr></tbody></table><h3>Essential set (32 points)</h3><p>Complete the core subjects listed above. The current subject list and points for your intake are set out in the official course rules published by Charles Sturt University.</p><h3>Standard enrolment patterns</h3><p>Study part time around work and family, or take extra subjects each session to finish sooner. Student support can help you plan a pattern that fits the time you have each week.</p><h3>Exit points and articulation</h3><p>Every subject credits into the longer qualification if you decide to continue. Admission to the next course and the credit granted are subject to Charles Sturt University requirements.</p><h3>Graduation requirements</h3><p>Complete all required subjects and credit points for the course. The official course rules published by Charles Sturt University set out the full requirements and prevail over anything written here.</p>"
+        "label": "What you will study",
+        "heading": "Start with the foundations, then see how they connect.",
+        "intro": "<p>The course brings foundational Islamic Studies into a university sequence, helping you see how belief, practice, scripture and contemporary questions relate while developing the reading and writing habits needed for further study.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "table",
+            "heading": "",
+            "text": "<table><thead><tr><th>Code</th><th>Subjects</th><th>Points</th><th>Typically Taken</th></tr></thead><tbody><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 1</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 1</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 2</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 2</td></tr><tr><td>ISL101</td><td>Foundations of Islamic Belief</td><td>8</td><td>Session 3</td></tr></tbody></table>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": []
+          },
+          {
+            "design": "accordion",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Essential set (32 points)",
+                "text": "<p>Complete the core subjects listed above. The current subject list and points for your intake are set out in the official course rules published by Charles Sturt University.</p>",
+                "image": ""
+              },
+              {
+                "title": "Standard enrolment patterns",
+                "text": "<p>Study part time around work and family, or take extra subjects each session to finish sooner. Student support can help you plan a pattern that fits the time you have each week.</p>",
+                "image": ""
+              },
+              {
+                "title": "Exit points and articulation",
+                "text": "<p>Every subject credits into the longer qualification if you decide to continue. Admission to the next course and the credit granted are subject to Charles Sturt University requirements.</p>",
+                "image": ""
+              },
+              {
+                "title": "Graduation requirements",
+                "text": "<p>Complete all required subjects and credit points for the course. The official course rules published by Charles Sturt University set out the full requirements and prevail over anything written here.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Study experience",
-        "body": "<h2>A shorter qualification, with room to study at your pace.</h2><p>Subjects are delivered online through a mix of readings, tutorials and assessment. Choose a study load that fits your circumstances, then give each subject the regular time it needs.</p><p><strong>1</strong></p><h3>Each week</h3><p>Set readings and recorded lectures you work through in your own time.</p><p><strong>2</strong></p><h3>Live sessions</h3><p>Tutorials and discussion, scheduled outside standard working hours.</p><p><strong>3</strong></p><h3>Across the session</h3><p>Assessment submitted online, with feedback from the subject teacher.</p><p><strong>4</strong></p><h3>Expect</h3><p>10 to 12 hours a week for each 8-point subject, including reading and assessment.</p><h3>Who teaches you</h3><p>Subjects are taught by ISRA academic staff holding university appointments, several of whom are active researchers in the areas they teach.</p><h3>Dr Amina Yusuf</h3><p>Islamic thought</p><h3>Dr Amina Yusuf</h3><p>Islamic thought</p><h3>Dr Amina Yusuf</h3><p>Islamic thought</p><h3>Dr Amina Yusuf</h3><p>Islamic thought</p>"
+        "label": "How study works",
+        "heading": "A shorter qualification, with room to study at your pace.",
+        "intro": "<p>Subjects are delivered online through a mix of readings, tutorials and assessment. Choose a study load that fits your circumstances, then give each subject the regular time it needs.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "steps",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Each week",
+                "text": "<p>Set readings and recorded lectures you work through in your own time.</p>",
+                "image": ""
+              },
+              {
+                "title": "Live sessions",
+                "text": "<p>Tutorials and discussion, scheduled outside standard working hours.</p>",
+                "image": ""
+              },
+              {
+                "title": "Across the session",
+                "text": "<p>Assessment submitted online, with feedback from the subject teacher.</p>",
+                "image": ""
+              },
+              {
+                "title": "Expect",
+                "text": "<p>10 to 12 hours a week for each 8-point subject, including reading and assessment.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "people",
+            "heading": "Who teaches you",
+            "text": "<p>Subjects are taught by ISRA academic staff holding university appointments, several of whom are active researchers in the areas they teach.</p>",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Dr Amina Yusuf",
+                "text": "<p>Islamic thought</p>",
+                "image": ""
+              },
+              {
+                "title": "Dr Amina Yusuf",
+                "text": "<p>Islamic thought</p>",
+                "image": ""
+              },
+              {
+                "title": "Dr Amina Yusuf",
+                "text": "<p>Islamic thought</p>",
+                "image": ""
+              },
+              {
+                "title": "Dr Amina Yusuf",
+                "text": "<p>Islamic thought</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Careers and outcome",
-        "body": "<h2>Where this qualification can take you.</h2><p>The knowledge and skills developed here can support work across education, community leadership, chaplaincy and further academic study.</p><h3>Education and teaching</h3><p>Islamic schools, weekend schools and community classes, where grounding in the Islamic sciences supports teaching. Some roles need a further teaching qualification.</p><h3>Community leadership</h3><p>Mosques, community organisations and youth programs, where informed leaders help people engage with their faith and with wider society.</p><h3>Further study</h3><p>Every subject credits into the longer qualification if you decide to continue, opening a path to a degree and postgraduate study.</p><p>This course enabled me to fall in love with teaching. I never expected to feel this called to a career.</p><h3>Raqeeb Iqbal</h3><p>Bachelor of Islamic Studies — Pathway to Teaching</p>"
+        "label": "Where it leads",
+        "heading": "Where this qualification can take you.",
+        "intro": "<p>The knowledge and skills developed here can support work across education, community leadership, chaplaincy and further academic study.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "cards",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Education and teaching",
+                "text": "<p>Islamic schools, weekend schools and community classes, where grounding in the Islamic sciences supports teaching. Some roles need a further teaching qualification.</p>",
+                "image": ""
+              },
+              {
+                "title": "Community leadership",
+                "text": "<p>Mosques, community organisations and youth programs, where informed leaders help people engage with their faith and with wider society.</p>",
+                "image": ""
+              },
+              {
+                "title": "Further study",
+                "text": "<p>Every subject credits into the longer qualification if you decide to continue, opening a path to a degree and postgraduate study.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "quote",
+            "heading": "Raqeeb Iqbal",
+            "text": "<p>This course enabled me to fall in love with teaching. I never expected to feel this called to a career.</p>",
+            "image": "",
+            "caption": "Bachelor of Islamic Studies — Pathway to Teaching",
+            "items": [],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Entry requirements",
-        "body": "<h2>See whether this is the right entry point for you.</h2><p>Check the academic entry requirements, current fees, key dates and any credit you may be eligible for. If you are returning to study or your background is not straightforward, ask student support before you decide.</p><h3>Academic entry requirements</h3><p>Entry requirements are set by Charles Sturt University and published with the course. Some courses also accept work or community experience in place of prior study, so ask student support if your background does not fit neatly.</p><h3>Language requirements</h3><p>Applicants need to meet Charles Sturt University's English language requirements for the course. The current requirements are published by the university with each course.</p><h3>International applicants</h3><p>Eligibility for international applicants depends on the course and is set by Charles Sturt University. Contact student support before you apply so we can check the options for your situation.</p><h3>Credit for study you have already done</h3><p>If you have completed relevant tertiary study, or have work experience related to this course, you may be able to receive credit towards the qualification. Credit is assessed against the requirements of the course and is not automatic.<br>You may be asked for transcripts, subject outlines or other evidence showing what you studied and at what level. Prepare these early if credit could affect your study plan.</p>"
+        "label": "Before you apply",
+        "heading": "See whether this is the right entry point for you.",
+        "intro": "<p>Check the academic entry requirements, current fees, key dates and any credit you may be eligible for. If you are returning to study or your background is not straightforward, ask student support before you decide.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "accordion",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Academic entry requirements",
+                "text": "<p>Entry requirements are set by Charles Sturt University and published with the course. Some courses also accept work or community experience in place of prior study, so ask student support if your background does not fit neatly.</p>",
+                "image": ""
+              },
+              {
+                "title": "Language requirements",
+                "text": "<p>Applicants need to meet Charles Sturt University's English language requirements for the course. The current requirements are published by the university with each course.</p>",
+                "image": ""
+              },
+              {
+                "title": "International applicants",
+                "text": "<p>Eligibility for international applicants depends on the course and is set by Charles Sturt University. Contact student support before you apply so we can check the options for your situation.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "text",
+            "heading": "Credit for study you have already done",
+            "text": "<p>If you have completed relevant tertiary study, or have work experience related to this course, you may be able to receive credit towards the qualification. Credit is assessed against the requirements of the course and is not automatic.<br>You may be asked for transcripts, subject outlines or other evidence showing what you studied and at what level. Prepare these early if credit could affect your study plan.</p>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "Check your eligibility for credit",
+                "url": "/study/applying-to-study/recognition-of-prior-learning"
+              },
+              {
+                "label": "Recognition of prior learning",
+                "url": "/study/applying-to-study/recognition-of-prior-learning"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Fees and scholarships",
-        "body": "<h2>Fees, HELP and scholarships.</h2><p>Fees are set and published by Charles Sturt University and change each year. Check the current figure for your course rather than one quoted elsewhere.</p><h3>Deferring your fees</h3><p>If you hold a Commonwealth supported place, you may be able to defer your fees with HECS-HELP, repaid through the Australian Taxation Office. Eligibility depends on your citizenship or visa status, and you must be enrolled in each subject by the census date.</p><h3>What is not included</h3><p>Plan separately for your own study costs, such as books, a computer and internet access, and travel if you attend optional lectures in Sydney or Melbourne. Charles Sturt University publishes what its fees cover.</p><h3>Scholarships</h3><p>ISRA offers fee assistance and hardship support to some university students, funded by donors. Ask student support what is available for your intake.</p>"
+        "label": "What it costs",
+        "heading": "Fees, HELP and scholarships.",
+        "intro": "<p>Fees are set and published by Charles Sturt University and change each year. Check the current figure for your course rather than one quoted elsewhere.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "accordion",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Deferring your fees",
+                "text": "<p>If you hold a Commonwealth supported place, you may be able to defer your fees with HECS-HELP, repaid through the Australian Taxation Office. Eligibility depends on your citizenship or visa status, and you must be enrolled in each subject by the census date.</p>",
+                "image": ""
+              },
+              {
+                "title": "What is not included",
+                "text": "<p>Plan separately for your own study costs, such as books, a computer and internet access, and travel if you attend optional lectures in Sydney or Melbourne. Charles Sturt University publishes what its fees cover.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "card",
+            "heading": "Scholarships",
+            "text": "<p>ISRA offers fee assistance and hardship support to some university students, funded by donors. Ask student support what is available for your intake.</p>",
+            "image": "/media/f/60e1034638c47e84.webp",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "Explore Scholarships",
+                "url": "/study/applying-to-study"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "How to apply",
-        "body": "<h2>Ready to begin formal Islamic Studies?</h2><p>If the certificate matches the level of commitment you want now, apply for the next available intake. If you are deciding between this course and a bachelor pathway, compare them first or speak with student support.</p><h3>Key dates and intakes</h3><p>Plan backwards from the date you want to begin. Applications close before each session starts, and the census date is the last day to withdraw from a subject without paying for it.</p><table><thead><tr><th>Intake</th><th>Applications close</th><th>Teaching starts</th><th>Census date</th></tr></thead><tbody></tbody></table><h3>Session 1</h3><p>2027</p><p>7 February 2027</p><p>22 February 2027</p><p>19 March 2027</p><h3>Session 2</h3><p>2027</p><p>To be confirmed</p><p>12 July 2027</p><p>To be confirmed</p><h3>Session 3</h3><p>2027</p><p>To be confirmed</p><p>To be confirmed</p><p>To be confirmed</p><h3>The four steps</h3><p><strong>1</strong></p><h3>Choose your course</h3><p>Read the overview, entry requirements and current intake details. If two courses look similar, compare them before deciding.</p><p><strong>2</strong></p><h3>Check your eligibility</h3><p>Review the academic and course-specific requirements. If your background does not fit neatly, ask before ruling yourself out.</p><p><strong>3</strong></p><h3>Prepare your application</h3><p>Gather the documents required for your course and confirm the closing date for the intake you want.</p><p><strong>4</strong></p><h3>Submit through the university</h3><p>Complete the required Charles Sturt University process and keep a copy of your application details.</p>"
+        "label": "Begin here",
+        "heading": "Ready to begin formal Islamic Studies?",
+        "intro": "<p>If the certificate matches the level of commitment you want now, apply for the next available intake. If you are deciding between this course and a bachelor pathway, compare them first or speak with student support.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "dates",
+            "heading": "Key dates and intakes",
+            "text": "<p>Plan backwards from the date you want to begin. Applications close before each session starts, and the census date is the last day to withdraw from a subject without paying for it.</p><table><thead><tr><th>Intake</th><th>Applications close</th><th>Teaching starts</th><th>Census date</th></tr></thead><tbody><tr><td>Session 1<br>2027</td><td>7 February 2027</td><td>22 February 2027</td><td>19 March 2027</td></tr><tr><td>Session 2<br>2027</td><td>To be confirmed</td><td>12 July 2027</td><td>To be confirmed</td></tr><tr><td>Session 3<br>2027</td><td>To be confirmed</td><td>To be confirmed</td><td>To be confirmed</td></tr></tbody></table>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": []
+          },
+          {
+            "design": "steps",
+            "heading": "The four steps",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Choose your course",
+                "text": "<p>Read the overview, entry requirements and current intake details. If two courses look similar, compare them before deciding.</p>",
+                "image": ""
+              },
+              {
+                "title": "Check your eligibility",
+                "text": "<p>Review the academic and course-specific requirements. If your background does not fit neatly, ask before ruling yourself out.</p>",
+                "image": ""
+              },
+              {
+                "title": "Prepare your application",
+                "text": "<p>Gather the documents required for your course and confirm the closing date for the intake you want.</p>",
+                "image": ""
+              },
+              {
+                "title": "Submit through the university",
+                "text": "<p>Complete the required Charles Sturt University process and keep a copy of your application details.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Apply Now",
+                "url": "/study/applying-to-study/how-to-apply"
+              },
+              {
+                "label": "Talk to Student Support",
+                "url": "/contact"
+              }
+            ]
+          }
+        ],
+        "body": ""
       }
     ],
     "faqs": [
@@ -103,23 +433,141 @@
     "sections": [
       {
         "title": "Pathway overview",
-        "body": "<h2>Study Islam with a future of service in view</h2><p>Develop a strong foundation in Islamic Studies while selecting subjects that can contribute towards the social and behavioural science prerequisites for the Master of Social Work (Professional Qualifying).<br>Depending on your subject choices, your study may explore psychology, social inequality, cultural diversity, family relationships, mental health and human services.</p>"
+        "label": "",
+        "heading": "Study Islam with a future of service in view",
+        "intro": "<p>Develop a strong foundation in Islamic Studies while selecting subjects that can contribute towards the social and behavioural science prerequisites for the Master of Social Work (Professional Qualifying).<br>Depending on your subject choices, your study may explore psychology, social inequality, cultural diversity, family relationships, mental health and human services.</p>",
+        "image": "/media/f/12d3e1d8e8121cac.webp",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Study stages",
-        "body": "<h2>How the pathway works</h2><p>Both qualifications are awarded by Charles Sturt University. ISRA collaborates with the university on the Bachelor of Islamic Studies; the Master of Social Work (Professional Qualifying) is offered directly by Charles Sturt University.</p><p><strong>1</strong></p><h3>Complete the Bachelor of Islamic Studies</h3><p>Study through ISRA's partnership with Charles Sturt University. Seek guidance on selecting approved subjects and electives that support your intended postgraduate pathway.</p><p><strong>2</strong></p><h3>Apply for the Master of Social Work (Professional Qualifying)</h3><p>After your Bachelor, apply to Charles Sturt University if you meet the admission requirements. Entry requires a separate application and is not automatic.</p><p><strong>3</strong></p><h3>Complete the professional qualifying Master</h3><p>Undertake the postgraduate social work qualification offered directly by Charles Sturt University to prepare for professional social work practice.</p>"
+        "label": "",
+        "heading": "How the pathway works",
+        "intro": "<p>Both qualifications are awarded by Charles Sturt University. ISRA collaborates with the university on the Bachelor of Islamic Studies; the Master of Social Work (Professional Qualifying) is offered directly by Charles Sturt University.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "steps",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Complete the Bachelor of Islamic Studies",
+                "text": "<p>Study through ISRA's partnership with Charles Sturt University. Seek guidance on selecting approved subjects and electives that support your intended postgraduate pathway.</p>",
+                "image": ""
+              },
+              {
+                "title": "Apply for the Master of Social Work (Professional Qualifying)",
+                "text": "<p>After your Bachelor, apply to Charles Sturt University if you meet the admission requirements. Entry requires a separate application and is not automatic.</p>",
+                "image": ""
+              },
+              {
+                "title": "Complete the professional qualifying Master",
+                "text": "<p>Undertake the postgraduate social work qualification offered directly by Charles Sturt University to prepare for professional social work practice.</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Professional recognition",
-        "body": "<h2>The qualification that prepares you for professional social work</h2><p>Charles Sturt University's Master of Social Work (Professional Qualifying) is accredited by the Australian Association of Social Workers (AASW). Graduates of this Master's qualification are eligible for AASW membership.<br>The Bachelor of Islamic Studies alone does not provide professional recognition as a social worker. The accredited professional qualifying Master must be completed to gain that eligibility.</p>"
+        "label": "",
+        "heading": "The qualification that prepares you for professional social work",
+        "intro": "<p>Charles Sturt University's Master of Social Work (Professional Qualifying) is accredited by the Australian Association of Social Workers (AASW). Graduates of this Master's qualification are eligible for AASW membership.<br>The Bachelor of Islamic Studies alone does not provide professional recognition as a social worker. The accredited professional qualifying Master must be completed to gain that eligibility.</p>",
+        "image": "",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Potential contribution",
-        "body": "<h2>Where your social work study could lead</h2><p>After successfully completing the Master of Social Work (Professional Qualifying), graduates may pursue work supporting people and communities in areas such as:</p><h3>Mental health and healthcare</h3><h3>Child protection and family services</h3><h3>School social work and student wellbeing</h3><h3>Community development and multicultural services</h3><h3>Disability services and advocacy</h3><h3>Counselling and case management</h3><h3>Social policy, research and advocacy</h3>"
+        "label": "",
+        "heading": "Where your social work study could lead",
+        "intro": "<p>After successfully completing the Master of Social Work (Professional Qualifying), graduates may pursue work supporting people and communities in areas such as:</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "features",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Mental health and healthcare",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "Child protection and family services",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "School social work and student wellbeing",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "Community development and multicultural services",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "Disability services and advocacy",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "Counselling and case management",
+                "text": "",
+                "image": ""
+              },
+              {
+                "title": "Social policy, research and advocacy",
+                "text": "",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Study duration",
-        "body": "<h2>Plan each stage of study</h2><p>These are separate qualifications. Plan your subject choices and later application with guidance from the relevant university teams.</p><h3>Bachelor of Islamic Studies</h3><p>Master of Social Work (Professional Qualifying)</p><h3>Master of Social Work (Professional Qualifying)</h3><p>2 years full-time or 4 years part-time</p>"
+        "label": "",
+        "heading": "Plan each stage of study",
+        "intro": "<p>These are separate qualifications. Plan your subject choices and later application with guidance from the relevant university teams.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "cards",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [
+              {
+                "title": "Bachelor of Islamic Studies",
+                "text": "<p>Master of Social Work (Professional Qualifying)</p>",
+                "image": ""
+              },
+              {
+                "title": "Master of Social Work (Professional Qualifying)",
+                "text": "<p>2 years full-time or 4 years part-time</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          }
+        ],
+        "body": ""
       }
     ],
     "faqs": [
@@ -286,27 +734,141 @@
     "sections": [
       {
         "title": "Reasons to study",
-        "body": "<h2>Read classical texts with greater understanding</h2><p>Study the grammar, morphology and vocabulary that help you recognise how Arabic texts are formed. Develop your ability to interpret complex sentences and engage with classical Islamic literature with greater independence.<br>The course builds towards intermediate Arabic proficiency while strengthening your reading, writing and speaking. Its focus on original Islamic sources supports a deeper appreciation of their language and meaning.</p>"
+        "label": "",
+        "heading": "Read classical texts with greater understanding",
+        "intro": "<p>Study the grammar, morphology and vocabulary that help you recognise how Arabic texts are formed. Develop your ability to interpret complex sentences and engage with classical Islamic literature with greater independence.<br>The course builds towards intermediate Arabic proficiency while strengthening your reading, writing and speaking. Its focus on original Islamic sources supports a deeper appreciation of their language and meaning.</p>",
+        "image": "/media/f/12d3e1d8e8121cac.webp",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Core subjects",
-        "body": "<h2>A structured foundation for your Arabic</h2><p>Complete eight core subjects across language and culture, grammar, morphology and literature. Each subject is worth 8 credit points.</p><table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL441</td><td>Arabic Language and Culture 1</td><td>8</td></tr><tr><td>ISL442</td><td>Arabic Language and Culture 2</td><td>8</td></tr><tr><td>ISL461</td><td>Arabic Grammar 1</td><td>8</td></tr><tr><td>ISL462</td><td>Arabic Grammar 2</td><td>8</td></tr><tr><td>ISL543</td><td>Arabic Language and Culture 3</td><td>8</td></tr><tr><td>ISL551</td><td>Arabic Morphology</td><td>8</td></tr><tr><td>ISL557</td><td>Arabic Literature 1</td><td>8</td></tr><tr><td>ISL558</td><td>Arabic Literature 2</td><td>8</td></tr></tbody></table>"
+        "label": "",
+        "heading": "A structured foundation for your Arabic",
+        "intro": "<p>Complete eight core subjects across language and culture, grammar, morphology and literature. Each subject is worth 8 credit points.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "table",
+            "heading": "",
+            "text": "<table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL441</td><td>Arabic Language and Culture 1</td><td>8</td></tr><tr><td>ISL442</td><td>Arabic Language and Culture 2</td><td>8</td></tr><tr><td>ISL461</td><td>Arabic Grammar 1</td><td>8</td></tr><tr><td>ISL462</td><td>Arabic Grammar 2</td><td>8</td></tr><tr><td>ISL543</td><td>Arabic Language and Culture 3</td><td>8</td></tr><tr><td>ISL551</td><td>Arabic Morphology</td><td>8</td></tr><tr><td>ISL557</td><td>Arabic Literature 1</td><td>8</td></tr><tr><td>ISL558</td><td>Arabic Literature 2</td><td>8</td></tr></tbody></table>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Learning experience",
-        "body": "<h2>Keep Arabic study part of your life</h2><p>Study online with part-time options that can be balanced with work, family and other commitments. A structured course gives you a regular framework for developing your language skills and engaging with classical texts.</p>"
+        "label": "",
+        "heading": "Keep Arabic study part of your life",
+        "intro": "<p>Study online with part-time options that can be balanced with work, family and other commitments. A structured course gives you a regular framework for developing your language skills and engaging with classical texts.</p>",
+        "image": "",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Study calendar",
-        "body": "<h2>Plan your study</h2><p>Check the current course information for available intakes, subject offerings and application dates.</p><p><strong>1</strong></p><p>Session 1</p><h3>March to June</h3><p><strong>2</strong></p><p>Session 2</p><h3>July to October</h3><p><strong>3</strong></p><p>Session 2</p><h3>November to February</h3>"
+        "label": "",
+        "heading": "Plan your study",
+        "intro": "<p>Check the current course information for available intakes, subject offerings and application dates.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "steps",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "text-first",
+            "items": [
+              {
+                "title": "March to June",
+                "text": "<p>Session 1</p>",
+                "image": ""
+              },
+              {
+                "title": "July to October",
+                "text": "<p>Session 2</p>",
+                "image": ""
+              },
+              {
+                "title": "November to February",
+                "text": "<p>Session 2</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "View current course information",
+                "url": "/study/applying-to-study"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Further study",
-        "body": "<h2>Build on your learning</h2><p>The diploma provides a pathway towards the Master of Classical Arabic, subject to admission and credit requirements.<br>Prior Arabic knowledge or study may also be considered for Recognition of Prior Learning. Credit is subject to assessment and approval.</p>"
+        "label": "Further study and credit",
+        "heading": "Build on your learning",
+        "intro": "<p>The diploma provides a pathway towards the Master of Classical Arabic, subject to admission and credit requirements.<br>Prior Arabic knowledge or study may also be considered for Recognition of Prior Learning. Credit is subject to assessment and approval.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "Explore the Master of Classical Arabic",
+                "url": "/study/postgraduate-courses"
+              },
+              {
+                "label": "Ask about prior learning",
+                "url": "/study/applying-to-study/recognition-of-prior-learning"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Practical information",
-        "body": "<h2>Entry requirements, fees and payment options</h2><p>Visit Charles Sturt University for current course entry requirements, fees and payment options. Ask ISRA about the course and the starting point most suited to your learning goals.</p>"
+        "label": "",
+        "heading": "Entry requirements, fees and payment options",
+        "intro": "<p>Visit Charles Sturt University for current course entry requirements, fees and payment options. Ask ISRA about the course and the starting point most suited to your learning goals.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "View entry requirements and fees",
+                "url": "/study/applying-to-study/careers-and-requirements"
+              }
+            ]
+          }
+        ],
+        "body": ""
       }
     ],
     "faqs": [
@@ -367,31 +929,160 @@
     "sections": [
       {
         "title": "Reasons to study",
-        "body": "<h2>Study the sources. Consider their relevance today.</h2><p>Build a systematic understanding of Islamic teachings while examining contemporary social, ethical and personal questions. Develop your ability to analyse texts, consider scholarly perspectives and communicate informed arguments.<br>Four core subjects establish the academic foundation. Your electives allow you to explore interests such as spirituality, psychology, history and ethics, connecting scholarship with the areas of life and service that matter to you.</p>"
+        "label": "",
+        "heading": "Study the sources. Consider their relevance today.",
+        "intro": "<p>Build a systematic understanding of Islamic teachings while examining contemporary social, ethical and personal questions. Develop your ability to analyse texts, consider scholarly perspectives and communicate informed arguments.<br>Four core subjects establish the academic foundation. Your electives allow you to explore interests such as spirituality, psychology, history and ethics, connecting scholarship with the areas of life and service that matter to you.</p>",
+        "image": "/media/f/12d3e1d8e8121cac.webp",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Core subjects",
-        "body": "<h2>Build your foundation</h2><p>Complete all four core subjects. Each subject is worth 8 credit points.</p><table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL500</td><td>Islamic Worldview and Theology</td><td>8</td></tr><tr><td>ISL501</td><td>Methodology of Islamic Law (Usul al-Fiqh)</td><td>8</td></tr><tr><td>ISL503</td><td>Methodology of Qur'anic Exegesis (Usul al-Tafsir)</td><td>8</td></tr><tr><td>ISL531</td><td>Methodology of Prophetic Traditions (Usul al-Hadith)</td><td>8</td></tr></tbody></table>"
+        "label": "",
+        "heading": "Build your foundation",
+        "intro": "<p>Complete all four core subjects. Each subject is worth 8 credit points.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "table",
+            "heading": "",
+            "text": "<table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL500</td><td>Islamic Worldview and Theology</td><td>8</td></tr><tr><td>ISL501</td><td>Methodology of Islamic Law (Usul al-Fiqh)</td><td>8</td></tr><tr><td>ISL503</td><td>Methodology of Qur'anic Exegesis (Usul al-Tafsir)</td><td>8</td></tr><tr><td>ISL531</td><td>Methodology of Prophetic Traditions (Usul al-Hadith)</td><td>8</td></tr></tbody></table>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Restricted electives",
-        "body": "<h2>Choose four subjects to extend your study</h2><p>Select four restricted electives from the following subjects. Each is worth 8 credit points.</p><table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL401</td><td>Introduction to Islamic Psychology</td><td>8</td></tr><tr><td>ISL470</td><td>Essentials of Islamic Spirituality</td><td>8</td></tr><tr><td>ISL481</td><td>Philosophy of Prophet Muhammad's Life (Sirah)</td><td>8</td></tr><tr><td>ISL483</td><td>Islamic History: Caliphate Era</td><td>8</td></tr><tr><td>ISL501</td><td>Applied Logic (Mantiq) and Critical Reasoning</td><td>8</td></tr><tr><td>ISL514</td><td>Islamic Family Law and Society</td><td>8</td></tr><tr><td>ISL553</td><td>Women in Islam, Civilisations and Cultures</td><td>8</td></tr><tr><td>ISL554</td><td>Sociology of Islam</td><td>8</td></tr><tr><td>ISL569</td><td>Islamic Economy, Banking and Finance</td><td>8</td></tr><tr><td>ISL572</td><td>Virtue Ethics: Purification of the Heart</td><td>8</td></tr><tr><td>ISL573</td><td>Islam in the Modern World</td><td>8</td></tr><tr><td>ISL579</td><td>Interpreting Islamic Sacred Texts</td><td>8</td></tr><tr><td>ISL583</td><td>Islamic Theology: Classical to Contemporary Thought</td><td>8</td></tr><tr><td>ISL584</td><td>Modern History of the Muslim World (WWI to Present)</td><td>8</td></tr></tbody></table>"
+        "label": "",
+        "heading": "Choose four subjects to extend your study",
+        "intro": "<p>Select four restricted electives from the following subjects. Each is worth 8 credit points.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "table",
+            "heading": "",
+            "text": "<table><thead><tr><th>Code</th><th>Subjects</th><th>Credit Points</th></tr></thead><tbody><tr><td>ISL401</td><td>Introduction to Islamic Psychology</td><td>8</td></tr><tr><td>ISL470</td><td>Essentials of Islamic Spirituality</td><td>8</td></tr><tr><td>ISL481</td><td>Philosophy of Prophet Muhammad's Life (Sirah)</td><td>8</td></tr><tr><td>ISL483</td><td>Islamic History: Caliphate Era</td><td>8</td></tr><tr><td>ISL501</td><td>Applied Logic (Mantiq) and Critical Reasoning</td><td>8</td></tr><tr><td>ISL514</td><td>Islamic Family Law and Society</td><td>8</td></tr><tr><td>ISL553</td><td>Women in Islam, Civilisations and Cultures</td><td>8</td></tr><tr><td>ISL554</td><td>Sociology of Islam</td><td>8</td></tr><tr><td>ISL569</td><td>Islamic Economy, Banking and Finance</td><td>8</td></tr><tr><td>ISL572</td><td>Virtue Ethics: Purification of the Heart</td><td>8</td></tr><tr><td>ISL573</td><td>Islam in the Modern World</td><td>8</td></tr><tr><td>ISL579</td><td>Interpreting Islamic Sacred Texts</td><td>8</td></tr><tr><td>ISL583</td><td>Islamic Theology: Classical to Contemporary Thought</td><td>8</td></tr><tr><td>ISL584</td><td>Modern History of the Muslim World (WWI to Present)</td><td>8</td></tr></tbody></table>",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": []
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Learning experience",
-        "body": "<h2>Study with guidance and flexibility</h2><p>Learn through the Centre for Islamic Sciences and Civilisation, a collaboration between ISRA and Charles Sturt University. Online delivery and part-time options support students balancing study with work and family.<br>Optional weekly face-to-face lectures are also offered at ISRA in Sydney and Melbourne. Ask about the arrangements for your subjects when planning your study.</p>"
+        "label": "",
+        "heading": "Study with guidance and flexibility",
+        "intro": "<p>Learn through the Centre for Islamic Sciences and Civilisation, a collaboration between ISRA and Charles Sturt University. Online delivery and part-time options support students balancing study with work and family.<br>Optional weekly face-to-face lectures are also offered at ISRA in Sydney and Melbourne. Ask about the arrangements for your subjects when planning your study.</p>",
+        "image": "",
+        "parts": [],
+        "body": ""
       },
       {
         "title": "Study calendar",
-        "body": "<h2>Plan your study</h2><p>Check the current course information for available intakes, subject offerings and application dates.</p><p><strong>1</strong></p><p>Session 1</p><h3>March to June</h3><p><strong>2</strong></p><p>Session 2</p><h3>July to October</h3><p><strong>3</strong></p><p>Session 2</p><h3>November to February</h3>"
+        "label": "",
+        "heading": "Plan your study",
+        "intro": "<p>Check the current course information for available intakes, subject offerings and application dates.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "steps",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "text-first",
+            "items": [
+              {
+                "title": "March to June",
+                "text": "<p>Session 1</p>",
+                "image": ""
+              },
+              {
+                "title": "July to October",
+                "text": "<p>Session 2</p>",
+                "image": ""
+              },
+              {
+                "title": "November to February",
+                "text": "<p>Session 2</p>",
+                "image": ""
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "View current course information",
+                "url": "/study/applying-to-study"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Practical information",
-        "body": "<h2>Entry requirements, fees and payment options</h2><p>Visit Charles Sturt University for current entry requirements, course fees and payment options. The ISRA team can help with questions about choosing this course.</p>"
+        "label": "",
+        "heading": "Entry requirements, fees and payment options",
+        "intro": "<p>Visit Charles Sturt University for current entry requirements, course fees and payment options. The ISRA team can help with questions about choosing this course.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "View entry requirements and fees",
+                "url": "/study/applying-to-study/careers-and-requirements"
+              },
+              {
+                "label": "Ask a course question",
+                "url": "/contact"
+              }
+            ]
+          }
+        ],
+        "body": ""
       },
       {
         "title": "Further study",
-        "body": "<h2>Continue your postgraduate study</h2><p>The diploma forms part of a pathway towards the Master of Islamic Studies. Admission and credit are subject to the relevant university requirements.</p>"
+        "label": "",
+        "heading": "Continue your postgraduate study",
+        "intro": "<p>The diploma forms part of a pathway towards the Master of Islamic Studies. Admission and credit are subject to the relevant university requirements.</p>",
+        "image": "",
+        "parts": [
+          {
+            "design": "buttons",
+            "heading": "",
+            "text": "",
+            "image": "",
+            "caption": "",
+            "items": [],
+            "buttons": [
+              {
+                "label": "Explore the Master of Islamic Studies",
+                "url": "/study/postgraduate-courses"
+              }
+            ]
+          }
+        ],
+        "body": ""
       }
     ],
     "faqs": [
