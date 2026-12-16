@@ -346,24 +346,24 @@ Published pages only. A missing leading slash or a trailing slash is tolerated.
 
 ### Admin (permission `pages`; the list and tree also `navigation` or `courses`)
 
-| Method | Path                                    | Body / query                                                       | Response                        |
-| ------ | --------------------------------------- | ------------------------------------------------------------------ | ------------------------------- |
-| GET    | `/api/pages`                            | query `search`, `area`, `status`, `parent`, `page`, `limit`        | `{ items, total, page, pages }` |
-| GET    | `/api/pages/tree`                       |                                                                    | `{ items }` (nested)            |
-| GET    | `/api/pages/:id`                        |                                                                    | `{ page }`                      |
-| POST   | `/api/pages`                            | `{ title, slug?, parent?, area?, draftData?, seo?, headerStyle? }` | `201 { page }`                  |
-| PUT    | `/api/pages/:id`                        | same fields, all optional, plus `baseUpdatedAt?`, `force?`         | `{ page }`                      |
-| DELETE | `/api/pages/:id`                        |                                                                    | `{ ok: true }`                  |
-| POST   | `/api/pages/:id/publish`                | optional `{ label }`                                               | `{ page }`                      |
-| POST   | `/api/pages/:id/unpublish`              |                                                                    | `{ page }`                      |
-| POST   | `/api/pages/:id/duplicate`              |                                                                    | `201 { page }`                  |
-| GET    | `/api/pages/:id/revisions`              |                                                                    | `{ items }`                     |
-| GET    | `/api/pages/:id/revisions/:rev`         |                                                                    | `{ revision }` (with `data`)    |
-| POST   | `/api/pages/:id/revisions/:rev/restore` |                                                                    | `{ page }`                      |
-| POST   | `/api/pages/:id/revert`                 |                                                                    | `{ page }`                      |
+| Method | Path                                    | Body / query                                                        | Response                        |
+| ------ | --------------------------------------- | ------------------------------------------------------------------- | ------------------------------- |
+| GET    | `/api/pages`                            | query `search`, `area`, `status`, `parent`, `sort`, `page`, `limit` | `{ items, total, page, pages }` |
+| GET    | `/api/pages/tree`                       |                                                                     | `{ items }` (nested)            |
+| GET    | `/api/pages/:id`                        |                                                                     | `{ page }`                      |
+| POST   | `/api/pages`                            | `{ title, slug?, parent?, area?, draftData?, seo?, headerStyle? }`  | `201 { page }`                  |
+| PUT    | `/api/pages/:id`                        | same fields, all optional, plus `baseUpdatedAt?`, `force?`          | `{ page }`                      |
+| DELETE | `/api/pages/:id`                        |                                                                     | `{ ok: true }`                  |
+| POST   | `/api/pages/:id/publish`                | optional `{ label }`                                                | `{ page }`                      |
+| POST   | `/api/pages/:id/unpublish`              |                                                                     | `{ page }`                      |
+| POST   | `/api/pages/:id/duplicate`              |                                                                     | `201 { page }`                  |
+| GET    | `/api/pages/:id/revisions`              |                                                                     | `{ items }`                     |
+| GET    | `/api/pages/:id/revisions/:rev`         |                                                                     | `{ revision }` (with `data`)    |
+| POST   | `/api/pages/:id/revisions/:rev/restore` |                                                                     | `{ page }`                      |
+| POST   | `/api/pages/:id/revert`                 |                                                                     | `{ page }`                      |
 
 - **List** items have no `draftData` / `publishedData`, and `updatedBy` is `{ id, name }` (or
-  `null`). Sorted by `fullPath`. `parent=<id>` lists children; `parent=root` lists top level pages.
+  `null`). Sorted by `fullPath`, or most recently saved first with `sort=updated`. `parent=<id>` lists children; `parent=root` lists top level pages.
   `search` matches title, slug and path.
 - **Tree**: `{ items: [{ id, title, slug, fullPath, status, parent, children: [...] }] }`.
 - **`GET /:id`** returns the full page with `draftData` and `publishedData`.
@@ -1051,7 +1051,8 @@ for an `Origin` other than `FRONTEND_URL`. `400` for a body that is not a known 
       "raised": 0,
       "payments": 0,
       "donors": 0,
-      "activeMonthlyDonors": 0
+      "activeMonthlyDonors": 0,
+      "perDay": [{ "day": "2026-12-16", "amount": 0 }]
     },
     "enquiries": {
       "total": 0,
@@ -1068,7 +1069,8 @@ for an `Origin` other than `FRONTEND_URL`. `400` for a body that is not a known 
 
 - **giving**: `checkouts` are Stripe checkouts started in the range, `completed` those of them
   that were paid. `raised` is paid money in the range in cents (refunds out), as on the donations
-  dashboard. `activeMonthlyDonors` is donors with an active monthly gift now.
+  dashboard. `activeMonthlyDonors` is donors with an active monthly gift now. `perDay` is paid money per
+  Sydney day in cents, one row per day of the range (as `traffic.perDay`).
 - **enquiries**: submissions in the range by form and by form group. `eventPages` are event
   registrations through the site's own forms, per page. `unread` is unread submissions now,
   leaving out newsletter sign ups.
