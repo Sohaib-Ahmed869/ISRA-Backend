@@ -3,7 +3,7 @@
     {
       "label": "Study",
       "url": "/study",
-      "description": "All 15 courses. Filter by area, level, delivery and intake",
+      "description": "All {courses} courses. Filter by area, level, delivery and intake",
       "image": "",
       "cta": {
         "label": "Find a Course",
