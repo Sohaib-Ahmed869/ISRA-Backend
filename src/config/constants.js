@@ -290,6 +290,12 @@ module.exports = {
     funds: 'funds',
     forms: 'forms',
   },
+  // Readiness check (/health/ready): how long the database ping may take.
+  HEALTH_DB_PING_TIMEOUT_MS: 2000,
+  // Calcite Watch (the team's uptime monitor): payment results, never donor details.
+  CALCITE_WATCH_EVENT_URL: 'https://calcite-watch.calcite-watch.workers.dev/event',
+  CALCITE_WATCH_PROJECT: 'isra',
+  CALCITE_WATCH_TIMEOUT_MS: 3000,
 
   // Search
   SEARCH_MIN_LENGTH: 2,

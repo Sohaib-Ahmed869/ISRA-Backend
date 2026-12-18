@@ -62,3 +62,27 @@ stripe listen --forward-to localhost:4000/api/webhooks/stripe
 ```
 
 Copy the `whsec_` value it prints into `STRIPE_WEBHOOK_SECRET` in your local `.env`.
+
+## Calcite Watch
+
+The team's uptime monitor checks the staging API and site, and the Stripe webhook reports payment
+results to it. Project id `isra`. Staging only for now (alerts go to Slack only) until launch. The
+API is on the Render free plan, so the first check after it sleeps can be slow (cold start).
+
+| Check                                          | Expect         |
+| ---------------------------------------------- | -------------- |
+| https://isra-backend.onrender.com/health       | `"ok":true`    |
+| https://isra-backend.onrender.com/health/ready | `"mongo":"ok"` |
+| https://isra-frontend.vercel.app               | `200`          |
+
+Payment results (`payment_ok`, `payment_failed`, `webhook_failed`) are posted to Calcite Watch
+by `src/services/calciteWatch.js` when `CALCITE_WATCH_TOKEN` is set in the Render dashboard
+(unset = off). Only the event type and a short Stripe code are sent, never donor details or
+amounts.
+
+- [ ] /health and /health/ready built, outside rate limits and login
+- [ ] Payment results posted to /event
+- [ ] Details sent to Azka
+- [ ] Project shows green on the dashboard
+- [ ] Fire drill done with Azka
+- [ ] At launch: tell Azka the production domain the same day

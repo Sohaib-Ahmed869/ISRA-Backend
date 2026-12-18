@@ -11,7 +11,7 @@ async function start() {
     await connectDb();
     console.log('MongoDB connected');
   } catch (err) {
-    // Keep serving /health so the deploy stays observable; it reports the db state.
+    // Keep serving so the deploy stays observable: /health stays up, /health/ready reports 503.
     console.error('MongoDB connection failed:', err.message);
   }
   app.listen(port, () => console.log(`ISRA API listening on port ${port}`));

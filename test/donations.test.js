@@ -1,7 +1,7 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const Stripe = require('stripe');
-const { setup, teardown } = require('./helpers');
+const { setup, teardown, stubFetch } = require('./helpers');
 const { setStripeClient } = require('../src/config/stripe');
 const { setTransport } = require('../src/config/email');
 const Donation = require('../src/models/Donation');
@@ -493,4 +493,118 @@ test('admin donations: list with testMode, filters and CSV export', async (t) =>
 
   await ctx.request.get('/api/admin/donations').expect(401);
   await ctx.request.get('/api/admin/donations/export').expect(401);
+});
+
+// A pending gift as checkout leaves it, without going through the checkout rate limit.
+async function pendingGift(stripe, frequency, amount) {
+  sessionCount += 1;
+  const id = `cs_test_${sessionCount}`;
+  const mode = frequency === 'monthly' ? 'subscription' : 'payment';
+  stripe.state.sessions.set(id, {
+    id,
+    livemode: false,
+    mode,
+    payment_status: 'unpaid',
+    payment_intent: null,
+    subscription: null,
+    customer: null,
+    metadata: {},
+  });
+  await Donation.create({
+    donor: { name: donor.name, email: donor.email },
+    items: [{ fund: general.id, name: 'General Fund', amount }],
+    total: amount,
+    frequency,
+    stripeSessionId: id,
+  });
+  return id;
+}
+
+test('Calcite Watch: payment results are reported once each, with no donor details', async (t) => {
+  const stripe = stubStripe(t);
+  process.env.CALCITE_WATCH_TOKEN = 'test-watch-token';
+  t.after(() => delete process.env.CALCITE_WATCH_TOKEN);
+  const calls = stubFetch(t);
+  const events = () =>
+    calls
+      .filter((call) => call.url.endsWith('/event'))
+      .map((call) => {
+        assert.equal(call.options.headers.authorization, 'Bearer test-watch-token');
+        return JSON.parse(call.options.body);
+      });
+
+  // One off gift: the webhook and the thank you page both see it paid; one payment_ok.
+  const oneOffSession = stripe.pay(await pendingGift(stripe, 'one_off', 4000));
+  await stripe.webhook('checkout.session.completed', oneOffSession).expect(200);
+  await stripe.webhook('checkout.session.completed', oneOffSession).expect(200);
+  await ctx.request.get(`/api/donations/session/${oneOffSession.id}`).expect(200);
+
+  // Monthly gift: the first payment counts through checkout, not through its first invoice.
+  const monthlySession = stripe.pay(await pendingGift(stripe, 'monthly', 1500));
+  await stripe.webhook('checkout.session.completed', monthlySession).expect(200);
+  const invoice = (id, reason) => ({
+    id,
+    subscription: monthlySession.subscription,
+    billing_reason: reason,
+    amount_paid: 1500,
+  });
+  await stripe.webhook('invoice.paid', invoice('in_w1', 'subscription_create')).expect(200);
+  await stripe.webhook('invoice.paid', invoice('in_w2', 'subscription_cycle')).expect(200);
+  await stripe.webhook('invoice.paid', invoice('in_w2', 'subscription_cycle')).expect(200);
+  await stripe
+    .webhook('invoice.payment_failed', invoice('in_w3', 'subscription_cycle'))
+    .expect(200);
+
+  // An expired checkout is abandoned, not failed; a delayed payment that fails is.
+  const expiredSession = stripe.state.sessions.get(await pendingGift(stripe, 'one_off', 1000));
+  await stripe.webhook('checkout.session.expired', expiredSession).expect(200);
+  await stripe.webhook('checkout.session.async_payment_failed', expiredSession).expect(200);
+
+  // A forged event is not reported; a verified one that fails to process is.
+  await stripe
+    .webhook('checkout.session.completed', oneOffSession, { secret: 'whsec_wrong' })
+    .expect(400);
+  t.mock.method(console, 'error', () => {});
+  t.mock.method(Donation, 'findOne', () => {
+    throw new Error('database down');
+  });
+  await stripe.webhook('checkout.session.completed', oneOffSession).expect(500);
+  Donation.findOne.mock.restore();
+
+  const sent = events();
+  assert.deepEqual(sent, [
+    { project: 'isra', type: 'payment_ok', provider: 'stripe' },
+    { project: 'isra', type: 'payment_ok', provider: 'stripe' },
+    { project: 'isra', type: 'payment_ok', provider: 'stripe' },
+    {
+      project: 'isra',
+      type: 'payment_failed',
+      provider: 'stripe',
+      reason: 'invoice.payment_failed',
+    },
+    {
+      project: 'isra',
+      type: 'payment_failed',
+      provider: 'stripe',
+      reason: 'checkout.session.async_payment_failed',
+    },
+    {
+      project: 'isra',
+      type: 'webhook_failed',
+      provider: 'stripe',
+      reason: 'checkout.session.completed',
+    },
+  ]);
+  const raw = calls.map((call) => call.options.body).join(' ');
+  for (const secret of [donor.name, donor.email.toLowerCase(), '4000', '1500', 'cus_', 'cs_test']) {
+    assert.ok(!raw.toLowerCase().includes(secret.toLowerCase()), `leaked ${secret}`);
+  }
+});
+
+test('Calcite Watch is off without a token', async (t) => {
+  const stripe = stubStripe(t);
+  const calls = stubFetch(t);
+  const id = await pendingGift(stripe, 'one_off', 1200);
+  await stripe.webhook('checkout.session.completed', stripe.pay(id)).expect(200);
+  assert.equal(calls.filter((call) => call.url.endsWith('/event')).length, 0);
 });

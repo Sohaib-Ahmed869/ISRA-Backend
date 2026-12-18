@@ -48,7 +48,13 @@ Base URL: `http://localhost:4000` locally, the Render URL on staging. All bodies
 
 ## Health
 
-`GET /health` (also `/api/health`) → `{ "status": "ok", "db": "connected", "uptime": 12 }`
+For the Calcite Watch uptime monitor. Public, no rate limit, no login, `Cache-Control: no-store`.
+Only these exact paths exist; anything else under `/health` is a 404.
+
+- `GET /health` (also `/api/health`) → `200 { "ok": true }`. Liveness: never touches the database.
+- `GET /health/ready` (also `/api/health/ready`) → `200 { "status": "ok", "mongo": "ok" }` when
+  MongoDB is connected and answers a ping within 2 seconds, otherwise
+  `503 { "status": "degraded", "mongo": "fail" | "timeout" | "down" }` (`down`: not connected).
 
 ## Auth
 
@@ -1158,6 +1164,7 @@ fails the admin request.
 | `RECAPTCHA_SECRET_KEY`               | reCAPTCHA check is skipped                                                                                                                                                                  |
 | `REVALIDATE_SECRET` / `FRONTEND_URL` | revalidation is skipped; CORS falls back to `http://localhost:3000`                                                                                                                         |
 | `JWT_SECRET`                         | login and every authenticated request → `503 { error }`                                                                                                                                     |
+| `CALCITE_WATCH_TOKEN`                | payment results are not reported to Calcite Watch                                                                                                                                           |
 | `STRIPE_SECRET_KEY` (donor portal)   | pause, resume, cancel and update card → `503 { error }`                                                                                                                                     |
 
 ## Data migration for the donor portal

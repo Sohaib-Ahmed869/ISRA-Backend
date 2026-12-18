@@ -3,6 +3,7 @@ const Donation = require('../models/Donation');
 const { getStripe } = require('../config/stripe');
 const { sendDonationReceipt, sendMonthlyGiftChange } = require('./mailer');
 const { linkPaidGift } = require('./giving');
+const { reportPaymentEvent } = require('./calciteWatch');
 const { RECEIPT_PREFIX } = require('../config/constants');
 
 const idOf = (value) => (value && typeof value === 'object' ? value.id : value) || '';
@@ -150,6 +151,9 @@ async function recordPaidSession(session) {
   );
   // Someone else already recorded it.
   if (!donation) return findBySession(session);
+  // Once per gift, whichever of the webhook and the thank you page records it. For a monthly gift
+  // this is its first payment, so invoice.paid for subscription_create does not report again.
+  reportPaymentEvent('payment_ok');
 
   // A guest gift whose email belongs to a verified donor shows in their account straight away.
   donation = await linkPaidGift(donation);
@@ -251,6 +255,8 @@ async function recordRenewal(invoice) {
     { returnDocument: 'after' },
   );
   if (!donation) return null;
+  // Once per renewal invoice: a repeated delivery of the same invoice never gets here.
+  reportPaymentEvent('payment_ok');
 
   // A successful retry brings a past due gift back to active.
   await Donation.updateOne(

@@ -14,6 +14,7 @@ for (const name of [
   'RECAPTCHA_SECRET_KEY',
   'REVALIDATE_SECRET',
   'FRONTEND_URL',
+  'CALCITE_WATCH_TOKEN',
 ]) {
   delete process.env[name];
 }

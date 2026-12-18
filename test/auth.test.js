@@ -1,5 +1,6 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const mongoose = require('mongoose');
 const { PERMISSIONS } = require('../src/config/constants');
 const { setup, teardown } = require('./helpers');
 
@@ -9,10 +10,26 @@ before(async () => {
 });
 after(teardown);
 
-test('health reports status and db state', async () => {
-  const res = await ctx.request.get('/health').expect(200);
-  assert.equal(res.body.status, 'ok');
-  assert.equal(res.body.db, 'connected');
+test('health: liveness, readiness with a database ping, exact paths only', async (t) => {
+  for (const path of ['/health', '/api/health']) {
+    const live = await ctx.request.get(path).expect(200);
+    assert.deepEqual(live.body, { ok: true });
+    const ready = await ctx.request.get(`${path}/ready`).expect(200);
+    assert.deepEqual(ready.body, { status: 'ok', mongo: 'ok' });
+  }
+  await ctx.request.get('/health/anything-else').expect(404);
+  await ctx.request.get('/api/health/ready/more').expect(404);
+
+  // A failing or hanging ping is 503 with a short code and no error message.
+  const db = mongoose.connection.db;
+  t.mock.method(db, 'admin', () => ({ ping: () => Promise.reject(new Error('secret detail')) }));
+  const failed = await ctx.request.get('/health/ready').expect(503);
+  assert.deepEqual(failed.body, { status: 'degraded', mongo: 'fail' });
+  db.admin.mock.mockImplementation(() => ({ ping: () => new Promise(() => {}) }));
+  const slow = await ctx.request.get('/health/ready').expect(503);
+  assert.deepEqual(slow.body, { status: 'degraded', mongo: 'timeout' });
+  // Liveness never touches the database.
+  await ctx.request.get('/health').expect(200);
 });
 
 test('unknown routes and bad JSON leave as { error }', async () => {
